@@ -19,6 +19,12 @@
         <loc>https://lzon.ca/blog-tags/daily-grateful/page/1/</loc>
     </url>
     <url>
+        <loc>https://lzon.ca/blog-tags/games/</loc>
+    </url>
+    <url>
+        <loc>https://lzon.ca/blog-tags/games/page/1/</loc>
+    </url>
+    <url>
         <loc>https://lzon.ca/blog-tags/guides/</loc>
     </url>
     <url>
@@ -218,6 +224,10 @@
     <url>
         <loc>https://lzon.ca/posts/blog/000095-trivial-trivia/</loc>
         <lastmod>2026-11-19</lastmod>
+    </url>
+    <url>
+        <loc>https://lzon.ca/posts/blog/000096-quote-typing-game/</loc>
+        <lastmod>2026-11-28</lastmod>
     </url>
     <url>
         <loc>https://lzon.ca/posts/blog/2025-review-ai/</loc>
@@ -1142,6 +1152,10 @@
     </url>
     <url>
         <loc>https://lzon.ca/quotes/000239/</loc>
+        <lastmod>2026-11-27</lastmod>
+    </url>
+    <url>
+        <loc>https://lzon.ca/quotes/play/</loc>
         <lastmod>2026-11-27</lastmod>
     </url>
     <url>

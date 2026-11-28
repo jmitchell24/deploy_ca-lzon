@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+
+  
+
+  <title>
+    lzon.ca - Games - Updates</title>
+
+  <id>https://lzon.ca</id>
+
+  <link rel="alternate" href="https://lzon.ca"/>
+  <link rel="self" href="https://lzon.ca/blog-tags/games/updates.xml" type="application/atom+xml"/>
+  <generator uri="https://www.getzola.org/">Zola</generator>
+
+  
+  
+  
+  
+
+  
+    <!-- updates.xml: newest change first. Each page keyed "<updated, else date>|<path>"
+         (dates as YYYY-MM-DD sort as text; the path breaks ties, newest numbered first),
+         the keys sorted, then the pages looked up again in that order -->
+    
+    
+      
+      
+      
+    
+    
+    <!-- the entries loop walks the keys and looks each page up as it goes: collecting the
+         pages into a list first (concat in a loop) copied the whole list each time,
+         about half the site's build time -->
+    
+  
+
+  <!-- the feed's own updated time: its newest change (updates.xml), else its newest post -->
+  <updated>2026-11-28T12:00:00Z</updated>
+  
+
+  <!-- Entries. Quotes (their own section feed) list one quote each. Posts go through
+       macros/feed.html, so this feed, rss.xml and pages.json agree: each entry is titled as
+       the site titles the post, carries its type as a <category>, and in the merged /posts/
+       feed leads its title with the type ("[ News ] …"). -->
+
+  <!-- the merged feed leaves out types with `main_feed = false` (macros/feed.html) -->
+  
+    
+  
+  <entry>
+    <title>My next mini-game</title>
+    <id>https://lzon.ca/posts/blog/000096-quote-typing-game/</id>
+    <link rel="alternate" href="https://lzon.ca/posts/blog/000096-quote-typing-game/"/>
+    <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
+    <published>2026-11-28T12:00:00Z</published>
+    <updated>2026-11-28T12:00:00Z</updated>
+    <author><name>Lzon</name></author>
+    <content type="html" xml:base="https://lzon.ca/posts/blog/000096-quote-typing-game/">&lt;p&gt;Here’s a preview for my new typing mini-game.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/000096-quote-typing-game/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+
+</feed>
