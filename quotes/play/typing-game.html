@@ -955,7 +955,8 @@
     // the scorecard's links do what their keys do
     // (in the intro card and the scorecard)
     root.querySelectorAll(".qt-reset").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); restart(); }));
-    root.querySelectorAll(".qt-next").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); nextQuote(); }));
+    // (and any elsewhere on the page, e.g. templates/page-quote-play.html's "Another" links)
+    document.querySelectorAll(".qt-next").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); nextQuote(); }));
     document.addEventListener("keyup", (e) => { if (e.key === "Tab") tabDown = false; });
     window.addEventListener("blur", () => { tabDown = false; });
     // (a new width is caught by holdHeight's ResizeObserver, which starts over)
