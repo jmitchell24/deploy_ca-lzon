@@ -50,11 +50,17 @@ SOFTWARE.
     canvas.className = 'fluid-bg';
     canvas.setAttribute('aria-hidden', 'true');
     document.body.append(canvas);
-    resizeCanvas();
+    // (sized just after config, below: scaleByPixelRatio reads config.MAX_PIXEL_RATIO)
 
     let config = {
         SIM_RESOLUTION: 128,
         DYE_RESOLUTION: 1024,
+        // added: the baseline window (CSS px) that the sizes are tuned for. SIM_ /
+        // DYE_RESOLUTION and the puffs' size scale from it to the actual window, so the smoke
+        // looks the same on a phone, a laptop or an ultrawide (scaledResolution, puffRadius).
+        // 0 for either = the original window-relative behaviour.
+        RES_BASELINE_W: 1570,
+        RES_BASELINE_H: 1057,
         CAPTURE_RESOLUTION: 512,
         DENSITY_DISSIPATION: 1,
         VELOCITY_DISSIPATION: 0.2,
@@ -67,6 +73,14 @@ SOFTWARE.
         COLORFUL: false,    // tuned: puffs use the accent colour (original true)
         COLOR_UPDATE_SPEED: 10,
         PAUSED: false,
+        // added: idling (see update): IDLE_S after the last puff the smoke fades out over
+        // IDLE_FADE_S, the textures are wiped and the loop stops until the next puff
+        IDLE_S: 10,
+        IDLE_FADE_S: 0.6,
+        // added: the canvas's pixel density is capped at this (scaleByPixelRatio): the
+        // final composite runs once per canvas pixel, and soft smoke doesn't need a 2× or
+        // 3× screen's full density
+        MAX_PIXEL_RATIO: 1,
         BACK_COLOR: { r: 0, g: 0, b: 0 },
         TRANSPARENT: true,
         BLOOM: true,
@@ -79,6 +93,7 @@ SOFTWARE.
         SUNRAYS_RESOLUTION: 196,
         SUNRAYS_WEIGHT: 1.0,
     }
+    resizeCanvas();
 
     function pointerPrototype () {
         this.id = -1;
@@ -578,6 +593,36 @@ SOFTWARE.
         }
     `);
 
+    // Several splats in one pass (added for the typing puffs): the same Gaussian as
+    // splatShader, summed over up to MAX_SPLATS points. Splats are additive, so this
+    // matches running them one at a time, but a frame's puffs cost one pass per target
+    // instead of one each (see splatMany).
+    const MAX_SPLATS = 32;
+    const multiSplatShader = compileShader(gl.FRAGMENT_SHADER, `
+        precision highp float;
+        precision highp sampler2D;
+
+        varying vec2 vUv;
+        uniform sampler2D uTarget;
+        uniform float aspectRatio;
+        uniform float radius;
+        uniform int count;
+        uniform vec2 points[MAX_SPLATS];
+        uniform vec3 colors[MAX_SPLATS];
+
+        void main () {
+            vec3 sum = vec3(0.0);
+            for (int i = 0; i < MAX_SPLATS; i++) {
+                if (i >= count) break;
+                vec2 p = vUv - points[i];
+                p.x *= aspectRatio;
+                sum += exp(-dot(p, p) / radius) * colors[i];
+            }
+            vec3 base = texture2D(uTarget, vUv).xyz;
+            gl_FragColor = vec4(base + sum, 1.0);
+        }
+    `, ['MAX_SPLATS ' + MAX_SPLATS]);
+
     const advectionShader = compileShader(gl.FRAGMENT_SHADER, `
         precision highp float;
         precision highp sampler2D;
@@ -804,6 +849,7 @@ SOFTWARE.
     const sunraysMaskProgram     = new Program(baseVertexShader, sunraysMaskShader);
     const sunraysProgram         = new Program(baseVertexShader, sunraysShader);
     const splatProgram           = new Program(baseVertexShader, splatShader);
+    const multiSplatProgram      = new Program(baseVertexShader, multiSplatShader);
     const advectionProgram       = new Program(baseVertexShader, advectionShader);
     const divergenceProgram      = new Program(baseVertexShader, divergenceShader);
     const curlProgram            = new Program(baseVertexShader, curlShader);
@@ -813,9 +859,56 @@ SOFTWARE.
 
     const displayMaterial = new Material(baseVertexShader, displayShaderSource);
 
+    /** The grid sizes in use (short side, cells), for the tuner's readout. */
+    const effectiveRes = { sim: 0, dye: 0, side: 0 };
+
+    /**
+     * Scales a grid size given for the baseline window to this one, so a grid cell covers
+     * about the same number of screen pixels everywhere: the smoke's texture, swirl size and
+     * motion look the same on a phone and a big monitor, and a small screen costs less.
+     * The size is the grid's short side; its long side follows the window's aspect ratio
+     * (getResolution), so scaling by the short side keeps cells the same size in both
+     * directions, ultrawides included. Clamped to [min, max]. With no baseline, the size
+     * is used as is (the original behaviour).
+     * @param {number} res cells on the short side, at the baseline
+     * @param {number} min
+     * @param {number} max
+     */
+    function scaledResolution (res, min, max) {
+        if (!hasBaseline()) return res;
+        const baseSide = Math.min(config.RES_BASELINE_W, config.RES_BASELINE_H);
+        const side = Math.min(canvas.clientWidth, canvas.clientHeight) || baseSide;
+        effectiveRes.side = side;
+        return Math.round(Math.min(max, Math.max(min, res * side / baseSide)));
+    }
+
+    /** Whether a baseline window is set (see config.RES_BASELINE_W / _H). */
+    function hasBaseline () {
+        return config.RES_BASELINE_W > 0 && config.RES_BASELINE_H > 0;
+    }
+
+    /**
+     * The shader radius for a puff of size RADIUS (puff.RADIUS, as tuned on the baseline
+     * window), so a puff is the same size in screen pixels on any window. The splat is
+     * exp(-d² / radius) with d in canvas heights, widened by the aspect ratio in landscape
+     * (correctRadius), so on the baseline its pixel spread goes with sqrt(radius) × height;
+     * keeping that spread here means scaling by (baseline height / height)². Without a
+     * baseline: the original, window-relative size.
+     * @param {number} radius as SPLAT_RADIUS
+     */
+    function puffRadius (radius) {
+        if (!hasBaseline()) return correctRadius(radius / 100.0);
+        const bw = config.RES_BASELINE_W, bh = config.RES_BASELINE_H;
+        const atBaseline = radius / 100.0 * Math.max(1, bw / bh);
+        const h = canvasSize.height || bh; // tracked by a ResizeObserver: no layout read
+        return atBaseline * (bh / h) ** 2;
+    }
+
     function initFramebuffers () {
-        let simRes = getResolution(config.SIM_RESOLUTION);
-        let dyeRes = getResolution(config.DYE_RESOLUTION);
+        effectiveRes.sim = scaledResolution(config.SIM_RESOLUTION, 16, 512);
+        effectiveRes.dye = scaledResolution(config.DYE_RESOLUTION, 128, 2048);
+        let simRes = getResolution(effectiveRes.sim);
+        let dyeRes = getResolution(effectiveRes.dye);
 
         const texType = ext.halfFloatTexType;
         const rgba    = ext.formatRGBA;
@@ -1006,15 +1099,39 @@ SOFTWARE.
     /**
      * Puff settings (tunable in the panel, see buildTuner):
      * RADIUS as SPLAT_RADIUS (the mouse used 0.25); BRIGHTNESS a multiple of a mouse
-     * splat's colour; DRIFT the leftward push; SPREAD the most up or down push either way.
+     * splat's colour; DRIFT the leftward push; SPREAD the most up or down push either way;
+     * REVERSE_BRIGHTNESS scales BRIGHTNESS for reverse puffs (the end-of-game wave).
      */
-    const puff = { RADIUS: 0.02, BRIGHTNESS: 2.1, DRIFT: 40, SPREAD: 80 };
+    const puff = { RADIUS: 0.02, BRIGHTNESS: 2.1, DRIFT: 40, SPREAD: 80, REVERSE_BRIGHTNESS: 0.5 };
     /** Puffs waiting for the next frame: { x, y, dx, dy, color } in texture coordinates. */
     const puffQueue = [];
 
     let lastUpdateTime = Date.now();
     let colorUpdateTimer = 0.0;
-    update();
+
+    // Idling (added): Pavel's loop renders every frame forever, even with nothing on
+    // screen. Here, IDLE_S after the last puff (lastActivity) the smoke fades to nothing
+    // over IDLE_FADE_S (the dye scaled down on the GPU each frame), then the dye, velocity
+    // and pressure are wiped, one empty frame is drawn, and the loop stops. wake() (a
+    // puff, a tuner change) starts it again.
+    /** Whether the loop is running (requestAnimationFrame pending). */
+    let running = false;
+    /** When the last puff or setting change came (ms, performance.now()). */
+    let lastActivity = performance.now();
+    /** When the fade-out began (ms), or null if not fading. */
+    let fadeStart = null;
+
+    /** Something happened: cancel any fade-out, and restart the loop if it stopped. */
+    function wake () {
+        lastActivity = performance.now();
+        fadeStart = null;
+        if (running) return;
+        running = true;
+        lastUpdateTime = Date.now(); // no huge first step after a pause
+        requestAnimationFrame(update);
+    }
+
+    wake();
 
     function update () {
         const dt = calcDeltaTime();
@@ -1024,8 +1141,50 @@ SOFTWARE.
         applyInputs();
         if (!config.PAUSED)
             step(dt);
+        if (idleFade(dt)) {
+            render(null); // the wiped, empty frame stays on screen
+            running = false;
+            return;
+        }
         render(null);
         requestAnimationFrame(update);
+    }
+
+    /**
+     * Runs the idle fade-out: from IDLE_S after the last activity, scales the dye towards
+     * zero each frame so it reaches 2% after IDLE_FADE_S, then wipes the textures.
+     * @param {number} dt frame time (s)
+     * @returns {boolean} true once wiped: the loop should stop
+     */
+    function idleFade (dt) {
+        if (!(config.IDLE_S > 0)) return false; // 0: never idle
+        const now = performance.now();
+        if (now - lastActivity < config.IDLE_S * 1000) return false;
+        fadeStart ??= now;
+        const fadeS = Math.max(config.IDLE_FADE_S, 0.001);
+        if (now - fadeStart < fadeS * 1000) {
+            scaleTexture(dye, Math.pow(0.02, dt / fadeS));
+            return false;
+        }
+        scaleTexture(dye, 0);
+        scaleTexture(velocity, 0);
+        scaleTexture(pressure, 0);
+        fadeStart = null;
+        return true;
+    }
+
+    /**
+     * Multiplies a double framebuffer's texture by a value on the GPU (0 wipes it).
+     * @param {object} target a createDoubleFBO result
+     * @param {number} value
+     */
+    function scaleTexture (target, value) {
+        gl.disable(gl.BLEND);
+        clearProgram.bind();
+        gl.uniform1i(clearProgram.uniforms.uTexture, target.read.attach(0));
+        gl.uniform1f(clearProgram.uniforms.value, value);
+        blit(target.write);
+        target.swap();
     }
 
     function calcDeltaTime () {
@@ -1070,10 +1229,9 @@ SOFTWARE.
             }
         });
 
-        while (puffQueue.length > 0) {
-            const p = puffQueue.shift();
-            splat(p.x, p.y, p.dx, p.dy, p.color, puff.RADIUS);
-        }
+        // all of this frame's puffs at once (a burst at the end of the wave can be 40)
+        if (puffQueue.length > 0)
+            splatMany(puffQueue.splice(0), puff.RADIUS);
     }
 
     function step (dt) {
@@ -1295,6 +1453,41 @@ SOFTWARE.
         dye.swap();
     }
 
+    /**
+     * Applies many splats with one pass per target (velocity, then dye), in chunks of
+     * MAX_SPLATS. Same result as calling splat() for each.
+     * @param {{x: number, y: number, dx: number, dy: number, color: {r: number, g: number, b: number}}[]} list
+     *     points in texture coordinates, pushes, and dye colours
+     * @param {number} radius as SPLAT_RADIUS (sized with puffRadius)
+     */
+    function splatMany (list, radius) {
+        const u = multiSplatProgram.uniforms;
+        const points = new Float32Array(2 * MAX_SPLATS);
+        const colors = new Float32Array(3 * MAX_SPLATS);
+        for (let start = 0; start < list.length; start += MAX_SPLATS) {
+            const chunk = list.slice(start, start + MAX_SPLATS);
+            chunk.forEach((p, i) => { points[2 * i] = p.x; points[2 * i + 1] = p.y; });
+
+            multiSplatProgram.bind();
+            gl.uniform1f(u.aspectRatio, canvas.width / canvas.height);
+            gl.uniform1f(u.radius, puffRadius(radius));
+            gl.uniform1i(u.count, chunk.length);
+            gl.uniform2fv(u['points[0]'], points);
+
+            chunk.forEach((p, i) => colors.set([p.dx, p.dy, 0], 3 * i));
+            gl.uniform3fv(u['colors[0]'], colors);
+            gl.uniform1i(u.uTarget, velocity.read.attach(0));
+            blit(velocity.write);
+            velocity.swap();
+
+            chunk.forEach((p, i) => colors.set([p.color.r, p.color.g, p.color.b], 3 * i));
+            gl.uniform3fv(u['colors[0]'], colors);
+            gl.uniform1i(u.uTarget, dye.read.attach(0));
+            blit(dye.write);
+            dye.swap();
+        }
+    }
+
     function correctRadius (radius) {
         let aspectRatio = canvas.width / canvas.height;
         if (aspectRatio > 1)
@@ -1314,17 +1507,21 @@ SOFTWARE.
      * @param {number} clientX viewport x, px
      * @param {number} clientY viewport y, px
      * @param {boolean} ok whether the typed character was right (wrong ones puff red)
+     * @param {boolean} [reverse] drift left to right instead (the end-of-game wave)
      */
-    function puffAt (clientX, clientY, ok) {
-        const rect = canvas.getBoundingClientRect();
-        const x = (clientX - rect.left) / rect.width;
-        const y = 1.0 - (clientY - rect.top) / rect.height;
+    function puffAt (clientX, clientY, ok, reverse = false) {
+        // the canvas is fixed at the viewport's top left; its size comes from a
+        // ResizeObserver (canvasSize) rather than measuring it here, which would be a
+        // layout read, forced if the page has just changed
+        const x = clientX / canvasSize.width;
+        const y = 1.0 - clientY / canvasSize.height;
         const base = ok ? (config.COLORFUL ? pointers[0].color : accentColor()) : { r: 0.15, g: 0.01, b: 0.01 };
-        const k = puff.BRIGHTNESS;
+        const k = puff.BRIGHTNESS * (reverse ? puff.REVERSE_BRIGHTNESS : 1);
         const color = { r: base.r * k, g: base.g * k, b: base.b * k };
-        const dx = -puff.DRIFT * (0.8 + 0.4 * Math.random());
+        const dx = (reverse ? 1 : -1) * puff.DRIFT * (0.8 + 0.4 * Math.random());
         const dy = puff.SPREAD * 2 * (Math.random() - 0.5);
         puffQueue.push({ x, y, dx, dy, color });
+        wake();
     }
 
     /** Hidden element styled with the accent colour, read back by accentColor. */
@@ -1339,31 +1536,73 @@ SOFTWARE.
      * @returns {{r: number, g: number, b: number}}
      */
     function accentColor () {
+        // cached briefly: reading the computed colour forces a style recalc, and the end
+        // of the wave asks for it dozens of times a frame
+        const now = performance.now();
+        if (accentCache && now - accentCache.at < ACCENT_CACHE_MS) return accentCache.color;
         // the accent is oklch(), and computed colours keep their colour space, so let a 2D
         // canvas convert it: paint one pixel with it and read back sRGB bytes
         accentCtx.clearRect(0, 0, 1, 1);
         accentCtx.fillStyle = getComputedStyle(accentProbe).color;
         accentCtx.fillRect(0, 0, 1, 1);
         const [r, g, b] = accentCtx.getImageData(0, 0, 1, 1).data;
-        return { r: r / 255 * 0.15, g: g / 255 * 0.15, b: b / 255 * 0.15 };
+        const color = { r: r / 255 * 0.15, g: g / 255 * 0.15, b: b / 255 * 0.15 };
+        accentCache = { at: now, color };
+        return color;
     }
+    /** The canvas's CSS size in px, kept current by a ResizeObserver (for puffAt). */
+    const canvasSize = { width: canvas.clientWidth || 1, height: canvas.clientHeight || 1 };
+    new ResizeObserver(([entry]) => {
+        canvasSize.width = entry.contentRect.width || 1;
+        canvasSize.height = entry.contentRect.height || 1;
+    }).observe(canvas);
+
+    /** How long accentColor reuses its last answer (ms); short, so hue changes still show. */
+    const ACCENT_CACHE_MS = 500;
+    /** accentColor's last answer: { at, color }, or null. */
+    let accentCache = null;
     /** 1×1 scratch canvas for accentColor's colour conversion. */
     const accentCtx = Object.assign(document.createElement('canvas'), { width: 1, height: 1 })
         .getContext('2d', { willReadFrequently: true });
 
-    window.addEventListener('qt:type', e => puffAt(e.detail.x, e.detail.y, e.detail.ok));
+    window.addEventListener('qt:type', e => puffAt(e.detail.x, e.detail.y, e.detail.ok, e.detail.reverse));
 
     // Quick and dirty tuning panel (prototype only): sliders and toggles for the puff and
     // simulation settings, with a live JSON readout to copy. Mouse-driven, since the
     // typing game owns the keyboard.
     //
-    // Settings are layered: the defaults in this file, then fluid-config.json (next to
-    // this file, same shape as the readout: the config to edit), then any tuner changes
-    // saved in localStorage. "reset" drops the saved changes, back to the config file.
-    /** localStorage key for saved tuner values. */
-    const TUNER_KEY = 'qt-fluid-tuner';
-    /** The config file, relative to the page (colocated with index.md). */
-    const CONFIG_URL = 'fluid-config.json';
+    // Settings: the defaults in this file, then the "fluid" section of the game's
+    // config.jsonc (next to this file; the readout shows that section, ready to paste in).
+    // Tuner changes aren't saved anywhere: a reload (or "reset") goes back to the file.
+    /**
+     * Parses JSON with comments (JSONC): drops line and block comments outside strings,
+     * then JSON.parse. Trailing commas aren't handled.
+     * @param {string} src
+     */
+    function parseJsonc(src) {
+        let out = "", i = 0;
+        while (i < src.length) {
+            const c = src[i], n = src[i + 1];
+            if (c === '"') {                              // a string: copy it whole
+                const start = i++;
+                while (i < src.length && src[i] !== '"') i += src[i] === "\\" ? 2 : 1;
+                out += src.slice(start, ++i);
+            } else if (c === "/" && n === "/") {          // line comment
+                while (i < src.length && src[i] !== "\n") i++;
+            } else if (c === "/" && n === "*") {          // block comment
+                const end = src.indexOf("*/", i + 2);
+                i = end < 0 ? src.length : end + 2;
+            } else {
+                out += c; i++;
+            }
+        }
+        return JSON.parse(out);
+    }
+
+    /** The game's config file, relative to the page (colocated with index.md). */
+    const CONFIG_URL = 'config.jsonc';
+    /** This effect's section of the config file. */
+    const CONFIG_SECTION = 'fluid';
 
     /**
      * Tunables: [group, object, key, min, max, step, after]; booleans become toggles and
@@ -1375,6 +1614,7 @@ SOFTWARE.
         ['puff', puff, 'BRIGHTNESS', 0.2, 15, 0.1],
         ['puff', puff, 'DRIFT', 0, 1500, 10],
         ['puff', puff, 'SPREAD', 0, 1000, 10],
+        ['puff', puff, 'REVERSE_BRIGHTNESS', 0, 2, 0.05],
         ['sim', config, 'DENSITY_DISSIPATION', 0, 4, 0.05],
         ['sim', config, 'VELOCITY_DISSIPATION', 0, 4, 0.05],
         ['sim', config, 'PRESSURE', 0, 1, 0.05],
@@ -1382,6 +1622,8 @@ SOFTWARE.
         ['sim', config, 'COLOR_UPDATE_SPEED', 0, 30, 0.5],
         ['sim', config, 'SIM_RESOLUTION', 32, 256, 32, initFramebuffers],
         ['sim', config, 'DYE_RESOLUTION', 128, 1024, 128, initFramebuffers],
+        ['sim', config, 'RES_BASELINE_W', 0, 3840, 1, initFramebuffers],
+        ['sim', config, 'RES_BASELINE_H', 0, 2160, 1, initFramebuffers],
         ['look', config, 'SHADING', null, null, null, updateKeywords],
         ['look', config, 'COLORFUL'],
         ['look', config, 'BLOOM', null, null, null, updateKeywords],
@@ -1389,21 +1631,40 @@ SOFTWARE.
         ['look', config, 'BLOOM_THRESHOLD', 0, 1, 0.05],
         ['look', config, 'SUNRAYS', null, null, null, updateKeywords],
         ['look', config, 'SUNRAYS_WEIGHT', 0.3, 1, 0.05],
+        ['look', config, 'MAX_PIXEL_RATIO', 0.5, 3, 0.25],
         ['look', config, 'PAUSED'],
+        ['idle', config, 'IDLE_S', 0, 60, 1],
+        ['idle', config, 'IDLE_FADE_S', 0, 3, 0.1],
     ];
 
-    /** Builds the panel, applies saved values, and keeps the JSON readout current. */
+    /**
+     * Whether this is the local test server (zola serve), where the tuner shows: a local or
+     * private-network host, or a non-default port. The live site gets no panel, but its
+     * settings still come from config.jsonc.
+     */
+    function isTestServer () {
+        const h = location.hostname;
+        return location.port !== ''
+            || ['localhost', '127.0.0.1', '::1', '[::1]', ''].includes(h)
+            || h.endsWith('.local')
+            || /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h);
+    }
+
+    /**
+     * Builds the panel (shown on the test server only), applies config.jsonc's values, and
+     * keeps the JSON readout current.
+     */
     function buildTuner () {
         const defaults = snapshot();
         const style = document.createElement('style');
         style.textContent = `
             .qt-tuner { position: fixed; left: .75rem; bottom: .75rem; z-index: 50;
                 max-height: calc(100vh - 1.5rem); overflow: auto; width: 17rem;
-                font: 12px/1.3 ui-monospace, monospace; color: #ddd;
+                font: var(--font-size-xs)/1.3 ui-monospace, monospace; color: #ddd;
                 background: rgba(10,10,10,.85); border: 1px solid #444; border-radius: 4px; }
             .qt-tuner summary { cursor: pointer; padding: .4rem .6rem; user-select: none; }
             .qt-tuner .qt-tb { padding: 0 .6rem .6rem; display: grid; gap: .3rem; }
-            .qt-tuner h4 { margin: .5rem 0 0; font-size: 11px; color: #888; text-transform: uppercase; }
+            .qt-tuner h4 { margin: var(--spacer-sm) 0 0; font-size: var(--font-size-xs); color: #888; text-transform: uppercase; }
             .qt-tuner label { display: grid; grid-template-columns: 1fr auto; gap: 0 .5rem; }
             .qt-tuner label input[type=range] { grid-column: 1 / -1; width: 100%; }
             .qt-tuner textarea { width: 100%; height: 9rem; font: inherit; color: inherit;
@@ -1441,6 +1702,7 @@ SOFTWARE.
                 show();
                 after?.();
                 save();
+                wake(); // show the change, even if the smoke had gone idle
             });
             if (isBool) label.append(name, input); else label.append(name, val, input);
             box.append(label);
@@ -1460,13 +1722,33 @@ SOFTWARE.
         const reset = document.createElement('button');
         reset.textContent = 'reset';
         reset.addEventListener('click', () => {
-            try { localStorage.removeItem(TUNER_KEY); } catch {}
             apply(defaults);
             apply(fileConfig);
         });
         btns.append(copy, reset);
-        box.append(btns, out);
-        document.body.append(root);
+        // the grid sizes actually in use, after scaling to this window
+        const status = document.createElement('div');
+        status.style.whiteSpace = 'pre-line';
+        const showStatus = () => {
+            const loop = !running ? 'idle (stopped)' : fadeStart !== null ? 'fading out' : 'running';
+            const wh = (t) => t ? `${t.width}×${t.height}` : '–';
+            const ratio = (canvas.width / (canvas.clientWidth || 1)).toFixed(2);
+            // the real sizes: the canvas's drawing buffer and each GPU texture
+            status.textContent = [
+                `loop: ${loop}`,
+                `canvas: ${wh(canvas)} (css ${canvas.clientWidth}×${canvas.clientHeight}, ×${ratio}; screen ×${window.devicePixelRatio || 1})`,
+                `sim: ${wh(velocity)}${hasBaseline() ? '' : ' (fixed)'}`,
+                `dye: ${wh(dye)}`,
+                `bloom: ${config.BLOOM ? wh(bloom) : 'off'}`,
+                `sunrays: ${config.SUNRAYS ? wh(sunrays) : 'off'}`,
+            ].join('\n');
+        };
+        box.append(status, btns, out);
+        if (isTestServer()) {
+            document.body.append(root);
+            showStatus();
+            setInterval(showStatus, 500);
+        }
 
         /** Current values, grouped like the panel. */
         function snapshot () {
@@ -1484,40 +1766,22 @@ SOFTWARE.
             initFramebuffers();
             inputs.forEach(i => i.show());
             save();
+            wake();
         }
-        /**
-         * Refreshes the JSON readout and saves to localStorage only the values that differ
-         * from the config file (so later edits to the file still show through). Nothing is
-         * saved until the config has loaded.
-         */
+        /** Refreshes the JSON readout (the settings are only kept in memory). */
         function save () {
-            const s = snapshot();
-            out.value = JSON.stringify(s, null, 1);
-            if (base == null) return;
-            const diff = {};
-            for (const g in s) for (const k in s[g])
-                if (s[g][k] !== base[g][k]) (diff[g] ??= {})[k] = s[g][k];
-            try {
-                if (Object.keys(diff).length) localStorage.setItem(TUNER_KEY, JSON.stringify(diff));
-                else localStorage.removeItem(TUNER_KEY);
-            } catch {}
+            out.value = JSON.stringify({ [CONFIG_SECTION]: snapshot() }, null, 1);
         }
 
-        /** fluid-config.json's values, or null if it couldn't be loaded. */
+        /** config.jsonc's "fluid" section, or null if it couldn't be loaded. */
         let fileConfig = null;
-        /** Built-in defaults with the config file applied: what saved changes are against. */
-        let base = null;
-        let saved = null;
-        try { saved = JSON.parse(localStorage.getItem(TUNER_KEY)); } catch {}
         fetch(CONFIG_URL, { cache: 'no-cache' })
-            .then(res => res.ok ? res.json() : null)
+            .then(res => res.ok ? res.text().then(parseJsonc) : null)
             .catch(() => null)
             .then(cfg => {
-                fileConfig = cfg;
-                if (cfg == null) console.warn(`fluid: ${CONFIG_URL} not loaded; using built-in defaults`);
+                fileConfig = cfg?.[CONFIG_SECTION] ?? null;
+                if (fileConfig == null) console.warn(`fluid: no "${CONFIG_SECTION}" in ${CONFIG_URL}; using built-in defaults`);
                 apply(fileConfig);
-                base = snapshot();
-                apply(saved);
             });
     }
 
@@ -1631,7 +1895,9 @@ SOFTWARE.
     }
 
     function scaleByPixelRatio (input) {
-        let pixelRatio = window.devicePixelRatio || 1;
+        // capped (MAX_PIXEL_RATIO, added): a 2× screen's full density is 4× the pixels to
+        // composite every frame, for smoke that's soft anyway
+        let pixelRatio = Math.min(window.devicePixelRatio || 1, config.MAX_PIXEL_RATIO || Infinity);
         return Math.floor(input * pixelRatio);
     }
 

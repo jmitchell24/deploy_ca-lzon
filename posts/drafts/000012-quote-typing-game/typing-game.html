@@ -1,0 +1,1093 @@
+<style>
+    /*
+     * Quote typer (prototype): the quote is shown as a placeholder; typed characters
+     * light up (correct) or turn red (wrong) over it. Keys are read from the whole page,
+     * so there is nothing to click first. The timer starts on the first key; when the
+     * whole quote is typed (mistakes and all), the rule, attribution and scorecard (speed,
+     * accuracy, time, reset keys) rise in under it; until then only the quote shows.
+     * Tab + Space resets at any time; Tab + Q resets with a random quote from the site
+     * (/quotes/pages.json).
+     *
+     * Styled and animated like the single quote page (templates/page-quotes.html): the
+     * site's .quote-showcase figure gives the layout, type and transitions
+     * (sass/lzon/_component-qotd.scss). The intro mirrors ts/qotd.ts initQuoteShowcase:
+     * after a short pause the quote rises and fades in as it types in (the attribution
+     * waits for the end of the game, see revealEnd()). That code isn't used directly because it would
+     * split the per-character spans, so .qt-pre / .qt-typing stand in for its
+     * .pre-type / .typing classes.
+     */
+    #qt {
+        --qt-error: #e05a5a;
+        /* timings and motion: defaults here, set from config.jsonc's "game" section by
+           applyGameConfig() (the script's own copies of these come from there too) */
+        --qt-ok-fade: .6s;         /* typing: colour fade of a correct character */
+        --qt-hop: .44s;            /* typing: pop and bounce of a typed character */
+        --qt-hop-scale: 1.125;
+        --qt-hop-lift: 0.07em;
+        --qt-intro-char-fade: .3s; /* intro: each character's fade in */
+        --qt-hl-slide: .12s;       /* highlight: slide to the next character */
+        --qt-handoff: .25s;        /* highlight: the line handoff */
+        --qt-wave-fade: .6s;       /* end wave: colour fade, and the fade back */
+        --qt-reveal: 1.2s;         /* end: attribution / scorecard / intro card rise */
+        --qt-leave: .3s;           /* reset: each part dropping away */
+        margin: var(--spacer-lg) 0;
+        /* the quote and scorecard centred in the game's height, which holdHeight keeps at
+           the tallest quote so far: a shorter quote sits in the middle, not at the top */
+        display: flex; flex-direction: column; justify-content: center;
+    }
+    #qt [hidden] { display: none !important; }
+
+    /* Centre the game between the page's meta box and its pager. The reading column
+       already grows to fill the window (main's flex-grow-childs), but the row inside it
+       doesn't, so the spare height collected under the post. On a page with the game only
+       (:has), the row fills the column and the post content fills the row, centring what's
+       in it. (The post's container chain is templates/page-blog.html's.) */
+    .container-reading:has(#qt) > x-row { flex: 1; }
+    #post-content:has(#qt) { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    /* the post's markdown wraps the embed in a <p>, which the browser closes at the game's
+       <div>: that leftover paragraph (holding only this <style>) and any empty one after
+       it would add their margins on one side. Hidden: a <style> still applies when hidden. */
+    #post-content:has(#qt) > p:has(> style), #post-content:has(#qt) > p:empty { display: none; }
+    /* break-spaces, not pre-wrap: a space at the end of a line keeps its width instead of
+       hanging past the edge at zero width, so the highlight shows on it and it doesn't
+       look skipped. Line breaks (\n, in verse) are kept. */
+    #qt blockquote { white-space: break-spaces; word-break: break-word; }
+
+    /* muted placeholder; deleting snaps back to it */
+    #qt .qt-ch { color: var(--color-gray); opacity: .55; transition: color .08s, opacity .08s; }
+    /* a correct character fades muted → accent → body text colour. (paint() only touches
+       the characters a key changed, so the animation only plays when a character newly
+       becomes correct.) */
+    #qt .qt-ok { color: var(--color-lighter); opacity: 1; animation: qt-ok-fade var(--qt-ok-fade) ease-out, qt-hop var(--qt-hop); }
+    #qt .qt-bad { animation: qt-hop var(--qt-hop); }
+    /* finished: the typing animation (colour fade and pop) replays as a wave from the
+       last character back to the first; each character's delay is set in celebrate() */
+    #qt .qt-ok.qt-wave { animation: qt-wave-fade var(--qt-wave-fade) ease-out, qt-wave-hop var(--qt-hop); transition: color var(--qt-wave-fade) ease; }
+    /* held on the accent after the wave's fade; removing it (celebrate()) fades to body colour */
+    #qt .qt-ok.qt-wave.qt-held { color: var(--color-primary); }
+    /* a typed character pops: lifts and scales up, then settles back. Scaling needs inline-blocks (see
+       reset()); each word is a no-wrap group so lines still break only at spaces. */
+    #qt .qt-word { white-space: nowrap; }
+    #qt .qt-glyph { display: inline-block; }
+    @keyframes qt-hop {
+        /* the scale pops up and back over the first half; the lift lands with a bounce:
+           up decelerating (ease-out cubic), down accelerating (ease-in cubic), then two
+           smaller hops. Individual translate / scale properties, so they can differ. */
+        0%   { translate: 0 0;         scale: 1;     animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+        25%  { translate: 0 calc(-1 * var(--qt-hop-lift)); scale: var(--qt-hop-scale); animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
+        50%  { translate: 0 0;         scale: 1;     animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+        65%  { translate: 0 calc(-0.36 * var(--qt-hop-lift));              animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
+        80%  { translate: 0 0;                       animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+        90%  { translate: 0 calc(-0.11 * var(--qt-hop-lift));              animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
+        100% { translate: 0 0;         scale: 1; }
+    }
+    /* copies of qt-ok-fade and qt-hop for the end-of-game wave: a new animation name is
+       what makes the browser restart it (keep these in step with the originals) */
+    @keyframes qt-wave-fade {
+        /* unlike qt-ok-fade, ends on the accent: wave characters hold it (.qt-held) until
+           the whole wave is done, then all fade to the body colour together */
+        0%   { color: var(--color-gray); opacity: .55; }
+        25%  { color: var(--color-primary); opacity: 1; }
+        100% { color: var(--color-primary); opacity: 1; }
+    }
+    @keyframes qt-wave-hop {
+        /* the scale pops up and back over the first half; the lift lands with a bounce:
+           up decelerating (ease-out cubic), down accelerating (ease-in cubic), then two
+           smaller hops. Individual translate / scale properties, so they can differ. */
+        0%   { translate: 0 0;         scale: 1;     animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+        25%  { translate: 0 calc(-1 * var(--qt-hop-lift)); scale: var(--qt-hop-scale); animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
+        50%  { translate: 0 0;         scale: 1;     animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+        65%  { translate: 0 calc(-0.36 * var(--qt-hop-lift));              animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
+        80%  { translate: 0 0;                       animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+        90%  { translate: 0 calc(-0.11 * var(--qt-hop-lift));              animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
+        100% { translate: 0 0;         scale: 1; }
+    }
+    @keyframes qt-ok-fade {
+        0%   { color: var(--color-gray); opacity: .55; }
+        25%  { color: var(--color-primary); opacity: 1; }
+        100% { color: var(--color-lighter); opacity: 1; }
+    }
+    #qt .qt-bad { color: var(--qt-error); opacity: 1; }
+    /* a wrong space has nothing to colour, so it gets an underline */
+    #qt .qt-bad.qt-space { text-decoration: underline; }
+    /* next character to type: one faint highlight, slanted to match the italic text, that
+       slides from character to character (placed by placeHighlight). Drawn as a
+       translucent overlay (a background can't be skewed); it's light enough that the
+       letter shows through. */
+    #qt blockquote { position: relative; }
+    #qt .qt-hl {
+        position: absolute;
+        left: 0;
+        top: 0;
+        /* muted tint with an accent underline (an inset shadow, so the box keeps its size;
+           the skew leaves the bottom edge level) */
+        background: color-mix(in srgb, var(--color-gray) 22%, transparent);
+        box-shadow: inset 0 calc(-1 * var(--border-md)) 0 var(--color-primary);
+        border-radius: 2px;
+        pointer-events: none;
+        transition: transform var(--qt-hl-slide) ease-out, width var(--qt-hl-slide) ease-out, opacity .2s ease;
+    }
+    /* moving to another line (or re-placing after a resize): jump, don't slide across */
+    #qt .qt-hl.qt-jump { transition: opacity .2s ease; }
+    #qt .qt-hl.qt-off { opacity: 0; }
+    /* during the end-of-game wave the cursor follows the characters as an underline only */
+    #qt .qt-hl.qt-wave-cursor { background: transparent; }
+    /* hide with no fade (the end of the wave) */
+    #qt .qt-hl.qt-instant { transition: none; }
+    /* moving down a line: the old highlight slides right and fades out while the new one
+       slides right into place and fades in (lineHandoff) */
+    #qt .qt-hl.qt-handoff-in  { transition: transform var(--qt-handoff) ease-out, opacity var(--qt-handoff) ease-out; }
+    #qt .qt-hl.qt-handoff-out { transition: transform var(--qt-handoff) ease-in, opacity var(--qt-handoff) ease-in; }
+    /* not yet typed in by the intro: transparent, keeping its space so wrapping never
+       shifts. During the intro (.qt-typing) each character fades in as it's revealed,
+       at the same cadence as before (INTRO_MS_PER_CHAR); a fade still running when the
+       intro ends finishes on its own. */
+    #qt .qt-unrevealed { opacity: 0; }
+    #qt.qt-typing .qt-ch { transition: opacity var(--qt-intro-char-fade) ease-out; }
+
+    #qt .qt-foot {
+        display: flex; flex-direction: column; align-items: center; gap: var(--spacer-md);
+        font-size: var(--font-size-xs); text-align: center;
+    }
+    #qt .qt-result { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--spacer-lg); }
+    #qt .qt-stat { font-size: var(--font-size-sm); }  /* the labels (the number sets its own size) */
+    #qt .qt-stat b { display: block; font-size: var(--font-size-lg); color: var(--color-primary); }
+    /* an empty number (before the first finish) still takes a line, so the hidden scorecard
+       reserves its full height from the start and nothing moves when it's filled in */
+    #qt .qt-stat b:empty::before { content: "\00a0"; }
+    /* the error count is in the error colour when there are any */
+    #qt .qt-stat b.qt-err.qt-has-err { color: var(--qt-error); }
+
+    /* intro states (see the note above) */
+    #qt.qt-pre blockquote { visibility: hidden; opacity: 0; transform: translateY(2em); }
+
+    /* Only the quote shows while playing. The rule, attribution and scorecard are hidden
+       (keeping their space, so nothing moves) and rise and fade in after the game, with
+       the quote's own intro motion (the site's .quote-showcase blockquote transition):
+       the attribution once the quote's end animation is over (.qt-show-cap), then the
+       scorecard once the attribution's is (.qt-show-foot); see revealEnd(). Hiding is
+       instant, so a reset clears them at once. !important and the id beat the site's
+       figcaption transition (also !important). */
+    #qt figcaption, #qt .qt-foot {
+        visibility: hidden; opacity: 0; transform: translateY(2em);
+        transition: none !important;
+    }
+    #qt.qt-show-cap figcaption, #qt.qt-show-foot .qt-foot {
+        visibility: visible; opacity: 1; transform: none;
+        transition: opacity var(--qt-reveal) ease, transform var(--qt-reveal) cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        #qt.qt-show-cap figcaption, #qt.qt-show-foot .qt-foot { transition: none !important; }
+    }
+
+    /* Leaving (on reset, see leave()): the scorecard, then the attribution, then the quote
+       drop a little and fade out, one after another. Then the next quote's intro plays.
+       .qt-snap turns transitions off for the switch to the next quote's start state. */
+    #qt.qt-leave-foot .qt-foot,
+    #qt.qt-leave-cap figcaption,
+    #qt.qt-leave-quote blockquote,
+    #qt.qt-leave-quote .qt-introcard {
+        opacity: 0; transform: translateY(0.75em);
+        transition: opacity var(--qt-leave) ease-in, transform var(--qt-leave) ease-in !important;
+    }
+    #qt.qt-snap blockquote, #qt.qt-snap figcaption, #qt.qt-snap .qt-foot,
+    #qt.qt-snap .qt-introcard { transition: none !important; }
+
+    /* The intro card: play instructions under the quote, styled like the attribution
+       (the site's .quote-showcase figcaption: its dashed rule, size and spacing, copied)
+       and in the same spot: the figure is a grid here, and the card is placed at the top
+       of the attribution's row but positioned absolutely, so it takes no space: it
+       overlaps the room below (the attribution, the frame's padding and the reserved
+       scorecard), which it never shares the screen with. Showing or hiding it never
+       changes the layout. It rises in when the quote's intro is done (.qt-show-intro)
+       and drops away on the first key; the attribution takes the spot at the end. */
+    /* align-items: start, not the site's centre: the card and the attribution share a row,
+       and centring would push the shorter one down, away from the quote */
+    #qt figure.quote-showcase { display: grid; justify-items: center; align-content: center; align-items: start; position: relative; }
+    #qt figure > blockquote { grid-row: 1; }
+    #qt figure > figcaption, #qt figure > .qt-introcard { grid-row: 2; grid-column: 1; }
+    /* positioned against its grid area (the attribution's row), out of the flow */
+    #qt figure > .qt-introcard { position: absolute; top: 0; left: 0; right: 0; }
+    #qt .qt-introcard {
+        display: flex; flex-direction: column; align-items: center; gap: var(--spacer-xs);
+        font-size: var(--font-size-sm);
+        visibility: hidden; opacity: 0; transform: translateY(0.75em);
+        transition: opacity var(--qt-leave) ease-in, transform var(--qt-leave) ease-in, visibility 0s var(--qt-leave);
+    }
+    /* link rows: each link, key hint and separator is its own item, spaced by the gap
+       (not by spaces in the markup), wrapping and centred on a narrow screen */
+    #qt .qt-actions {
+        display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
+        gap: var(--spacer-xs) var(--spacer-sm);
+        font-size: var(--font-size-sm);
+    }
+    #qt .qt-introcard .qt-actions { margin-top: var(--spacer-sm); }
+    #qt .qt-kbd-warn { margin-top: var(--spacer-xs); font-weight: bold; font-style: italic; }
+    #qt .qt-introcard::before {
+        content: ""; width: 6rem; margin-bottom: var(--spacer-xs);
+        border-top: var(--border-md) dashed var(--color-dark);
+    }
+    #qt.qt-show-intro .qt-introcard {
+        visibility: visible; opacity: 1; transform: none;
+        transition: opacity var(--qt-reveal) ease, transform var(--qt-reveal) cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #qt.qt-show-intro.qt-intro-enter .qt-introcard { transform: translateY(2em); opacity: 0; transition: none; }
+    /* leaving (a reset before the first key): drops away with the quote */
+    #qt.qt-show-intro.qt-leave-quote .qt-introcard {
+        opacity: 0; transform: translateY(0.75em);
+        transition: opacity var(--qt-leave) ease-in, transform var(--qt-leave) ease-in;
+    }
+    @media (prefers-reduced-motion: reduce) { #qt .qt-introcard { transition: none !important; } }
+</style>
+
+<div id="qt" class="qt-pre">
+    <figure class="quote-showcase">
+        <!-- data-qt-text / data-qt-label: text from config.jsonc's game.text (applyText) -->
+        <blockquote class="text-serif text-base text-italic" data-qt-label="QUOTE_LABEL" aria-label="Type this quote"></blockquote>
+        <div class="qt-introcard text-sans-serif text-mute">
+            <span data-qt-text="INSTRUCTIONS">type this quote quickly and without mistakes</span>
+            <span class="qt-kbd-warn" data-qt-text="KEYBOARD_WARNING" hidden>This game is best played on a physical keyboard</span>
+            <div class="qt-actions">
+                <a href="#" class="qt-next" role="button" data-qt-text="NEXT">next quote</a>
+                <span data-qt-text="NEXT_KEYS">(tab + q)</span>
+            </div>
+        </div>
+        <figcaption class="text-sans-serif text-mute">
+            <span class="quote-showcase-author"></span>
+        </figcaption>
+    </figure>
+    <div class="qt-foot text-sans-serif text-mute">
+        <div class="qt-result">
+            <div class="qt-stat"><b class="qt-wpm"></b><span data-qt-text="WPM">words / min</span></div>
+            <div class="qt-stat"><b class="qt-acc"></b><span data-qt-text="ACCURACY">accuracy</span></div>
+            <div class="qt-stat"><b class="qt-err"></b><span data-qt-text="ERRORS">errors</span></div>
+            <div class="qt-stat"><b class="qt-time"></b><span data-qt-text="SECONDS">seconds</span></div>
+        </div>
+        <div class="qt-actions">
+            <a href="#" class="qt-reset" role="button" data-qt-text="RESET">reset</a>
+            <span data-qt-text="RESET_KEYS">(tab + space)</span>
+            <span data-qt-text="SEPARATOR">·</span>
+            <a href="#" class="qt-next" role="button" data-qt-text="NEXT">next quote</a>
+            <span data-qt-text="NEXT_KEYS">(tab + q)</span>
+        </div>
+    </div>
+</div>
+
+<script>
+(() => {
+    /**
+     * The quote being typed: { id, text, author }, from the site's quotes (QUOTES_URL).
+     * Starts as the URL's quote (?quote=<id>), else START_QUOTE_ID; Tab + Q swaps in a
+     * random one. Null until the quotes have loaded.
+     */
+    let QUOTE = null;
+    /**
+     * The quote to start on when the URL doesn't name one (or names one that doesn't
+     * exist): config.jsonc's game.START_QUOTE_ID.
+     */
+    let START_QUOTE_ID = 1;
+
+    /**
+     * The game's fixed text; config.jsonc's game.text overrides any of it (applyText). The
+     * page's own copies (data-qt-text / data-qt-label) start as these.
+     */
+    const TEXT = {
+        INSTRUCTIONS: "type this quote quickly and without mistakes",
+        RESET: "reset",
+        RESET_KEYS: "(tab + space)",
+        NEXT: "next quote",
+        NEXT_KEYS: "(tab + q)",
+        SEPARATOR: "·",
+        WPM: "words / min",
+        ACCURACY: "accuracy",
+        ERRORS: "errors",
+        SECONDS: "seconds",
+        AUTHOR_PREFIX: "— ",
+        ANONYMOUS: "Anonymous",
+        QUOTE_LABEL: "Type this quote",
+        KEYBOARD_WARNING: "This game is best played on a physical keyboard",
+    };
+    /** The quotes feed, as read by ts/qotd.ts: { pages: [{ text, author, work, ... }] }. */
+    const QUOTES_URL = "/quotes/pages.json";
+    /** The feed's quotes once loaded (see loadQuotes). */
+    let quotesPromise = null;
+
+    /**
+     * Keys accepted for characters a keyboard doesn't have: curly quotes and dashes take
+     * their plain versions, and a line break (in verse) takes Space or Enter.
+     */
+    const EQUIVALENT = { "’": "'", "‘": "'", "“": '"', "”": '"', "–": "-", "—": "-", "\n": " " };
+
+    /**
+     * Whether a typed character counts as the expected one.
+     * @param {string} expected the quote's character
+     * @param {string} typed the typed character ("\n" for Enter)
+     */
+    function matches(expected, typed) {
+        return typed === expected || EQUIVALENT[expected] === typed;
+    }
+
+    /** Loads (once) the site's quotes, tidied for typing: "…" spelled out as "...". */
+    function loadQuotes() {
+        quotesPromise ??= fetch(QUOTES_URL)
+            .then((res) => res.json())
+            .then((data) => data.pages
+                .map((p) => ({
+                    id: p.id,
+                    text: p.text.replace(/\r/g, "").replace(/…/g, "...").trim(),
+                    author: p.author ?? TEXT.ANONYMOUS,
+                }))
+                .filter((q) => q.text))
+            .catch((err) => { quotesPromise = null; throw err; });
+        return quotesPromise;
+    }
+
+    /** Swaps in a random quote from the site (never the current one) and starts it fresh. */
+    function nextQuote() {
+        loadQuotes().then((quotes) => {
+            const others = quotes.filter((q) => q.text !== QUOTE.text);
+            if (!others.length) return;
+            restart(others[Math.floor(Math.random() * others.length)]);
+        }).catch((err) => console.warn("quote typer: couldn't load quotes", err));
+    }
+
+    /** Time between each part starting to leave (ms). */
+    let LEAVE_STEP_MS = 150;
+    /** How long a part takes to leave (ms; the .qt-leave-* transition). */
+    let LEAVE_MS = 300;
+    /** Whether the intro card may show: true until the player types their first character. */
+    let introCardAllowed = true;
+
+    /** True while leave() runs; further resets are ignored until the next intro. */
+    let leaving = false;
+
+    /**
+     * Plays the exit: if the game was finished, the scorecard drops and fades, then the
+     * attribution, then the quote, LEAVE_STEP_MS apart; mid-game only the quote is
+     * showing, so it goes at once.
+     * @param {boolean} finished whether the game was finished (scorecard showing)
+     * @returns {Promise<void>} resolves once the quote has gone
+     */
+    function leave(finished) {
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return Promise.resolve();
+        const steps = finished ? ["qt-leave-foot", "qt-leave-cap", "qt-leave-quote"] : ["qt-leave-quote"];
+        return steps.reduce(
+            (p, cls, i) => p.then(() => i ? wait(LEAVE_STEP_MS) : null).then(() => root.classList.add(cls)),
+            Promise.resolve(),
+        ).then(() => wait(LEAVE_MS));
+    }
+
+    /**
+     * Resets the game: plays the exit, then starts the next quote (or the same one
+     * again) with its intro.
+     * @param {{text: string, author: string}} [quote] the next quote; the current one if omitted
+     */
+    function restart(quote = QUOTE) {
+        if (leaving) return;
+        leaving = true;
+        waveGen++; // drop the wave's pending puffs and cursor moves
+        highlight.classList.add("qt-off");
+        const finished = root.classList.contains("qt-done");
+        done = true; // no typing while leaving (reset() clears it)
+        leave(finished).then(() => {
+            QUOTE = quote;
+            // switch to the next quote's start state without animating, then play its intro
+            root.classList.add("qt-snap");
+            root.classList.remove("qt-leave-foot", "qt-leave-cap", "qt-leave-quote");
+            reset();
+            playIntro(false); // sets the hidden start state and commits it
+            root.classList.remove("qt-snap");
+            leaving = false;
+        });
+    }
+
+    /** Intro timing, from ts/qotd.ts (SHOWCASE_DELAY_MS, TYPE_MS_PER_CHAR). */
+    let INTRO_DELAY_MS = 150;
+    let INTRO_MS_PER_CHAR = 12;
+
+    const root = document.getElementById("qt");
+    const quoteEl = root.querySelector("blockquote");
+
+    /** One span per quote character, indexed like QUOTE.text. */
+    let spans = [];
+    /** What the player has typed so far. */
+    let typed = "";
+    /** Time of the first keystroke (ms), or null before typing starts. */
+    let startedAt = null;
+    /** True once the quote is complete; typing is ignored until reset. */
+    let done = false;
+    /** Count of keystrokes that added a wrong character, for accuracy. */
+    let mistakes = 0;
+    /** Count of keystrokes that added any character. */
+    let keystrokes = 0;
+    /** True while Tab is held, for the Tab + Space reset chord. */
+    let tabDown = false;
+    /** Bumped on each intro so a stale intro's timers stop. */
+    let introGen = 0;
+    /** Bumped on each reset so a finished game's pending wave puffs are dropped. */
+    let waveGen = 0;
+    /** The sliding highlight over the next character (see placeHighlight). */
+    const highlight = document.createElement("div");
+    highlight.className = "qt-hl";
+    highlight.setAttribute("aria-hidden", "true");
+    /** The highlighted character's line (offsetTop), to tell a slide from a line change. */
+    let lastTop = null;
+    /** Reused to measure a character's text box for the highlight. */
+    const highlightRange = document.createRange();
+    // the layout shifts when fonts load or the column resizes: re-place without sliding
+    new ResizeObserver(() => placeHighlight(true)).observe(quoteEl);
+
+    /** Builds the placeholder spans and clears all state. */
+    function reset() {
+        waveGen++;
+        highlight.classList.remove("qt-wave-cursor", "qt-instant");
+        quoteEl.replaceChildren();
+        // characters are inline-blocks (so they can scale), grouped per word in no-wrap
+        // spans so lines still only break at spaces; spaces and line breaks stay inline
+        let word = null;
+        spans = [...QUOTE.text].map((c) => {
+            const s = document.createElement("span");
+            s.textContent = c;
+            if (c === " " || c === "\n") {
+                s.className = "qt-ch qt-space";
+                quoteEl.append(s);
+                word = null;
+            } else {
+                s.className = "qt-ch qt-glyph";
+                if (!word) { word = document.createElement("span"); word.className = "qt-word"; quoteEl.append(word); }
+                word.append(s);
+            }
+            return s;
+        });
+        quoteEl.append(highlight);
+        lastTop = null;
+        lastPos = null;
+        // the prefix is config HTML; the author's name is quote data, so it's escaped
+        root.querySelector(".quote-showcase-author").innerHTML = TEXT.AUTHOR_PREFIX + escapeHtml(QUOTE.author);
+        typed = "";
+        startedAt = null;
+        done = false;
+        mistakes = keystrokes = 0;
+        root.classList.remove("qt-done", "qt-show-cap", "qt-show-foot", "qt-show-intro");
+        paint(true);
+        holdHeight();
+    }
+
+    /** Set once a real key press is seen: there is a keyboard, whatever the heuristic says. */
+    let hasKeyboard = false;
+    /** Fine pointers anywhere (mouse, trackpad, pen): a desktop or laptop, likely with a keyboard. */
+    const finePointer = matchMedia("(any-pointer: fine)");
+
+    /**
+     * Whether there's probably no physical keyboard: a touch device with no fine pointer
+     * (a phone, or a tablet without a trackpad). A heuristic: the web can't see keyboards.
+     * Wrong for a tablet with a keyboard but no trackpad, until a key is pressed.
+     */
+    function likelyNoKeyboard() {
+        return !hasKeyboard && !finePointer.matches && navigator.maxTouchPoints > 0;
+    }
+
+    /** config.jsonc's game.keyboard.WARN_ALWAYS: show the warning on every device. */
+    let KBD_WARN_ALWAYS = false;
+
+    /**
+     * Shows the intro card's keyboard warning when there's probably no keyboard, or always
+     * if the config says so (then a key press doesn't hide it either).
+     */
+    function updateKeyboardWarning() {
+        root.querySelector(".qt-kbd-warn").hidden = !(KBD_WARN_ALWAYS || likelyNoKeyboard());
+    }
+    finePointer.addEventListener("change", updateKeyboardWarning); // e.g. a mouse plugged in
+    updateKeyboardWarning();
+
+    /** The tallest the game has been at the current width (px), for holdHeight. */
+    let tallest = 0;
+    /** The window width tallest was measured at. */
+    let tallestWidth = 0;
+
+    /**
+     * Keeps the game at least as tall as the tallest quote shown so far, so a shorter
+     * quote after a longer one doesn't shrink the page. (The attribution, scorecard and
+     * intro card keep their space even while hidden, so the height is the whole game's.)
+     * A new width starts over, since the quotes wrap differently. Runs on every reset and
+     * whenever the game grows (fonts loading, a longer quote), via a ResizeObserver: the
+     * minimum only ever rises, so the game never shrinks back.
+     */
+    function holdHeight() {
+        // the window's width, not the game's: the game's own width can follow its content
+        const w = window.innerWidth;
+        if (w !== tallestWidth) { tallestWidth = w; tallest = 0; root.style.minHeight = ""; }
+        const h = root.offsetHeight;
+        if (h > tallest) { tallest = h; root.style.minHeight = `${h}px`; }
+    }
+    // (next frame: changing the size from inside the callback trips the browser's
+    // "ResizeObserver loop" warning)
+    new ResizeObserver(() => requestAnimationFrame(holdHeight)).observe(root);
+
+    /** How much was typed at the last paint (the characters it has coloured). */
+    let paintedLen = 0;
+
+    /**
+     * Colours the characters from what has been typed and moves the cursor. Only the
+     * characters between the last paint's length and now can have changed (one key types
+     * or deletes one), plus the cursor at each end, so only those are touched: one or two
+     * characters per key instead of the whole quote.
+     * @param {boolean} [full] repaint every character (a new quote)
+     */
+    function paint(full = false) {
+        const from = full ? 0 : Math.min(paintedLen, typed.length);
+        const to = full ? spans.length - 1 : Math.min(Math.max(paintedLen, typed.length), spans.length - 1);
+        for (let i = from; i <= to; i++) {
+            const s = spans[i];
+            s.classList.remove("qt-ok", "qt-bad", "qt-cur");
+            if (i < typed.length) s.classList.add(typed[i] === QUOTE.text[i] ? "qt-ok" : "qt-bad");
+            else if (i === typed.length) s.classList.add("qt-cur");
+        }
+        paintedLen = typed.length;
+        placeHighlight(false);
+    }
+
+    /**
+     * Moves the highlight over the next character to type, sliding along a line and
+     * jumping between lines; hides it when the quote is complete.
+     * @param {boolean} jump place it without sliding (after a resize or font load)
+     */
+    function placeHighlight(jump, s = spans[typed.length]) {
+        if (!s) { highlight.classList.add("qt-off"); return; }
+        const q = quoteEl.getBoundingClientRect();
+        const i = spans.indexOf(s);
+        const g = measureGlyph(s, q);
+        const next = spans[i + 1];
+        placeHighlightBox(g, quoteEm(), jump, isLineEnd(i, g, next && measureGlyph(next, q)));
+    }
+
+    /** Width of the highlight on a line's last space (or verse line break), in em. */
+    let LINE_END_SPACE_EM = 0.6;
+
+    /**
+     * Whether character i is the last typable whitespace on its line: a line break, or a
+     * space whose next character starts lower (or that ends the quote).
+     * @param {number} i the character's index
+     * @param {{top: number}} g its glyph box
+     * @param {{top: number}} [nextBox] the next character's glyph box, if any
+     */
+    function isLineEnd(i, g, nextBox) {
+        const c = QUOTE.text[i];
+        if (c === "\n") return true;
+        return c === " " && (!nextBox || nextBox.top > g.top + 1);
+    }
+
+    /** The quote's font size in px (1em, for the highlight's insets). */
+    function quoteEm() {
+        return parseFloat(getComputedStyle(quoteEl).fontSize);
+    }
+
+    /**
+     * A character's glyph box (its text box, not the inline-block, which is line-height
+     * tall) relative to the quote. Read-only: measure everything before writing anything,
+     * so the page is laid out once (see celebrate()). Unscaled as long as the character
+     * isn't mid-animation.
+     * @param {HTMLElement} s the character's span
+     * @param {DOMRect} q the quote's bounding rect
+     * @returns {{left: number, top: number, width: number, height: number}}
+     */
+    function measureGlyph(s, q) {
+        highlightRange.selectNodeContents(s);
+        const g = highlightRange.getBoundingClientRect();
+        return { left: g.left - q.left, top: g.top - q.top, width: g.width, height: g.height };
+    }
+
+    /**
+     * Moves the highlight over a glyph box (from measureGlyph). Write-only.
+     * @param {{left: number, top: number, width: number, height: number}} g
+     * @param {number} em the quote's font size in px
+     * @param {boolean} jump place it without sliding
+     */
+    function placeHighlightBox(g, em, jump, lineEnd = false, lineFx = true) {
+        const lineChange = lastTop !== null && Math.abs(g.top - lastTop) > 1;
+        // moving down a line while typing: the old highlight slides on and fades out as
+        // the new one slides in and fades in (see lineHandoff); otherwise a line change jumps
+        const handoff = lineFx && !jump && lineChange && g.top > lastTop
+            && !highlight.classList.contains("qt-off") && lastPos !== null;
+        highlight.classList.toggle("qt-jump", jump || lineChange);
+        highlight.classList.remove("qt-off");
+        lastTop = g.top;
+        // inset 0.1em top and bottom, 0.04em wider each side; nudged right 0.08em
+        // because italic glyphs overhang their box. A line's last space (or line break)
+        // gets a fixed, wider box (LINE_END_SPACE_EM) so it reads as something to type;
+        // a line break's own box can be empty, so it borrows a line's height.
+        const height = g.height > 0.5 * em ? g.height : 1.3 * em;
+        const x = g.left + 0.04 * em, y = g.top + 0.1 * em;
+        if (handoff) lineHandoff(x, y, em);
+        highlight.style.width = (lineEnd ? LINE_END_SPACE_EM * em : g.width + 0.08 * em) + "px";
+        highlight.style.height = (height - 0.2 * em) + "px";
+        if (!handoff) highlight.style.transform = hlTransform(x, y);
+        lastPos = { x, y };
+    }
+
+    /** The highlight's transform for a position (relative to the quote, px). */
+    function hlTransform(x, y) {
+        return `translate(${x}px, ${y}px) skewX(-12deg)`;
+    }
+
+    /** The highlight's last position ({ x, y }, px), for the line handoff. */
+    let lastPos = null;
+    /** How far the highlights slide in the line handoff (em). */
+    let HANDOFF_SLIDE_EM = 0.8;
+    /** How long the line handoff takes (ms; the .qt-handoff transitions). */
+    let HANDOFF_MS = 250;
+
+    /**
+     * Moving down a line: a copy of the highlight slides right from the old spot and fades
+     * out, while the highlight itself starts a little left of the new spot, invisible, and
+     * slides right into it as it fades in. Both at once.
+     * @param {number} x the new spot (px, relative to the quote)
+     * @param {number} y
+     * @param {number} em the quote's font size in px
+     */
+    function lineHandoff(x, y, em) {
+        const slide = HANDOFF_SLIDE_EM * em;
+        const from = lastPos;
+
+        const ghost = highlight.cloneNode();
+        ghost.classList.remove("qt-jump", "qt-instant");
+        ghost.classList.add("qt-handoff-out");
+        ghost.style.transform = hlTransform(from.x, from.y);
+        quoteEl.append(ghost);
+
+        // the highlight: snap to the start (left of the new spot, transparent) …
+        highlight.classList.add("qt-instant");
+        highlight.style.transform = hlTransform(x - slide, y);
+        highlight.style.opacity = "0";
+        void highlight.offsetWidth; // commit the start (and the ghost's) before animating
+
+        // … then both animate
+        highlight.classList.remove("qt-instant", "qt-jump");
+        highlight.classList.add("qt-handoff-in");
+        highlight.style.transform = hlTransform(x, y);
+        highlight.style.opacity = "";
+        ghost.style.transform = hlTransform(from.x + slide, from.y);
+        ghost.style.opacity = "0";
+
+        setTimeout(() => {
+            ghost.remove();
+            highlight.classList.remove("qt-handoff-in");
+        }, HANDOFF_MS);
+    }
+
+    /** Resolves once the page is loaded, fonts are ready and a frame is drawn (as ts/qotd.ts afterFirstPaint). */
+    function afterFirstPaint() {
+        const loaded = document.readyState === "complete"
+            ? Promise.resolve()
+            : new Promise((r) => window.addEventListener("load", r, { once: true }));
+        return Promise.all([loaded, document.fonts.ready])
+            .then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+    }
+
+    /**
+     * Shows the intro card (play instructions): it rises in from below, like the
+     * attribution. Each quote's intro shows it until the player has typed any character
+     * on this page (introCardAllowed); typing hides it (onKeyDown).
+     */
+    function showIntroCard() {
+        if (startedAt !== null || !introCardAllowed) return;
+        // start lowered and invisible without animating, then rise in
+        root.classList.add("qt-show-intro", "qt-intro-enter");
+        void root.offsetHeight;
+        root.classList.remove("qt-intro-enter");
+    }
+
+    /** Ends the intro now: every character shown, attribution and footer faded in. */
+    function finishIntro() {
+        introGen++;
+        spans.forEach((s) => s.classList.remove("qt-unrevealed"));
+        root.classList.remove("qt-pre", "qt-typing");
+    }
+
+    /**
+     * Plays the quote page intro: after a pause the quote rises and fades in while its
+     * characters type in, then the attribution and footer fade in.
+     * @param {boolean} waitForPaint wait for the first paint (page load) before starting
+     */
+    function playIntro(waitForPaint) {
+        const gen = ++introGen;
+        root.classList.remove("qt-typing");
+        root.classList.add("qt-pre");
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) { finishIntro(); showIntroCard(); return; }
+        spans.forEach((s) => s.classList.add("qt-unrevealed"));
+        void root.offsetHeight; // commit the hidden state so the rise replays on reset
+        (waitForPaint ? afterFirstPaint() : Promise.resolve()).then(() => {
+            setTimeout(() => {
+                if (gen !== introGen) return;
+                root.classList.replace("qt-pre", "qt-typing");
+                let i = 0;
+                (function tick() {
+                    if (gen !== introGen) return;
+                    if (i >= spans.length) { root.classList.remove("qt-typing"); showIntroCard(); return; }
+                    spans[i++].classList.remove("qt-unrevealed");
+                    setTimeout(tick, INTRO_MS_PER_CHAR);
+                })();
+            }, INTRO_DELAY_MS);
+        });
+    }
+
+    /**
+     * Page-wide key handler: Tab + Space resets, Tab + Q resets with a random quote,
+     * Backspace deletes, any printable key (or Enter, for a line break) types. Keys with
+     * Ctrl/Meta/Alt pass through so browser shortcuts still work. Typing during the
+     * intro skips to its end.
+     * @param {KeyboardEvent} e
+     */
+    function onKeyDown(e) {
+        // a real key press proves a keyboard: drop the warning (on-screen keyboards often
+        // send "Unidentified" / keyCode 229 instead of the key)
+        if (!hasKeyboard && e.key !== "Unidentified" && e.keyCode !== 229) {
+            hasKeyboard = true;
+            updateKeyboardWarning();
+        }
+        if (e.key === "Tab") { tabDown = true; e.preventDefault(); return; }
+        if (tabDown && e.key === " ") { e.preventDefault(); restart(); return; }
+        if (tabDown && e.key.toLowerCase() === "q") { e.preventDefault(); nextQuote(); return; }
+        if (e.ctrlKey || e.metaKey || e.altKey || done) return;
+
+        const key = e.key === "Enter" ? "\n" : e.key;
+        if (key === "Backspace") {
+            e.preventDefault();
+            typed = typed.slice(0, -1);
+        } else if (key.length === 1) {
+            e.preventDefault(); // stops Space scrolling the page
+            if (typed.length >= QUOTE.text.length) return;
+            if (root.classList.contains("qt-pre") || root.classList.contains("qt-typing")) finishIntro();
+            if (startedAt === null) { startedAt = performance.now(); root.classList.remove("qt-show-intro"); }
+            introCardAllowed = false; // once anything's been typed, the player knows the game
+            keystrokes++;
+            const expected = QUOTE.text[typed.length];
+            const ok = matches(expected, key);
+            if (!ok) mistakes++;
+            announceType(spans[typed.length], ok);
+            // a match stores the quote's own character, so `typed` lines up with the text
+            typed += ok ? expected : key;
+        } else {
+            return;
+        }
+        paint();
+        if (typed.length === QUOTE.text.length) finish(); // finishes with or without mistakes
+    }
+
+    /**
+     * Tells the page a character was typed (for effects such as fluid.html's smoke): a
+     * 'qt:type' event on window with the character's centre in viewport px.
+     * @param {HTMLElement} span the quote character that was typed over
+     * @param {boolean} ok whether the typed key matched it
+     * @param {boolean} [reverse] a reverse puff (the end-of-game wave), drifting the
+     *     other way from a typing puff
+     */
+    function announceType(span, ok, reverse = false) {
+        const r = span.getBoundingClientRect();
+        emitPuff(r.left + r.width / 2, r.top + r.height / 2, ok, reverse);
+    }
+
+    /**
+     * Sends the 'qt:type' event for a point in viewport px (no layout reads).
+     * @param {number} x
+     * @param {number} y
+     * @param {boolean} ok
+     * @param {boolean} reverse
+     */
+    function emitPuff(x, y, ok, reverse) {
+        window.dispatchEvent(new CustomEvent("qt:type", { detail: { x, y, ok, reverse } }));
+    }
+
+    /** Stops the game and shows speed (5 chars = 1 word), accuracy and time. */
+    function finish() {
+        done = true;
+        const secs = (performance.now() - startedAt) / 1000;
+        const wpm = (QUOTE.text.length / 5) / (secs / 60);
+        const acc = ((keystrokes - mistakes) / keystrokes) * 100;
+        root.querySelector(".qt-wpm").textContent = Math.round(wpm);
+        root.querySelector(".qt-acc").textContent = Math.round(acc) + "%";
+        // errors: characters still wrong at the end (accuracy counts every wrong key, fixed or not)
+        const errors = spans.filter((s) => s.classList.contains("qt-bad")).length;
+        const errEl = root.querySelector(".qt-err");
+        errEl.textContent = errors;
+        errEl.classList.toggle("qt-has-err", errors > 0);
+        root.querySelector(".qt-time").textContent = secs.toFixed(1);
+        root.classList.add("qt-done");
+        // a clean finish gets the reverse wave, then the attribution and scorecard; a
+        // finish with errors shows them after a short pause, with red puffs from the
+        // error count as the scorecard starts rising in
+        if (errors) {
+            const gen = waveGen;
+            setTimeout(() => { if (gen === waveGen) revealEnd(puffErrorCount); }, ERROR_REVEAL_DELAY_MS);
+        }
+        else celebrate();
+    }
+
+    /**
+     * The end reveal: the attribution rises in, and once its animation is over the
+     * scorecard does. Cancelled by a reset (waveGen).
+     * @param {() => void} [onScorecard] called as the scorecard starts rising in
+     */
+    function revealEnd(onScorecard) {
+        const gen = waveGen;
+        root.classList.add("qt-show-cap");
+        // timed rather than waiting for transitionend, which isn't delivered reliably
+        const wait = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : REVEAL_MS;
+        setTimeout(() => {
+            if (gen !== waveGen) return;
+            root.classList.add("qt-show-foot");
+            onScorecard?.();
+        }, wait);
+    }
+
+    /** After a finish with errors, the pause before the attribution rises in (ms). */
+    let ERROR_REVEAL_DELAY_MS = 1000;
+    /** One part's reveal (ms; the .qt-show-* transition). */
+    let REVEAL_MS = 1200;
+
+
+    /**
+     * As the scorecard's intro starts (revealEnd's callback), puffs in the error colour from
+     * each digit of the error count, where the digits are at that moment (still lowered,
+     * about to rise). (A reset cancels the callback before it runs.)
+     */
+    function puffErrorCount() {
+        const text = root.querySelector(".qt-err").firstChild;
+        if (!text) return;
+        // measure every digit first, then emit (no layout reads between puffs)
+        const centres = [...text.data].map((_, i) => {
+            highlightRange.setStart(text, i);
+            highlightRange.setEnd(text, i + 1);
+            const r = highlightRange.getBoundingClientRect();
+            return [r.left + r.width / 2, r.top + r.height / 2];
+        });
+        centres.forEach(([x, y]) => emitPuff(x, y, false, false));
+    }
+
+    /** One character's wave colour fade (ms; the qt-wave-fade duration). */
+    let WAVE_FADE_MS = 600;
+    /** Time from the first character of the end-of-game wave starting to the last (ms). */
+    let WAVE_TOTAL_MS = 600;
+
+    /**
+     * Start time of the k-th character in the wave (k = 0 starts it). The gaps between
+     * characters shrink linearly to zero by the end, so the wave speeds up; they add up
+     * to WAVE_TOTAL_MS. With m = n - 1 gaps, gap j = g0·(1 - j/m), whose sum is
+     * g0·(m + 1)/2, so g0 = 2·total/n.
+     * @param {number} k position in the wave, 0 … n - 1
+     * @param {number} n number of characters
+     * @returns {number} delay in ms
+     */
+    function waveDelay(k, n) {
+        const m = n - 1;
+        if (m < 1) return 0;
+        const g0 = 2 * WAVE_TOTAL_MS / n;
+        return g0 * (k - k * (k - 1) / (2 * m));
+    }
+
+    /**
+     * Replays the typing animation over the whole quote in reverse order, last character
+     * first, speeding up over WAVE_TOTAL_MS (see waveDelay). The animation is
+     * restarted by swapping it for a renamed copy (.qt-wave), delayed per character.
+     * Each character also emits
+     * a reverse puff as its animation starts (cancelled by a reset, see waveGen).
+     */
+    function celebrate() {
+        const n = spans.length;
+        const gen = waveGen;
+
+        // Measure every character once, up front, before anything is written: the wave
+        // then reads no layout. (Reading layout after a write forces the browser to lay
+        // the page out again; per-character timers did that dozens of times a frame at
+        // the end of the wave.) The quote doesn't move during the wave: the characters
+        // animate with transforms, which don't change layout.
+        const q = quoteEl.getBoundingClientRect();
+        const em = quoteEm();
+        const boxes = spans.map((s) => measureGlyph(s, q));
+        const starts = spans.map((s, i) => waveDelay(n - 1 - i, n));
+
+        spans.forEach((s, i) => {
+            s.style.animationDelay = `${starts[i]}ms`;
+            s.classList.add("qt-wave");
+        });
+        // once the last character's fade is done, all fade from the accent to body colour;
+        // when that's done too, the quote's end is over and the attribution follows
+        const waveEnd = Math.max(...starts) + WAVE_FADE_MS;
+        setTimeout(() => {
+            if (gen === waveGen) spans.forEach((s) => s.classList.remove("qt-held"));
+        }, waveEnd);
+        setTimeout(() => {
+            if (gen === waveGen) revealEnd();
+        }, waveEnd + WAVE_FADE_MS);
+        // the cursor follows the wave as an underline only
+        highlight.classList.add("qt-wave-cursor");
+
+        // One loop per frame handles every character whose start has passed: their
+        // reverse puffs, then the cursor on the latest. Characters run last to first.
+        const t0 = performance.now();
+        let next = n - 1;
+        (function frame() {
+            if (gen !== waveGen) return;
+            const t = performance.now() - t0;
+            let last = -1;
+            while (next >= 0 && starts[next] <= t) {
+                const b = boxes[next];
+                // a character left wrong puffs red
+                emitPuff(q.left + b.left + b.width / 2, q.top + b.top + b.height / 2, typed[next] === QUOTE.text[next], true);
+                spans[next].classList.add("qt-held"); // holds the accent once its fade has run
+                last = next--;
+            }
+            if (last === 0) highlight.classList.add("qt-off", "qt-instant"); // clears at once at the end
+            else if (last > 0) placeHighlightBox(boxes[last], em, false, isLineEnd(last, boxes[last], boxes[last + 1]), false);
+            if (next >= 0) requestAnimationFrame(frame);
+        })();
+    }
+
+    document.addEventListener("keydown", onKeyDown);
+    // the scorecard's links do what their keys do
+    // (in the intro card and the scorecard)
+    root.querySelectorAll(".qt-reset").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); restart(); }));
+    root.querySelectorAll(".qt-next").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); nextQuote(); }));
+    document.addEventListener("keyup", (e) => { if (e.key === "Tab") tabDown = false; });
+    window.addEventListener("blur", () => { tabDown = false; });
+    // (a new width is caught by holdHeight's ResizeObserver, which starts over)
+    /**
+     * The quote id from the URL (?quote=232: the number only, as in /quotes/000232/), or
+     * null if absent or not a number.
+     */
+    function quoteIdFromUrl() {
+        const v = new URLSearchParams(location.search).get("quote");
+        return v && /^\d+$/.test(v) ? parseInt(v, 10) : null;
+    }
+
+    /** The game's config file (colocated with index.md; shared with fluid.html). */
+    const CONFIG_URL = "config.jsonc";
+
+    /**
+     * Applies config.jsonc's "game" section (any key left out keeps its default here):
+     * the script's timings, and the CSS variables for the matching animations.
+     * @param {object} [game] the section
+     */
+    function applyGameConfig(game = {}) {
+        const g = (group, key, fallback) => {
+            const v = game?.[group]?.[key];
+            return typeof v === "number" ? v : fallback;
+        };
+        INTRO_DELAY_MS = g("intro", "DELAY_MS", INTRO_DELAY_MS);
+        INTRO_MS_PER_CHAR = g("intro", "MS_PER_CHAR", INTRO_MS_PER_CHAR);
+        LINE_END_SPACE_EM = g("highlight", "LINE_END_SPACE_EM", LINE_END_SPACE_EM);
+        HANDOFF_SLIDE_EM = g("highlight", "HANDOFF_SLIDE_EM", HANDOFF_SLIDE_EM);
+        HANDOFF_MS = g("highlight", "HANDOFF_MS", HANDOFF_MS);
+        WAVE_TOTAL_MS = g("wave", "TOTAL_MS", WAVE_TOTAL_MS);
+        WAVE_FADE_MS = g("wave", "FADE_MS", WAVE_FADE_MS);
+        REVEAL_MS = g("reveal", "MS", REVEAL_MS);
+        ERROR_REVEAL_DELAY_MS = g("reveal", "ERROR_DELAY_MS", ERROR_REVEAL_DELAY_MS);
+        LEAVE_STEP_MS = g("leave", "STEP_MS", LEAVE_STEP_MS);
+        LEAVE_MS = g("leave", "MS", LEAVE_MS);
+
+        const css = {
+            "--qt-intro-char-fade": `${g("intro", "CHAR_FADE_MS", 300)}ms`,
+            "--qt-ok-fade": `${g("typing", "FADE_MS", 600)}ms`,
+            "--qt-hop": `${g("typing", "HOP_MS", 440)}ms`,
+            "--qt-hop-scale": `${g("typing", "HOP_SCALE", 1.125)}`,
+            "--qt-hop-lift": `${g("typing", "HOP_LIFT_EM", 0.07)}em`,
+            "--qt-hl-slide": `${g("highlight", "SLIDE_MS", 120)}ms`,
+            "--qt-handoff": `${HANDOFF_MS}ms`,
+            "--qt-wave-fade": `${WAVE_FADE_MS}ms`,
+            "--qt-reveal": `${REVEAL_MS}ms`,
+            "--qt-leave": `${LEAVE_MS}ms`,
+        };
+        for (const [k, v] of Object.entries(css)) root.style.setProperty(k, v);
+
+        applyText(game?.text);
+        if (typeof game?.keyboard?.WARN_ALWAYS === "boolean") KBD_WARN_ALWAYS = game.keyboard.WARN_ALWAYS;
+        updateKeyboardWarning();
+        if (typeof game?.START_QUOTE_ID === "number") START_QUOTE_ID = game.START_QUOTE_ID;
+    }
+
+    /**
+     * Sets the game's fixed text from config (keys left out keep their defaults) and
+     * writes it into the page.
+     * @param {Record<string, string>} [text] config.jsonc's game.text
+     */
+    function applyText(text = {}) {
+        for (const k of Object.keys(TEXT)) if (typeof text?.[k] === "string") TEXT[k] = text[k];
+        // the text is HTML (it's the site author's own config), so markup like <mark> works
+        root.querySelectorAll("[data-qt-text]").forEach((el) => {
+            const v = TEXT[el.dataset.qtText];
+            if (v !== undefined) el.innerHTML = v;
+        });
+        // an attribute can't hold markup: labels take the HTML's plain text
+        root.querySelectorAll("[data-qt-label]").forEach((el) => {
+            const v = TEXT[el.dataset.qtLabel];
+            if (v !== undefined) el.setAttribute("aria-label", htmlToText(v));
+        });
+    }
+
+    /** The plain text of an HTML string (for attributes). */
+    function htmlToText(html) {
+        const t = document.createElement("template");
+        t.innerHTML = html;
+        return t.content.textContent;
+    }
+
+    /** Escapes text for use inside HTML. */
+    function escapeHtml(text) {
+        const d = document.createElement("div");
+        d.textContent = text;
+        return d.innerHTML;
+    }
+
+    /**
+     * Parses JSON with comments (JSONC): drops line and block comments outside strings,
+     * then JSON.parse. Trailing commas aren't handled.
+     * @param {string} src
+     */
+    function parseJsonc(src) {
+        let out = "", i = 0;
+        while (i < src.length) {
+            const c = src[i], n = src[i + 1];
+            if (c === '"') {                              // a string: copy it whole
+                const start = i++;
+                while (i < src.length && src[i] !== '"') i += src[i] === "\\" ? 2 : 1;
+                out += src.slice(start, ++i);
+            } else if (c === "/" && n === "/") {          // line comment
+                while (i < src.length && src[i] !== "\n") i++;
+            } else if (c === "/" && n === "*") {          // block comment
+                const end = src.indexOf("*/", i + 2);
+                i = end < 0 ? src.length : end + 2;
+            } else {
+                out += c; i++;
+            }
+        }
+        return JSON.parse(out);
+    }
+
+    /** Loads config.jsonc's "game" section (null if the file or section is missing). */
+    function loadGameConfig() {
+        return fetch(CONFIG_URL, { cache: "no-cache" })
+            .then((res) => res.ok ? res.text().then(parseJsonc) : null)
+            .catch(() => null)
+            .then((cfg) => {
+                if (!cfg?.game) console.warn(`quote typer: no "game" in ${CONFIG_URL}; using built-in defaults`);
+                return cfg?.game ?? null;
+            });
+    }
+
+    // start once the config is in, with the URL's quote if it names one that exists,
+    // else the test quote
+    const startId = quoteIdFromUrl();
+    const configReady = loadGameConfig().then((game) => applyGameConfig(game ?? undefined));
+    // once both are in: the URL's quote, else START_QUOTE_ID (from the config), else the
+    // feed's first
+    Promise.all([configReady, loadQuotes()]).then(([, quotes]) => {
+        const byId = (id) => quotes.find((x) => x.id === id);
+        if (startId !== null && !byId(startId)) console.warn(`quote typer: no quote with id ${startId}`);
+        QUOTE = (startId !== null && byId(startId)) || byId(START_QUOTE_ID) || quotes[0] || null;
+        if (!QUOTE) { console.warn("quote typer: no quotes to play"); return; }
+        reset();
+        playIntro(true);
+    }).catch((err) => console.warn("quote typer: couldn't load quotes", err));
+})();
+</script>
