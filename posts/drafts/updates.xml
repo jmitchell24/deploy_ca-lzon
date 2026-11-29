@@ -100,6 +100,27 @@
     }
     #qt [hidden] { display: none !important; }
 
+    /* Focus mode (Tab + P, toggleFocus): everything on the page but the game and the smoke
+       fades out, and back in on the next press. What fades are the branches beside the
+       game&apos;s ancestors (children of body or of an ancestor that don&apos;t hold the game: the
+       header, meta box, pager, footer, tuner); their contents go with them. Animations,
+       not transitions, so the site&apos;s own transitions on those elements are untouched.
+       Not saved: a reload starts with everything shown (neither class). */
+    html.qt-focus :is(body, body :has(#qt)) &gt; :not(:has(#qt)):not(#qt):not(.fluid-bg) {
+        animation: qt-focus-out .6s ease forwards; pointer-events: none;
+    }
+    html.qt-unfocus :is(body, body :has(#qt)) &gt; :not(:has(#qt)):not(#qt):not(.fluid-bg) {
+        animation: qt-focus-in .6s ease;
+    }
+    @keyframes qt-focus-out { to { opacity: 0; } }
+    @keyframes qt-focus-in { from { opacity: 0; } }
+    /* In focus mode the page&apos;s shortcuts row (.qt-keys, above the pager) fades out with the
+       rest, so copies of it sit under the scorecard and in the intro card (cloned by
+       focusKeys), shown only in focus mode. They always keep their space, so toggling
+       never shifts the layout. */
+    #qt .qt-focus-keys { margin: var(--spacer-sm) 0 0; visibility: hidden; opacity: 0; transition: opacity .6s ease, visibility 0s .6s; }
+    html.qt-focus #qt .qt-focus-keys { visibility: visible; opacity: 1; transition: opacity .6s ease; }
+
     /* Centre the game between the page&apos;s meta box and its pager. The reading column
        already grows to fill the window (main&apos;s flex-grow-childs), but the row inside it
        doesn&apos;t, so the spare height collected under the post. On a page with the game only
@@ -125,7 +146,26 @@
     #qt .qt-bad { animation: qt-hop var(--qt-hop); }
     /* finished: the typing animation (colour fade and pop) replays as a wave from the
        last character back to the first; each character&apos;s delay is set in celebrate() */
-    #qt .qt-ok.qt-wave { animation: qt-wave-fade var(--qt-wave-fade) ease-out, qt-wave-hop var(--qt-hop); transition: color var(--qt-wave-fade) ease; }
+    /* the pop (translate / scale) is for real key presses only: each animating character
+       gets its own compositor layer, and the wave or Tab + Z starting hundreds at once at
+       the end of a long quote hitched. So the wave is colour only, and auto-typed
+       characters (.qt-auto) get the colour fade without the pop. */
+    #qt .qt-ok.qt-wave { animation: qt-wave-fade var(--qt-wave-fade) ease-out; transition: color var(--qt-wave-fade) ease; }
+    #qt .qt-ok.qt-auto:not(.qt-wave) { animation: qt-ok-fade var(--qt-ok-fade) ease-out; }
+    /* instead, at the end of each sweep the whole quote nudges sideways in the sweep&apos;s
+       direction (nudgeQuote): left to right after Tab + Z&apos;s forward
+       sweep, right to left after the wave. One element, one layer. The keyframes use the
+       separate translate property, so they don&apos;t touch the blockquote&apos;s own transform (the
+       intro rise). */
+    #qt blockquote.qt-nudge-ltr { --qt-nudge: 0.15em;  animation: qt-nudge 0.33s; }
+    #qt blockquote.qt-nudge-rtl { --qt-nudge: -0.15em; animation: qt-nudge 0.33s; }
+    @keyframes qt-nudge {
+        /* both ways decelerating hard (ease-out expo): snaps out and eases to the edge,
+           snaps back and eases into place */
+        0%   { translate: 0 0; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+        50%  { translate: var(--qt-nudge) 0; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+        100% { translate: 0 0; }
+    }
     /* held on the accent after the wave&apos;s fade; removing it (celebrate()) fades to body colour */
     #qt .qt-ok.qt-wave.qt-held { color: var(--color-primary); }
     /* a typed character pops: lifts and scales up, then settles back. Scaling needs inline-blocks (see
@@ -144,26 +184,14 @@
         90%  { translate: 0 calc(-0.11 * var(--qt-hop-lift));              animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
         100% { translate: 0 0;         scale: 1; }
     }
-    /* copies of qt-ok-fade and qt-hop for the end-of-game wave: a new animation name is
-       what makes the browser restart it (keep these in step with the originals) */
+    /* the end-of-game wave&apos;s colour fade: a separate animation (a new name is what makes
+       the browser restart it) */
     @keyframes qt-wave-fade {
         /* unlike qt-ok-fade, ends on the accent: wave characters hold it (.qt-held) until
            the whole wave is done, then all fade to the body colour together */
         0%   { color: var(--color-gray); opacity: .55; }
         25%  { color: var(--color-primary); opacity: 1; }
         100% { color: var(--color-primary); opacity: 1; }
-    }
-    @keyframes qt-wave-hop {
-        /* the scale pops up and back over the first half; the lift lands with a bounce:
-           up decelerating (ease-out cubic), down accelerating (ease-in cubic), then two
-           smaller hops. Individual translate / scale properties, so they can differ. */
-        0%   { translate: 0 0;         scale: 1;     animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
-        25%  { translate: 0 calc(-1 * var(--qt-hop-lift)); scale: var(--qt-hop-scale); animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
-        50%  { translate: 0 0;         scale: 1;     animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
-        65%  { translate: 0 calc(-0.36 * var(--qt-hop-lift));              animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
-        80%  { translate: 0 0;                       animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
-        90%  { translate: 0 calc(-0.11 * var(--qt-hop-lift));              animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
-        100% { translate: 0 0;         scale: 1; }
     }
     @keyframes qt-ok-fade {
         0%   { color: var(--color-gray); opacity: .55; }
@@ -842,7 +870,7 @@
 
     /**
      * Page-wide key handler: Tab + Space resets, Tab + Q resets with a random quote,
-     * Tab + W / Tab + E play the previous / next quote,
+     * Tab + W / Tab + E play the previous / next quote, Tab + P toggles focus mode,
      * Backspace deletes, any printable key (or Enter, for a line break) types. Keys with
      * Ctrl/Meta/Alt pass through so browser shortcuts still work. Typing during the
      * intro skips to its end.
@@ -862,6 +890,7 @@
         if (tabDown &amp;&amp; e.key.toLowerCase() === &quot;e&quot;) { e.preventDefault(); stepQuote(1); return; }
         // (hidden) Tab + Z types the rest of the quote by itself
         if (tabDown &amp;&amp; e.key.toLowerCase() === &quot;z&quot;) { e.preventDefault(); autoType(); return; }
+        if (tabDown &amp;&amp; e.key.toLowerCase() === &quot;p&quot;) { e.preventDefault(); toggleFocus(); return; }
         if (e.ctrlKey || e.metaKey || e.altKey || done) return;
 
         const key = e.key === &quot;Enter&quot; ? &quot;\n&quot; : e.key;
@@ -873,6 +902,45 @@
             e.preventDefault(); // stops Space scrolling the page
             typeChar(key);
         }
+    }
+
+    /**
+     * Puts copies of the page&apos;s shortcuts row (.qt-keys, templates/page-quotes-play.html)
+     * under the scorecard and at the end of the intro card, for focus mode, where the
+     * original fades out. Pages without one get nothing.
+     */
+    function focusKeys() {
+        const keys = document.querySelector(&quot;.qt-keys&quot;);
+        if (!keys || root.querySelector(&quot;.qt-focus-keys&quot;)) return;
+        for (const where of [&quot;.qt-foot&quot;, &quot;.qt-introcard&quot;]) {
+            const copy = keys.cloneNode(true);
+            copy.classList.add(&quot;qt-focus-keys&quot;);
+            copy.setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;); // the original is the one read out
+            root.querySelector(where).append(copy);
+        }
+    }
+
+    /** Whether the quote nudges at the end of a sweep (config.jsonc&apos;s game.wave.NUDGE). */
+    let NUDGE = true;
+
+    /**
+     * Nudges the whole quote sideways and back (the end of a sweep: see the
+     * .qt-nudge-* CSS), restarting it if one is still running.
+     * @param {&quot;ltr&quot; | &quot;rtl&quot;} dir the sweep&apos;s direction
+     */
+    function nudgeQuote(dir) {
+        if (!NUDGE) return;
+        quoteEl.classList.remove(&quot;qt-nudge-ltr&quot;, &quot;qt-nudge-rtl&quot;);
+        void quoteEl.offsetWidth; // restart the animation
+        quoteEl.classList.add(`qt-nudge-${dir}`);
+    }
+
+    /** Tab + P: fades everything but the game out, or back in (see the focus-mode CSS). */
+    function toggleFocus() {
+        const cl = document.documentElement.classList;
+        const on = !cl.contains(&quot;qt-focus&quot;);
+        cl.toggle(&quot;qt-focus&quot;, on);
+        cl.toggle(&quot;qt-unfocus&quot;, !on); // fades back in (an animation, from transparent)
     }
 
     /**
@@ -929,12 +997,13 @@
             const t = performance.now() - t0;
             let typedNow = false;
             while (k &lt; n &amp;&amp; waveDelay(k, n) &lt;= t) {
+                spans[typed.length].classList.add(&quot;qt-auto&quot;); // no pop (see the CSS)
                 typeChar(QUOTE.text[typed.length], centres[k]);
                 k++; typedNow = true;
             }
             if (typedNow) {
                 paint();
-                if (typed.length === QUOTE.text.length) { finish(); return; }
+                if (typed.length === QUOTE.text.length) { nudgeQuote(&quot;ltr&quot;); finish(); return; }
             }
             if (k &lt; n) requestAnimationFrame(frame);
         })();
@@ -1079,6 +1148,8 @@
         // once the last character&apos;s fade is done, all fade from the accent to body colour;
         // when that&apos;s done too, the quote&apos;s end is over and the attribution follows
         const waveEnd = Math.max(...starts) + WAVE_FADE_MS;
+        // the whole quote nudges right to left once the wave reaches the first character
+        setTimeout(() =&gt; { if (gen === waveGen) nudgeQuote(&quot;rtl&quot;); }, Math.max(...starts));
         setTimeout(() =&gt; {
             if (gen === waveGen) spans.forEach((s) =&gt; s.classList.remove(&quot;qt-held&quot;));
         }, waveEnd);
@@ -1109,6 +1180,9 @@
         })();
     }
 
+    // (the shortcuts row comes after the game in the page, so copy it once it&apos;s all parsed)
+    if (document.readyState === &quot;loading&quot;) document.addEventListener(&quot;DOMContentLoaded&quot;, focusKeys);
+    else focusKeys();
     document.addEventListener(&quot;keydown&quot;, onKeyDown);
     // links on the page that load another quote, like Tab + Q (e.g. the &quot;Another&quot; links on
     // templates/page-quotes-play.html)
@@ -1147,6 +1221,7 @@
         HANDOFF_MS = g(&quot;highlight&quot;, &quot;HANDOFF_MS&quot;, HANDOFF_MS);
         WAVE_TOTAL_MS = g(&quot;wave&quot;, &quot;TOTAL_MS&quot;, WAVE_TOTAL_MS);
         WAVE_FADE_MS = g(&quot;wave&quot;, &quot;FADE_MS&quot;, WAVE_FADE_MS);
+        if (typeof game?.wave?.NUDGE === &quot;boolean&quot;) NUDGE = game.wave.NUDGE;
         REVEAL_MS = g(&quot;reveal&quot;, &quot;MS&quot;, REVEAL_MS);
         ERROR_REVEAL_DELAY_MS = g(&quot;reveal&quot;, &quot;ERROR_DELAY_MS&quot;, ERROR_REVEAL_DELAY_MS);
         LEAVE_STEP_MS = g(&quot;leave&quot;, &quot;STEP_MS&quot;, LEAVE_STEP_MS);

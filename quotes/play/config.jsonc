@@ -31,7 +31,9 @@
   // up), each fading to the accent over FADE_MS; then all fade back to body colour over FADE_MS
   "wave": {
    "TOTAL_MS": 600,
-   "FADE_MS": 600
+   "FADE_MS": 600,
+   "NUDGE": false       // the whole quote nudges sideways at the end of each sweep (left to right
+                       // after Tab + Z, right to left after this wave)
   },
   // after the game: the attribution, then the scorecard, each rising in over MS; a finish
   // with errors waits ERROR_DELAY_MS first
