@@ -451,7 +451,12 @@ SOFTWARE.
         #ifdef BLOOM
             float noise = texture2D(uDithering, vUv * ditherScale).r;
             noise = noise * 2.0 - 1.0;
-            bloom += noise / 255.0;
+            // (added) the dither fades in with the glow, from none at zero glow to full by
+            // 4/255: linearToGamma is so steep near zero that ±1/255 of noise on an empty
+            // pixel came out as a faint grey floor over the whole (transparent) canvas. Where
+            // there's real glow the dither is unchanged, and the ramp is smooth, so no edge.
+            float glow = max(bloom.r, max(bloom.g, bloom.b));
+            bloom += noise / 255.0 * smoothstep(0.0, 4.0 / 255.0, glow);
             bloom = linearToGamma(bloom);
             c += bloom;
         #endif
@@ -837,7 +842,8 @@ SOFTWARE.
     let sunrays;
     let sunraysTemp;
 
-    let ditheringTexture = createTextureAsync('LDR_LLL1_0.png');
+    // (the page's folder, with or without a trailing slash in the URL: see pageFile)
+    let ditheringTexture = createTextureAsync(pageFile('LDR_LLL1_0.png'));
 
     const blurProgram            = new Program(blurVertexShader, blurShader);
     const copyProgram            = new Program(baseVertexShader, copyShader);
@@ -1317,6 +1323,16 @@ SOFTWARE.
 
         if (!config.TRANSPARENT)
             drawColor(target, normalizeColor(config.BACK_COLOR));
+        else if (target == null) {
+            // (added) a transparent canvas is drawn by blending onto what's there, so clear
+            // it first: the original relied on the browser wiping the canvas between frames
+            // (preserveDrawingBuffer: false), which Firefox doesn't always do (e.g. after a
+            // tab switch), and the faint bloom dither then piles up frame after frame
+            gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+            gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+            gl.clearColor(0.0, 0.0, 0.0, 0.0);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+        }
         drawDisplay(target);
     }
 
@@ -1600,7 +1616,7 @@ SOFTWARE.
     }
 
     /** The game's config file, relative to the page (colocated with index.md). */
-    const CONFIG_URL = 'config.jsonc';
+    const CONFIG_URL = pageFile('config.jsonc');
     /** This effect's section of the config file. */
     const CONFIG_SECTION = 'fluid';
 
@@ -1675,7 +1691,7 @@ SOFTWARE.
 
         const root = document.createElement('details');
         root.className = 'qt-tuner';
-        root.open = true;
+        root.open = false; // collapsed by default: click "fluid tuner" to open
         root.innerHTML = '<summary>fluid tuner</summary><div class="qt-tb"></div>';
         const box = root.querySelector('.qt-tb');
         const out = document.createElement('textarea');
@@ -1899,6 +1915,16 @@ SOFTWARE.
         // composite every frame, for smoke that's soft anyway
         let pixelRatio = Math.min(window.devicePixelRatio || 1, config.MAX_PIXEL_RATIO || Infinity);
         return Math.floor(input * pixelRatio);
+    }
+
+    /**
+     * A file next to the page (colocated with its index.md), as a full URL. Resolved
+     * against the page's folder: the page may be reached without its trailing slash
+     * (/quotes/play), where a bare relative name would point one folder up. (Added.)
+     * @param {string} name
+     */
+    function pageFile (name) {
+        return new URL(name, location.origin + location.pathname.replace(/\/?$/, '/')).href;
     }
 
     function hashCode (s) {

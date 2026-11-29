@@ -4,9 +4,9 @@
      * light up (correct) or turn red (wrong) over it. Keys are read from the whole page,
      * so there is nothing to click first. The timer starts on the first key; when the
      * whole quote is typed (mistakes and all), the rule, attribution and scorecard (speed,
-     * accuracy, time, reset keys) rise in under it; until then only the quote shows.
+     * accuracy, errors, time) rise in under it; until then only the quote shows.
      * Tab + Space resets at any time; Tab + Q resets with a random quote from the site
-     * (/quotes/pages.json).
+     * (/quotes/pages.json); Tab + W / Tab + E play the previous / next quote by id.
      *
      * Styled and animated like the single quote page (templates/page-quotes.html): the
      * site's .quote-showcase figure gives the layout, type and transitions
@@ -217,14 +217,6 @@
         visibility: hidden; opacity: 0; transform: translateY(0.75em);
         transition: opacity var(--qt-leave) ease-in, transform var(--qt-leave) ease-in, visibility 0s var(--qt-leave);
     }
-    /* link rows: each link, key hint and separator is its own item, spaced by the gap
-       (not by spaces in the markup), wrapping and centred on a narrow screen */
-    #qt .qt-actions {
-        display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
-        gap: var(--spacer-xs) var(--spacer-sm);
-        font-size: var(--font-size-sm);
-    }
-    #qt .qt-introcard .qt-actions { margin-top: var(--spacer-sm); }
     #qt .qt-kbd-warn { margin-top: var(--spacer-xs); font-weight: bold; font-style: italic; }
     #qt .qt-introcard::before {
         content: ""; width: 6rem; margin-bottom: var(--spacer-xs);
@@ -250,10 +242,6 @@
         <div class="qt-introcard text-sans-serif text-mute">
             <span data-qt-text="INSTRUCTIONS">type this quote quickly and without mistakes</span>
             <span class="qt-kbd-warn" data-qt-text="KEYBOARD_WARNING" hidden>This game is best played on a physical keyboard</span>
-            <div class="qt-actions">
-                <a href="#" class="qt-next" role="button" data-qt-text="NEXT">next quote</a>
-                <span data-qt-text="NEXT_KEYS">(tab + q)</span>
-            </div>
         </div>
         <figcaption class="text-sans-serif text-mute">
             <span class="quote-showcase-author"></span>
@@ -265,13 +253,6 @@
             <div class="qt-stat"><b class="qt-acc"></b><span data-qt-text="ACCURACY">accuracy</span></div>
             <div class="qt-stat"><b class="qt-err"></b><span data-qt-text="ERRORS">errors</span></div>
             <div class="qt-stat"><b class="qt-time"></b><span data-qt-text="SECONDS">seconds</span></div>
-        </div>
-        <div class="qt-actions">
-            <a href="#" class="qt-reset" role="button" data-qt-text="RESET">reset</a>
-            <span data-qt-text="RESET_KEYS">(tab + space)</span>
-            <span data-qt-text="SEPARATOR">·</span>
-            <a href="#" class="qt-next" role="button" data-qt-text="NEXT">next quote</a>
-            <span data-qt-text="NEXT_KEYS">(tab + q)</span>
         </div>
     </div>
 </div>
@@ -286,9 +267,9 @@
     let QUOTE = null;
     /**
      * The quote to start on when the URL doesn't name one (or names one that doesn't
-     * exist): config.jsonc's game.START_QUOTE_ID.
+     * exist): config.jsonc's game.START_QUOTE_ID, an id or "latest" (the highest id).
      */
-    let START_QUOTE_ID = 1;
+    let START_QUOTE_ID = "latest";
 
     /**
      * The game's fixed text; config.jsonc's game.text overrides any of it (applyText). The
@@ -296,11 +277,6 @@
      */
     const TEXT = {
         INSTRUCTIONS: "type this quote quickly and without mistakes",
-        RESET: "reset",
-        RESET_KEYS: "(tab + space)",
-        NEXT: "next quote",
-        NEXT_KEYS: "(tab + q)",
-        SEPARATOR: "·",
         WPM: "words / min",
         ACCURACY: "accuracy",
         ERRORS: "errors",
@@ -337,15 +313,84 @@
             .then((data) => data.pages
                 .map((p) => ({
                     id: p.id,
+                    path: p.path, // the quote's own page, e.g. /quotes/000232/
+                    date: p.date, // "YYYY-MM-DD"
                     text: p.text.replace(/\r/g, "").replace(/…/g, "...").trim(),
                     author: p.author ?? TEXT.ANONYMOUS,
                 }))
                 .filter((q) => q.text))
+            .then((quotes) => (quoteIds = quotes.map((q) => q.id).filter((id) => id != null).sort((a, b) => a - b), quotes))
             .catch((err) => { quotesPromise = null; throw err; });
         return quotesPromise;
     }
 
+    /** The quotes' ids in order, once loaded (for the play page's Prev / Next). */
+    let quoteIds = [];
+
+    /**
+     * Points a page's Prev / Next links (data-qt-play-prev / -next, on
+     * templates/page-quotes-play.html) at the quotes either side of the one being played,
+     * as /quotes/play/?quote=<id>. At the first or last quote that link has no href, like
+     * a quote page's pager. Pages without those links are untouched.
+     */
+    /**
+     * Fills in a page's breadcrumb for the quote being played (templates/page-quotes-play.html):
+     * the last crumb becomes "Quote <id>" linking to this page for that quote, and the
+     * "(View)" link (data-qt-view) goes to the quote's own page. Pages without it are untouched.
+     */
+    function updatePlayCrumbs() {
+        const view = document.querySelector("[data-qt-view]");
+        if (!view || QUOTE?.id == null) return;
+        const crumb = view.closest(".meta-row")?.querySelector("a.text-truncate");
+        if (crumb) {
+            crumb.textContent = `Quote ${QUOTE.id}`;
+            crumb.title = crumb.textContent;
+            crumb.href = `${PLAY_PATH}?quote=${QUOTE.id}`;
+            crumb.setAttribute("data-qt-set", "");
+        }
+        if (QUOTE.path) view.href = QUOTE.path; else view.removeAttribute("href");
+        view.setAttribute("data-qt-set", "");
+
+        // the posted date, as on the quote's own page ("%B %d, %Y": "November 20, 2026")
+        const date = document.querySelector("[data-qt-date]");
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(QUOTE.date ?? "");
+        if (date && m) {
+            const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+                "August", "September", "October", "November", "December"];
+            date.textContent = `Posted ${MONTHS[+m[2] - 1]} ${m[3]}, ${m[1]}`;
+        }
+        date?.setAttribute("data-qt-set", "");
+    }
+
+    function updatePlayPager() {
+        const i = quoteIds.indexOf(QUOTE?.id);
+        const set = (sel, id) => {
+            const a = document.querySelector(sel);
+            if (!a) return;
+            if (i >= 0 && id != null) a.href = `${PLAY_PATH}?quote=${id}`;
+            else a.removeAttribute("href");
+            a.setAttribute("data-qt-set", ""); // filled in: show it (see the CSS)
+        };
+        set("[data-qt-play-prev]", quoteIds[i - 1]);
+        set("[data-qt-play-next]", quoteIds[i + 1]);
+    }
+    /** The play page's address, for its Prev / Next links. */
+    const PLAY_PATH = "/quotes/play/";
+
     /** Swaps in a random quote from the site (never the current one) and starts it fresh. */
+    /**
+     * Plays the quote before (-1) or after (+1) the current one, by id (Tab + W / Tab + E,
+     * like the play page's Prev / Next). Nothing at the first or last quote.
+     * @param {number} dir -1 or 1
+     */
+    function stepQuote(dir) {
+        loadQuotes().then((quotes) => {
+            const id = quoteIds[quoteIds.indexOf(QUOTE?.id) + dir];
+            const q = id != null && quotes.find((x) => x.id === id);
+            if (q) restart(q);
+        }).catch((err) => console.warn("quote typer: couldn't load quotes", err));
+    }
+
     function nextQuote() {
         loadQuotes().then((quotes) => {
             const others = quotes.filter((q) => q.text !== QUOTE.text);
@@ -468,10 +513,13 @@
         lastPos = null;
         // the prefix is config HTML; the author's name is quote data, so it's escaped
         root.querySelector(".quote-showcase-author").innerHTML = TEXT.AUTHOR_PREFIX + escapeHtml(QUOTE.author);
-        // a page title that asks for it (templates/page-quote-play.html) names the quote
-        // being played, like a quote page's "Quote 232"
+        // a page title that asks for it (templates/page-quotes-play.html) names the quote
+        // being played, like a quote page's "Quote 232" but prefixed: "Play Quote 232"
         const quoteTitle = document.querySelector("[data-qt-quote-title]");
-        if (quoteTitle && QUOTE.id != null) quoteTitle.textContent = `Quote ${QUOTE.id}`;
+        if (quoteTitle && QUOTE.id != null) quoteTitle.textContent = `Play Quote ${QUOTE.id}`;
+        quoteTitle?.setAttribute("data-qt-set", "");
+        updatePlayPager();
+        updatePlayCrumbs();
         typed = "";
         startedAt = null;
         done = false;
@@ -741,6 +789,7 @@
 
     /**
      * Page-wide key handler: Tab + Space resets, Tab + Q resets with a random quote,
+     * Tab + W / Tab + E play the previous / next quote,
      * Backspace deletes, any printable key (or Enter, for a line break) types. Keys with
      * Ctrl/Meta/Alt pass through so browser shortcuts still work. Typing during the
      * intro skips to its end.
@@ -756,30 +805,86 @@
         if (e.key === "Tab") { tabDown = true; e.preventDefault(); return; }
         if (tabDown && e.key === " ") { e.preventDefault(); restart(); return; }
         if (tabDown && e.key.toLowerCase() === "q") { e.preventDefault(); nextQuote(); return; }
+        if (tabDown && e.key.toLowerCase() === "w") { e.preventDefault(); stepQuote(-1); return; }
+        if (tabDown && e.key.toLowerCase() === "e") { e.preventDefault(); stepQuote(1); return; }
+        // (hidden) Tab + Z types the rest of the quote by itself
+        if (tabDown && e.key.toLowerCase() === "z") { e.preventDefault(); autoType(); return; }
         if (e.ctrlKey || e.metaKey || e.altKey || done) return;
 
         const key = e.key === "Enter" ? "\n" : e.key;
         if (key === "Backspace") {
             e.preventDefault();
             typed = typed.slice(0, -1);
+            paint();
         } else if (key.length === 1) {
             e.preventDefault(); // stops Space scrolling the page
-            if (typed.length >= QUOTE.text.length) return;
-            if (root.classList.contains("qt-pre") || root.classList.contains("qt-typing")) finishIntro();
-            if (startedAt === null) { startedAt = performance.now(); root.classList.remove("qt-show-intro"); }
-            introCardAllowed = false; // once anything's been typed, the player knows the game
-            keystrokes++;
-            const expected = QUOTE.text[typed.length];
-            const ok = matches(expected, key);
-            if (!ok) mistakes++;
-            announceType(spans[typed.length], ok);
-            // a match stores the quote's own character, so `typed` lines up with the text
-            typed += ok ? expected : key;
-        } else {
-            return;
+            typeChar(key);
         }
+    }
+
+    /**
+     * Types one character, as a key press would: skips the rest of the intro, starts the
+     * timer, scores it, puffs, colours it and finishes the game at the end.
+     * @param {string} key the character ("\n" for a line break)
+     * @param {{x: number, y: number}} [at] (batched typing, autoType) the character's centre
+     *     measured beforehand: puff there without reading layout, and leave the repaint and
+     *     the end-of-game check to the caller, once per frame
+     */
+    function typeChar(key, at) {
+        if (done || typed.length >= QUOTE.text.length) return;
+        if (root.classList.contains("qt-pre") || root.classList.contains("qt-typing")) finishIntro();
+        if (startedAt === null) { startedAt = performance.now(); root.classList.remove("qt-show-intro"); }
+        introCardAllowed = false; // once anything's been typed, the player knows the game
+        keystrokes++;
+        const expected = QUOTE.text[typed.length];
+        const ok = matches(expected, key);
+        if (!ok) mistakes++;
+        if (at) emitPuff(at.x, at.y, ok, false);
+        else announceType(spans[typed.length], ok);
+        // a match stores the quote's own character, so `typed` lines up with the text
+        typed += ok ? expected : key;
+        if (at) return;
         paint();
         if (typed.length === QUOTE.text.length) finish(); // finishes with or without mistakes
+    }
+
+    /**
+     * (Hidden: Tab + Z.) Types the rest of the quote by itself, correctly, from where the
+     * player is: like the end-of-game wave but forward, speeding up over WAVE_TOTAL_MS
+     * (waveDelay), each character typed as a key press would (fade, pop, puff), finishing
+     * the game normally. A reset or new quote stops it (waveGen).
+     */
+    function autoType() {
+        if (done || leaving || !QUOTE) return;
+        const gen = waveGen;
+        const from = typed.length, n = QUOTE.text.length - from;
+        if (n <= 0) return;
+        // Measure every remaining character once, up front (none is animating yet), then
+        // each frame type all the characters due from the stored positions and repaint once:
+        // no layout reads between writes, which near the end (dozens a frame) forced a
+        // layout per character and hitched.
+        if (root.classList.contains("qt-pre") || root.classList.contains("qt-typing")) finishIntro();
+        const q = quoteEl.getBoundingClientRect();
+        const centres = spans.slice(from).map((s) => {
+            const b = measureGlyph(s, q);
+            return { x: q.left + b.left + b.width / 2, y: q.top + b.top + b.height / 2 };
+        });
+        const t0 = performance.now();
+        let k = 0;
+        (function frame() {
+            if (gen !== waveGen || done) return;
+            const t = performance.now() - t0;
+            let typedNow = false;
+            while (k < n && waveDelay(k, n) <= t) {
+                typeChar(QUOTE.text[typed.length], centres[k]);
+                k++; typedNow = true;
+            }
+            if (typedNow) {
+                paint();
+                if (typed.length === QUOTE.text.length) { finish(); return; }
+            }
+            if (k < n) requestAnimationFrame(frame);
+        })();
     }
 
     /**
@@ -952,10 +1057,8 @@
     }
 
     document.addEventListener("keydown", onKeyDown);
-    // the scorecard's links do what their keys do
-    // (in the intro card and the scorecard)
-    root.querySelectorAll(".qt-reset").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); restart(); }));
-    // (and any elsewhere on the page, e.g. templates/page-quote-play.html's "Another" links)
+    // links on the page that load another quote, like Tab + Q (e.g. the "Another" links on
+    // templates/page-quotes-play.html)
     document.querySelectorAll(".qt-next").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); nextQuote(); }));
     document.addEventListener("keyup", (e) => { if (e.key === "Tab") tabDown = false; });
     window.addEventListener("blur", () => { tabDown = false; });
@@ -970,7 +1073,9 @@
     }
 
     /** The game's config file (colocated with index.md; shared with fluid.html). */
-    const CONFIG_URL = "config.jsonc";
+    // resolved against the page's folder: the page may be reached without its trailing
+    // slash (/quotes/play), where a bare "config.jsonc" would point one folder up
+    const CONFIG_URL = new URL("config.jsonc", location.origin + location.pathname.replace(/\/?$/, "/")).href;
 
     /**
      * Applies config.jsonc's "game" section (any key left out keeps its default here):
@@ -1011,7 +1116,7 @@
         applyText(game?.text);
         if (typeof game?.keyboard?.WARN_ALWAYS === "boolean") KBD_WARN_ALWAYS = game.keyboard.WARN_ALWAYS;
         updateKeyboardWarning();
-        if (typeof game?.START_QUOTE_ID === "number") START_QUOTE_ID = game.START_QUOTE_ID;
+        if (typeof game?.START_QUOTE_ID === "number" || game?.START_QUOTE_ID === "latest") START_QUOTE_ID = game.START_QUOTE_ID;
     }
 
     /**
@@ -1092,7 +1197,8 @@
     Promise.all([configReady, loadQuotes()]).then(([, quotes]) => {
         const byId = (id) => quotes.find((x) => x.id === id);
         if (startId !== null && !byId(startId)) console.warn(`quote typer: no quote with id ${startId}`);
-        QUOTE = (startId !== null && byId(startId)) || byId(START_QUOTE_ID) || quotes[0] || null;
+        const startQuoteId = START_QUOTE_ID === "latest" ? Math.max(...quotes.map((q) => q.id ?? -Infinity)) : START_QUOTE_ID;
+        QUOTE = (startId !== null && byId(startId)) || byId(startQuoteId) || quotes[0] || null;
         if (!QUOTE) { console.warn("quote typer: no quotes to play"); return; }
         reset();
         playIntro(true);

@@ -53,11 +53,6 @@
   // all fixed text in the game, as HTML (markup like <mark> or <b> works; escape a literal < as &lt;)
   "text": {
    "INSTRUCTIONS": "<strong>Instructions</strong>: type this quote as fast as you can, without mistakes.",  // the intro card
-   "RESET": "Reset",                // link
-   "RESET_KEYS": "(tab + space)",   // its key hint
-   "NEXT": "Another Quote",            // link
-   "NEXT_KEYS": " (tab + q)",        // its key hint
-   "SEPARATOR": "·",                // between the scorecard's two links
    "WPM": "words / min",            // scorecard labels
    "ACCURACY": "accuracy",
    "ERRORS": "errors",
@@ -67,8 +62,9 @@
    "QUOTE_LABEL": "Type this quote", // the quote's label for screen readers
    "KEYBOARD_WARNING": "This game is best played with a physical keyboard." // intro card, on a device that probably has no keyboard
   },
-  // the quote to start on (its id, as in /quotes/000001/) when the URL has no ?quote=<id>
-  "START_QUOTE_ID": 30
+  // the quote to start on when the URL has no ?quote=<id>: "latest" (the newest, highest id),
+  // or a quote's id (as in /quotes/000232/)
+  "START_QUOTE_ID": "latest"
  },
 
  // The smoke (Pavel Dobryakov's WebGL fluid). The page's "fluid tuner" panel edits these
