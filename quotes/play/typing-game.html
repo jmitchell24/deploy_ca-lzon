@@ -830,6 +830,9 @@
             hasKeyboard = true;
             updateKeyboardWarning();
         }
+        // Space never scrolls the page here (typing or not: after a finish, while leaving,
+        // with a modifier), except in a real text field
+        if (e.key === " " && !e.target.closest?.("input, textarea, select, [contenteditable]")) e.preventDefault();
         if (e.key === "Tab") { tabDown = true; e.preventDefault(); return; }
         if (tabDown && e.key === " ") { e.preventDefault(); restart(); return; }
         if (tabDown && e.key.toLowerCase() === "q") { e.preventDefault(); nextQuote(); return; }
