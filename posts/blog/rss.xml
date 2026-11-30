@@ -8,7 +8,7 @@
       <generator>Zola</generator>
       <language>en</language>
       <atom:link href="https://lzon.ca/posts/blog/rss.xml" rel="self" type="application/rss+xml"/>
-      <lastBuildDate>Sat, 28 Nov 2026 12:00:00 +0000</lastBuildDate>
+      <lastBuildDate>Mon, 30 Nov 2026 12:00:00 +0000</lastBuildDate>
       <!-- Items. Quotes (their own section feed) list one quote each. Posts go through
            macros/feed.html, so this feed, atom.xml and pages.json agree: each item is titled
            as the site titles the post, carries its type as a <category>, and in the merged
@@ -879,7 +879,7 @@ Send a message to &lt;a href=&quot;mailto:mail@lzon.ca&quot;&gt;mail@lzon.ca&lt;
           <link>https://lzon.ca/posts/blog/baked-lemon-pepper-pork/</link>
           <guid isPermaLink="false">https://lzon.ca/posts/blog/baked-lemon-pepper-pork/</guid>
           <category domain="https://lzon.ca/posts/blog/">Blog</category>
-          <description xml:base="https://lzon.ca/posts/blog/baked-lemon-pepper-pork/">&lt;p&gt;Another riff on my original &lt;a href=&quot;https://lzon.ca/posts/blog/baked-cajun-pork/&quot;&gt;Baked Cajun Pork&lt;/a&gt; recipe. I’m writing this recipe the day after I cooked the meal, so I might have forgotten specific measurements. I’ll update if neccessary.&lt;/p&gt;
+          <description xml:base="https://lzon.ca/posts/blog/baked-lemon-pepper-pork/">&lt;p&gt;Another riff on my original &lt;a href=&quot;https://lzon.ca/posts/blog/baked-cajun-pork/&quot;&gt;Baked Cajun Pork&lt;/a&gt; recipe. I’m writing this recipe the day after I cooked the meal, so I might have forgotten specific measurements. I’ll update if necessary.&lt;/p&gt;
 &lt;p&gt;Be careful when adding both the lemon pepper and mustard, these are both very high sodium and otherwise powerful flavors (don’t use too much).&lt;/p&gt;
 &lt;h3 id=&quot;ingredients&quot;&gt;Ingredients&lt;/h3&gt;
 &lt;ul&gt;
@@ -897,7 +897,7 @@ Send a message to &lt;a href=&quot;mailto:mail@lzon.ca&quot;&gt;mail@lzon.ca&lt;
 &lt;li&gt;One at a time, marinade the pork cuts in the bowl, then place them flat in a baking tray.&lt;/li&gt;
 &lt;li&gt;Dust parsley and lemon pepper onto the pork cuts.&lt;/li&gt;
 &lt;li&gt;Top the pork cuts with tomato, to your preference.&lt;/li&gt;
-&lt;li&gt;Place in an oven for a minimum of 60 minutes at 350° F. Cook longer and hotter if desired (I usually cook for 75 minutes at 400° F, which makes the pork slightly crispy).&lt;/li&gt;
+&lt;li&gt;Place in an oven for a minimum of 60 minutes at 350℉. Cook longer and hotter if desired (I usually cook for 75 minutes at 400° F, which makes the pork slightly crispy).&lt;/li&gt;
 &lt;/ol&gt;
 
 </description>
@@ -1040,7 +1040,7 @@ I found from &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; h
           <link>https://lzon.ca/posts/blog/baked-curry-pork/</link>
           <guid isPermaLink="false">https://lzon.ca/posts/blog/baked-curry-pork/</guid>
           <category domain="https://lzon.ca/posts/blog/">Blog</category>
-          <description xml:base="https://lzon.ca/posts/blog/baked-curry-pork/">&lt;p&gt;An good weeknight meal with India-style flavor. It can be made from scratch in less than 2 hours.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/baked-curry-pork/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
+          <description xml:base="https://lzon.ca/posts/blog/baked-curry-pork/">&lt;p&gt;A good weeknight meal with India-style flavor. It can be made from scratch in less than 2 hours.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/baked-curry-pork/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
       <item>

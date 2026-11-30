@@ -25,7 +25,7 @@
   
 
   <!-- the feed's own updated time: its newest change (updates.xml), else its newest post -->
-  <updated>2026-11-28T12:00:00Z</updated>
+  <updated>2026-11-30T12:00:00Z</updated>
 
   <!-- Entries. Quotes (their own section feed) list one quote each. Posts go through
        macros/feed.html, so this feed, rss.xml and pages.json agree: each entry is titled as
@@ -3412,7 +3412,7 @@ super-hero form, including the shape of the flame-covered skull.&lt;/p&gt;
     <link rel="alternate" href="https://lzon.ca/posts/blog/tolkien/"/>
     <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
     <published>2026-09-22T12:00:00Z</published>
-    <updated>2026-10-21T12:00:00Z</updated>
+    <updated>2026-11-30T12:00:00Z</updated>
     <author><name>Lzon</name></author>
     <content type="html" xml:base="https://lzon.ca/posts/blog/tolkien/">&lt;p&gt;Today is September 22, and on this day in the year 2968 of the Third Age Frodo Baggins was born.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/tolkien/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
@@ -3762,7 +3762,7 @@ Send a message to &lt;a href=&quot;mailto:mail@lzon.ca&quot;&gt;mail@lzon.ca&lt;
     <link rel="alternate" href="https://lzon.ca/posts/blog/typing-and-keyboards/"/>
     <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
     <published>2026-03-29T12:00:00Z</published>
-    <updated>2026-03-30T12:00:00Z</updated>
+    <updated>2026-11-30T12:00:00Z</updated>
     <author><name>Lzon</name></author>
     <content type="html" xml:base="https://lzon.ca/posts/blog/typing-and-keyboards/">&lt;p&gt;I have a very consistent routine. I get up early. I exercise. I shower. I make coffee. I turn my computer on, then I place my hands on my keyboard and begin working.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/typing-and-keyboards/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
@@ -3828,7 +3828,7 @@ Send a message to &lt;a href=&quot;mailto:mail@lzon.ca&quot;&gt;mail@lzon.ca&lt;
     <link rel="alternate" href="https://lzon.ca/posts/blog/android-super-safety/"/>
     <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
     <published>2026-03-22T12:00:00Z</published>
-    <updated>2026-03-22T12:00:00Z</updated>
+    <updated>2026-11-30T12:00:00Z</updated>
     <author><name>Lzon</name></author>
     <content type="html" xml:base="https://lzon.ca/posts/blog/android-super-safety/">&lt;p&gt;Google has big plans for the future of user safety on its flagship mobile operating system, Android.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/android-super-safety/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
@@ -4298,9 +4298,9 @@ Send a message to &lt;a href=&quot;mailto:mail@lzon.ca&quot;&gt;mail@lzon.ca&lt;
     <link rel="alternate" href="https://lzon.ca/posts/blog/baked-lemon-pepper-pork/"/>
     <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
     <published>2025-03-17T12:00:00Z</published>
-    <updated>2025-03-17T12:00:00Z</updated>
+    <updated>2026-11-30T12:00:00Z</updated>
     <author><name>Lzon</name></author>
-    <content type="html" xml:base="https://lzon.ca/posts/blog/baked-lemon-pepper-pork/">&lt;p&gt;Another riff on my original &lt;a href=&quot;https://lzon.ca/posts/blog/baked-cajun-pork/&quot;&gt;Baked Cajun Pork&lt;/a&gt; recipe. I’m writing this recipe the day after I cooked the meal, so I might have forgotten specific measurements. I’ll update if neccessary.&lt;/p&gt;
+    <content type="html" xml:base="https://lzon.ca/posts/blog/baked-lemon-pepper-pork/">&lt;p&gt;Another riff on my original &lt;a href=&quot;https://lzon.ca/posts/blog/baked-cajun-pork/&quot;&gt;Baked Cajun Pork&lt;/a&gt; recipe. I’m writing this recipe the day after I cooked the meal, so I might have forgotten specific measurements. I’ll update if necessary.&lt;/p&gt;
 &lt;p&gt;Be careful when adding both the lemon pepper and mustard, these are both very high sodium and otherwise powerful flavors (don’t use too much).&lt;/p&gt;
 &lt;h3 id=&quot;ingredients&quot;&gt;Ingredients&lt;/h3&gt;
 &lt;ul&gt;
@@ -4318,7 +4318,7 @@ Send a message to &lt;a href=&quot;mailto:mail@lzon.ca&quot;&gt;mail@lzon.ca&lt;
 &lt;li&gt;One at a time, marinade the pork cuts in the bowl, then place them flat in a baking tray.&lt;/li&gt;
 &lt;li&gt;Dust parsley and lemon pepper onto the pork cuts.&lt;/li&gt;
 &lt;li&gt;Top the pork cuts with tomato, to your preference.&lt;/li&gt;
-&lt;li&gt;Place in an oven for a minimum of 60 minutes at 350° F. Cook longer and hotter if desired (I usually cook for 75 minutes at 400° F, which makes the pork slightly crispy).&lt;/li&gt;
+&lt;li&gt;Place in an oven for a minimum of 60 minutes at 350℉. Cook longer and hotter if desired (I usually cook for 75 minutes at 400° F, which makes the pork slightly crispy).&lt;/li&gt;
 &lt;/ol&gt;
 
 </content>
@@ -4465,9 +4465,9 @@ I found from &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; h
     <link rel="alternate" href="https://lzon.ca/posts/blog/baked-curry-pork/"/>
     <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
     <published>2024-09-08T12:00:00Z</published>
-    <updated>2026-11-23T12:00:00Z</updated>
+    <updated>2026-11-30T12:00:00Z</updated>
     <author><name>Lzon</name></author>
-    <content type="html" xml:base="https://lzon.ca/posts/blog/baked-curry-pork/">&lt;p&gt;An good weeknight meal with India-style flavor. It can be made from scratch in less than 2 hours.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/baked-curry-pork/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
+    <content type="html" xml:base="https://lzon.ca/posts/blog/baked-curry-pork/">&lt;p&gt;A good weeknight meal with India-style flavor. It can be made from scratch in less than 2 hours.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/baked-curry-pork/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
   <entry>
@@ -4536,7 +4536,7 @@ it isn’t particularly nutritious.&lt;/p&gt;
     <link rel="alternate" href="https://lzon.ca/posts/blog/cajun-seasoning/"/>
     <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
     <published>2024-08-17T12:00:00Z</published>
-    <updated>2026-11-22T12:00:00Z</updated>
+    <updated>2026-11-30T12:00:00Z</updated>
     <author><name>Lzon</name></author>
     <content type="html" xml:base="https://lzon.ca/posts/blog/cajun-seasoning/">&lt;p&gt;My favorite spice mix.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cajun-seasoning/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>

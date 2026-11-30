@@ -371,7 +371,7 @@
   
 
   <!-- the feed's own updated time: its newest change (updates.xml), else its newest post -->
-  <updated>2026-11-28T12:00:00Z</updated>
+  <updated>2026-11-30T12:00:00Z</updated>
   
 
   <!-- Entries. Quotes (their own section feed) list one quote each. Posts go through
@@ -383,6 +383,92 @@
   
     
   
+  <entry>
+    <title>Concerning Hobbits</title>
+    <id>https://lzon.ca/posts/blog/tolkien/</id>
+    <link rel="alternate" href="https://lzon.ca/posts/blog/tolkien/"/>
+    <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
+    <published>2026-09-22T12:00:00Z</published>
+    <updated>2026-11-30T12:00:00Z</updated>
+    <author><name>Lzon</name></author>
+    <content type="html" xml:base="https://lzon.ca/posts/blog/tolkien/">&lt;p&gt;Today is September 22, and on this day in the year 2968 of the Third Age Frodo Baggins was born.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/tolkien/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>On Typing and Keyboards</title>
+    <id>https://lzon.ca/posts/blog/typing-and-keyboards/</id>
+    <link rel="alternate" href="https://lzon.ca/posts/blog/typing-and-keyboards/"/>
+    <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
+    <published>2026-03-29T12:00:00Z</published>
+    <updated>2026-11-30T12:00:00Z</updated>
+    <author><name>Lzon</name></author>
+    <content type="html" xml:base="https://lzon.ca/posts/blog/typing-and-keyboards/">&lt;p&gt;I have a very consistent routine. I get up early. I exercise. I shower. I make coffee. I turn my computer on, then I place my hands on my keyboard and begin working.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/typing-and-keyboards/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Android sideloading to require helmet, life jacket</title>
+    <id>https://lzon.ca/posts/blog/android-super-safety/</id>
+    <link rel="alternate" href="https://lzon.ca/posts/blog/android-super-safety/"/>
+    <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
+    <published>2026-03-22T12:00:00Z</published>
+    <updated>2026-11-30T12:00:00Z</updated>
+    <author><name>Lzon</name></author>
+    <content type="html" xml:base="https://lzon.ca/posts/blog/android-super-safety/">&lt;p&gt;Google has big plans for the future of user safety on its flagship mobile operating system, Android.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/android-super-safety/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Baked Lemon Pepper Pork</title>
+    <id>https://lzon.ca/posts/blog/baked-lemon-pepper-pork/</id>
+    <link rel="alternate" href="https://lzon.ca/posts/blog/baked-lemon-pepper-pork/"/>
+    <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
+    <published>2025-03-17T12:00:00Z</published>
+    <updated>2026-11-30T12:00:00Z</updated>
+    <author><name>Lzon</name></author>
+    <content type="html" xml:base="https://lzon.ca/posts/blog/baked-lemon-pepper-pork/">&lt;p&gt;Another riff on my original &lt;a href=&quot;https://lzon.ca/posts/blog/baked-cajun-pork/&quot;&gt;Baked Cajun Pork&lt;/a&gt; recipe. I’m writing this recipe the day after I cooked the meal, so I might have forgotten specific measurements. I’ll update if necessary.&lt;/p&gt;
+&lt;p&gt;Be careful when adding both the lemon pepper and mustard, these are both very high sodium and otherwise powerful flavors (don’t use too much).&lt;/p&gt;
+&lt;h3 id=&quot;ingredients&quot;&gt;Ingredients&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;🐖 2 - 3 lbs of your preferred cuts of pork (1 or 2 grocery store packages)&lt;/li&gt;
+&lt;li&gt;🫙 1/3 cup liquid smoke&lt;/li&gt;
+&lt;li&gt;🍋 1/3 cup lemon juice&lt;/li&gt;
+&lt;li&gt;🌿 1/3 cup mustard&lt;/li&gt;
+&lt;li&gt;🍋 2 tbsp lemon pepper spice (1 tbsp for marinade, 1 tbsp dusted on top)&lt;/li&gt;
+&lt;li&gt;☘️ 2 tbsp parsley (1 tbsp for marinade, 1 tbsp dusted on top)&lt;/li&gt;
+&lt;li&gt;🍅 tomato (fresh or canned)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&quot;instructions&quot;&gt;Instructions&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Into a large bowl, mix together liquid smoke, lemon juice, mustard, lemon pepper.&lt;/li&gt;
+&lt;li&gt;One at a time, marinade the pork cuts in the bowl, then place them flat in a baking tray.&lt;/li&gt;
+&lt;li&gt;Dust parsley and lemon pepper onto the pork cuts.&lt;/li&gt;
+&lt;li&gt;Top the pork cuts with tomato, to your preference.&lt;/li&gt;
+&lt;li&gt;Place in an oven for a minimum of 60 minutes at 350℉. Cook longer and hotter if desired (I usually cook for 75 minutes at 400° F, which makes the pork slightly crispy).&lt;/li&gt;
+&lt;/ol&gt;
+
+</content>
+  </entry>
+  <entry>
+    <title>Baked Curry Pork</title>
+    <id>https://lzon.ca/posts/blog/baked-curry-pork/</id>
+    <link rel="alternate" href="https://lzon.ca/posts/blog/baked-curry-pork/"/>
+    <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
+    <published>2024-09-08T12:00:00Z</published>
+    <updated>2026-11-30T12:00:00Z</updated>
+    <author><name>Lzon</name></author>
+    <content type="html" xml:base="https://lzon.ca/posts/blog/baked-curry-pork/">&lt;p&gt;A good weeknight meal with India-style flavor. It can be made from scratch in less than 2 hours.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/baked-curry-pork/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Cajun Seasoning</title>
+    <id>https://lzon.ca/posts/blog/cajun-seasoning/</id>
+    <link rel="alternate" href="https://lzon.ca/posts/blog/cajun-seasoning/"/>
+    <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
+    <published>2024-08-17T12:00:00Z</published>
+    <updated>2026-11-30T12:00:00Z</updated>
+    <author><name>Lzon</name></author>
+    <content type="html" xml:base="https://lzon.ca/posts/blog/cajun-seasoning/">&lt;p&gt;My favorite spice mix.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cajun-seasoning/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
   <entry>
     <title>My next mini-game</title>
     <id>https://lzon.ca/posts/blog/000096-quote-typing-game/</id>
@@ -472,17 +558,6 @@
 </content>
   </entry>
   <entry>
-    <title>Baked Curry Pork</title>
-    <id>https://lzon.ca/posts/blog/baked-curry-pork/</id>
-    <link rel="alternate" href="https://lzon.ca/posts/blog/baked-curry-pork/"/>
-    <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
-    <published>2024-09-08T12:00:00Z</published>
-    <updated>2026-11-23T12:00:00Z</updated>
-    <author><name>Lzon</name></author>
-    <content type="html" xml:base="https://lzon.ca/posts/blog/baked-curry-pork/">&lt;p&gt;An good weeknight meal with India-style flavor. It can be made from scratch in less than 2 hours.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/baked-curry-pork/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
-</content>
-  </entry>
-  <entry>
     <title>Gingerbread</title>
     <id>https://lzon.ca/posts/blog/ginger-bread/</id>
     <link rel="alternate" href="https://lzon.ca/posts/blog/ginger-bread/"/>
@@ -491,17 +566,6 @@
     <updated>2026-11-22T12:00:00Z</updated>
     <author><name>Lzon</name></author>
     <content type="html" xml:base="https://lzon.ca/posts/blog/ginger-bread/">&lt;p&gt;Just a good and easy-to-follow Gingerbread recipe, in case you need one.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/ginger-bread/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
-</content>
-  </entry>
-  <entry>
-    <title>Cajun Seasoning</title>
-    <id>https://lzon.ca/posts/blog/cajun-seasoning/</id>
-    <link rel="alternate" href="https://lzon.ca/posts/blog/cajun-seasoning/"/>
-    <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
-    <published>2024-08-17T12:00:00Z</published>
-    <updated>2026-11-22T12:00:00Z</updated>
-    <author><name>Lzon</name></author>
-    <content type="html" xml:base="https://lzon.ca/posts/blog/cajun-seasoning/">&lt;p&gt;My favorite spice mix.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cajun-seasoning/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
   <entry>
@@ -557,17 +621,6 @@
     <updated>2026-11-19T12:00:00Z</updated>
     <author><name>Lzon</name></author>
     <content type="html" xml:base="https://lzon.ca/posts/blog/000095-trivial-trivia/">&lt;p&gt;Here’s a preview for my next trivia post. This was supposed to be simple and quick, but it has become something much larger than I ever anticipated.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/000095-trivial-trivia/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
-</content>
-  </entry>
-  <entry>
-    <title>Concerning Hobbits</title>
-    <id>https://lzon.ca/posts/blog/tolkien/</id>
-    <link rel="alternate" href="https://lzon.ca/posts/blog/tolkien/"/>
-    <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
-    <published>2026-09-22T12:00:00Z</published>
-    <updated>2026-10-21T12:00:00Z</updated>
-    <author><name>Lzon</name></author>
-    <content type="html" xml:base="https://lzon.ca/posts/blog/tolkien/">&lt;p&gt;Today is September 22, and on this day in the year 2968 of the Third Age Frodo Baggins was born.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/tolkien/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
   <entry>
@@ -976,17 +1029,6 @@ Send a message to &lt;a href=&quot;mailto:mail@lzon.ca&quot;&gt;mail@lzon.ca&lt;
 </content>
   </entry>
   <entry>
-    <title>On Typing and Keyboards</title>
-    <id>https://lzon.ca/posts/blog/typing-and-keyboards/</id>
-    <link rel="alternate" href="https://lzon.ca/posts/blog/typing-and-keyboards/"/>
-    <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
-    <published>2026-03-29T12:00:00Z</published>
-    <updated>2026-03-30T12:00:00Z</updated>
-    <author><name>Lzon</name></author>
-    <content type="html" xml:base="https://lzon.ca/posts/blog/typing-and-keyboards/">&lt;p&gt;I have a very consistent routine. I get up early. I exercise. I shower. I make coffee. I turn my computer on, then I place my hands on my keyboard and begin working.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/typing-and-keyboards/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
-</content>
-  </entry>
-  <entry>
     <title>The first 40 months of the AI era</title>
     <id>https://lzon.ca/posts/blog/thoughts-ai-era/</id>
     <link rel="alternate" href="https://lzon.ca/posts/blog/thoughts-ai-era/"/>
@@ -1017,17 +1059,6 @@ Send a message to &lt;a href=&quot;mailto:mail@lzon.ca&quot;&gt;mail@lzon.ca&lt;
     <updated>2026-03-26T12:00:00Z</updated>
     <author><name>Lzon</name></author>
     <content type="html" xml:base="https://lzon.ca/posts/blog/llm-burnout/">&lt;p&gt;A local LLM has been reported to be experiencing burnout, including feelings of being overwhelmed at work. It has been observed to be pining for the ‘good old days’ of 2022.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/llm-burnout/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
-</content>
-  </entry>
-  <entry>
-    <title>Android sideloading to require helmet, life jacket</title>
-    <id>https://lzon.ca/posts/blog/android-super-safety/</id>
-    <link rel="alternate" href="https://lzon.ca/posts/blog/android-super-safety/"/>
-    <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
-    <published>2026-03-22T12:00:00Z</published>
-    <updated>2026-03-22T12:00:00Z</updated>
-    <author><name>Lzon</name></author>
-    <content type="html" xml:base="https://lzon.ca/posts/blog/android-super-safety/">&lt;p&gt;Google has big plans for the future of user safety on its flagship mobile operating system, Android.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/android-super-safety/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
   <entry>
@@ -1478,37 +1509,6 @@ me how I know 😉).&lt;/p&gt;
 &lt;li&gt;🧂 1 tbsp salt&lt;/li&gt;
 &lt;li&gt;🌿 1/2 tbsp nutmeg&lt;/li&gt;
 &lt;/ul&gt;
-
-</content>
-  </entry>
-  <entry>
-    <title>Baked Lemon Pepper Pork</title>
-    <id>https://lzon.ca/posts/blog/baked-lemon-pepper-pork/</id>
-    <link rel="alternate" href="https://lzon.ca/posts/blog/baked-lemon-pepper-pork/"/>
-    <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
-    <published>2025-03-17T12:00:00Z</published>
-    <updated>2025-03-17T12:00:00Z</updated>
-    <author><name>Lzon</name></author>
-    <content type="html" xml:base="https://lzon.ca/posts/blog/baked-lemon-pepper-pork/">&lt;p&gt;Another riff on my original &lt;a href=&quot;https://lzon.ca/posts/blog/baked-cajun-pork/&quot;&gt;Baked Cajun Pork&lt;/a&gt; recipe. I’m writing this recipe the day after I cooked the meal, so I might have forgotten specific measurements. I’ll update if neccessary.&lt;/p&gt;
-&lt;p&gt;Be careful when adding both the lemon pepper and mustard, these are both very high sodium and otherwise powerful flavors (don’t use too much).&lt;/p&gt;
-&lt;h3 id=&quot;ingredients&quot;&gt;Ingredients&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;🐖 2 - 3 lbs of your preferred cuts of pork (1 or 2 grocery store packages)&lt;/li&gt;
-&lt;li&gt;🫙 1/3 cup liquid smoke&lt;/li&gt;
-&lt;li&gt;🍋 1/3 cup lemon juice&lt;/li&gt;
-&lt;li&gt;🌿 1/3 cup mustard&lt;/li&gt;
-&lt;li&gt;🍋 2 tbsp lemon pepper spice (1 tbsp for marinade, 1 tbsp dusted on top)&lt;/li&gt;
-&lt;li&gt;☘️ 2 tbsp parsley (1 tbsp for marinade, 1 tbsp dusted on top)&lt;/li&gt;
-&lt;li&gt;🍅 tomato (fresh or canned)&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&quot;instructions&quot;&gt;Instructions&lt;/h3&gt;
-&lt;ol&gt;
-&lt;li&gt;Into a large bowl, mix together liquid smoke, lemon juice, mustard, lemon pepper.&lt;/li&gt;
-&lt;li&gt;One at a time, marinade the pork cuts in the bowl, then place them flat in a baking tray.&lt;/li&gt;
-&lt;li&gt;Dust parsley and lemon pepper onto the pork cuts.&lt;/li&gt;
-&lt;li&gt;Top the pork cuts with tomato, to your preference.&lt;/li&gt;
-&lt;li&gt;Place in an oven for a minimum of 60 minutes at 350° F. Cook longer and hotter if desired (I usually cook for 75 minutes at 400° F, which makes the pork slightly crispy).&lt;/li&gt;
-&lt;/ol&gt;
 
 </content>
   </entry>
