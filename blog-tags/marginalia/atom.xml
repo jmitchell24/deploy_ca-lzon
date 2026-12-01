@@ -25,7 +25,7 @@
   
 
   <!-- the feed's own updated time: its newest change (updates.xml), else its newest post -->
-  <updated>2026-11-19T12:00:00Z</updated>
+  <updated>2026-12-01T12:00:00Z</updated>
 
   <!-- Entries. Quotes (their own section feed) list one quote each. Posts go through
        macros/feed.html, so this feed, rss.xml and pages.json agree: each entry is titled as
@@ -137,9 +137,9 @@
     <link rel="alternate" href="https://lzon.ca/posts/blog/good-youtube-channels/"/>
     <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
     <published>2026-05-17T12:00:00Z</published>
-    <updated>2026-05-17T12:00:00Z</updated>
+    <updated>2026-12-01T12:00:00Z</updated>
     <author><name>Lzon</name></author>
-    <content type="html" xml:base="https://lzon.ca/posts/blog/good-youtube-channels/">&lt;p&gt;Here’s a few good Youtube channels that you may find interesting.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/good-youtube-channels/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
+    <content type="html" xml:base="https://lzon.ca/posts/blog/good-youtube-channels/">&lt;p&gt;Here’s a few good YouTube channels that you may find interesting.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/good-youtube-channels/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
   <entry>

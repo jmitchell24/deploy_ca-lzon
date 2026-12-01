@@ -39,6 +39,10 @@
       
       
     
+      
+      
+      
+    
     
     <!-- the entries loop walks the keys and looks each page up as it goes: collecting the
          pages into a list first (concat in a loop) copied the whole list each time,
@@ -47,7 +51,7 @@
   
 
   <!-- the feed's own updated time: its newest change (updates.xml), else its newest post -->
-  <updated>2026-11-30T12:00:00Z</updated>
+  <updated>2026-12-01T12:00:00Z</updated>
   
 
   <!-- Entries. Quotes (their own section feed) list one quote each. Posts go through
@@ -61,6 +65,17 @@
   
   <entry>
     <title>My Title</title>
+    <id>https://lzon.ca/posts/drafts/000016-my-title/</id>
+    <link rel="alternate" href="https://lzon.ca/posts/drafts/000016-my-title/"/>
+    <category term="drafts" label="Drafts" scheme="https://lzon.ca/posts/drafts/"/>
+    <published>2026-12-01T12:00:00Z</published>
+    <updated>2026-12-01T12:00:00Z</updated>
+    <author><name>Lzon</name></author>
+    <content type="html" xml:base="https://lzon.ca/posts/drafts/000016-my-title/">
+</content>
+  </entry>
+  <entry>
+    <title>My Title</title>
     <id>https://lzon.ca/posts/drafts/000015-my-title/</id>
     <link rel="alternate" href="https://lzon.ca/posts/drafts/000015-my-title/"/>
     <category term="drafts" label="Drafts" scheme="https://lzon.ca/posts/drafts/"/>
@@ -71,7 +86,7 @@
 </content>
   </entry>
   <entry>
-    <title>My Title</title>
+    <title>GLP-1 drug makes your schlong bigger, drug maker claims</title>
     <id>https://lzon.ca/posts/drafts/000014-glp-schlong/</id>
     <link rel="alternate" href="https://lzon.ca/posts/drafts/000014-glp-schlong/"/>
     <category term="drafts" label="Drafts" scheme="https://lzon.ca/posts/drafts/"/>
