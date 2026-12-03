@@ -27,7 +27,7 @@
   
 
   <!-- the feed's own updated time: its newest change (updates.xml), else its newest post -->
-  <updated>2026-12-02T12:00:00Z</updated>
+  <updated>2026-12-03T12:00:00Z</updated>
 
   <!-- Entries. Quotes (their own section feed) list one quote each. Posts go through
        macros/feed.html, so this feed, rss.xml and pages.json agree: each entry is titled as
@@ -38,6 +38,17 @@
   
     
   
+  <entry>
+    <title>245. lzon.ca&#x2F;quotes</title>
+    <id>https://lzon.ca/quotes/#245</id>
+    <link rel="alternate" href="https://lzon.ca/quotes/000245/"/>
+    <published>2026-12-03T12:00:00Z</published>
+    <updated>2026-12-03T12:00:00Z</updated>
+    <author><name>Lzon</name></author>
+    <category term="quote"/>
+    <summary type="html">Deep into that darkness peering, long I stood there wondering, fearing.
+Doubting, dreaming dreams no mortal ever dared to dream before.&lt;br/&gt;- Edgar Allen Poe (The Raven)</summary>
+  </entry>
   <entry>
     <title>244. lzon.ca&#x2F;quotes</title>
     <id>https://lzon.ca/quotes/#244</id>

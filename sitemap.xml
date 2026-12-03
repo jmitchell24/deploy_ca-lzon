@@ -1009,6 +1009,10 @@
         <lastmod>2026-12-02</lastmod>
     </url>
     <url>
+        <loc>https://lzon.ca/posts/trivia/000013/</loc>
+        <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
         <loc>https://lzon.ca/posts/trivia/00009/</loc>
         <lastmod>2026-11-01</lastmod>
     </url>
@@ -1189,6 +1193,10 @@
     <url>
         <loc>https://lzon.ca/quotes/000244/</loc>
         <lastmod>2026-12-02</lastmod>
+    </url>
+    <url>
+        <loc>https://lzon.ca/quotes/000245/</loc>
+        <lastmod>2026-12-03</lastmod>
     </url>
     <url>
         <loc>https://lzon.ca/quotes/play/</loc>
@@ -2052,6 +2060,12 @@
     </url>
     <url>
         <loc>https://lzon.ca/trivia-tags/food/page/1/</loc>
+    </url>
+    <url>
+        <loc>https://lzon.ca/trivia-tags/gaming/</loc>
+    </url>
+    <url>
+        <loc>https://lzon.ca/trivia-tags/gaming/page/1/</loc>
     </url>
     <url>
         <loc>https://lzon.ca/trivia-tags/history/</loc>

@@ -8,7 +8,7 @@
       <generator>Zola</generator>
       <language>en</language>
       <atom:link href="https://lzon.ca/posts/trivia/rss.xml" rel="self" type="application/rss+xml"/>
-      <lastBuildDate>Wed, 02 Dec 2026 12:00:00 +0000</lastBuildDate>
+      <lastBuildDate>Thu, 03 Dec 2026 12:00:00 +0000</lastBuildDate>
       <!-- Items. Quotes (their own section feed) list one quote each. Posts go through
            macros/feed.html, so this feed, atom.xml and pages.json agree: each item is titled
            as the site titles the post, carries its type as a <category>, and in the merged
@@ -23,6 +23,1060 @@
       
         
       
+      <item>
+          <title>The government of Japan briefly restricted exports of the PlayStation 2 fearing its military applications.</title>
+          <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
+          <author>Lzon</author>
+          <link>https://lzon.ca/posts/trivia/000013/</link>
+          <guid isPermaLink="false">https://lzon.ca/posts/trivia/13</guid>
+          <category domain="https://lzon.ca/posts/trivia/">Trivia</category>
+          <description xml:base="https://lzon.ca/posts/trivia/000013/">
+&lt;hr /&gt;
+
+  
+
+&lt;!--
+    Page background: looking straight down into a glowing blue fog, with sparse
+    solid pillars rising out of it toward the viewer, the whole view turning
+    slowly. After the PlayStation 2 start-up
+    screen. Every setting is in the TUNE object at the top of the script.
+--&gt;
+&lt;style&gt;
+    #fog-stage {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        /* Starts hidden; the script fades it in after the first frame. */
+        opacity: 0;
+    }
+
+    #fog-stage canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+&lt;/style&gt;
+
+&lt;div id=&quot;fog-stage&quot; aria-hidden=&quot;true&quot;&gt;&lt;canvas&gt;&lt;/canvas&gt;&lt;/div&gt;
+
+&lt;script&gt;
+(() =&gt; {
+    &quot;use strict&quot;;
+
+    /* ================================================================== */
+    /*  TUNABLES                                                           */
+    /* ================================================================== */
+
+    const TUNE = {
+        /** Overall animation speed: 2 = twice as fast, 0.5 = half. */
+        speed: 1,
+
+        camera: {
+            /** Height above the floor, in grid cells. Pillars must stay below it. */
+            height: 22,
+            /** Vertical field of view, degrees. Lower = flatter, less stretched pillars. */
+            fov: 46,
+            /** Seconds per full turn about the vertical axis. Negative turns the other way. */
+            turnSeconds: 240,
+            /** Forward drift across the field, cells per second. */
+            drift: 0.12,
+            /** Side-to-side sway: how far (cells) and how fast (radians per second). */
+            swayAmount: 5,
+            swaySpeed: 0.03,
+        },
+
+        pillars: {
+            /** Share of grid cells holding a pillar, 0..1. */
+            density: 0.08,
+            /** Tallest pillar, in grid cells (keep well under camera.height). */
+            maxHeight: 11,
+            /** Pillar width as a share of its cell, 0..1. */
+            width: 0.9,
+            /** Height of pillars right under the camera, as a share of maxHeight.
+                Low leaves an open well to look down into the cloud. */
+            centerHeight: 0.25,
+            /** Distance (cells) from the camera over which pillars grow from
+                centerHeight to full height. */
+            wellInner: 2,
+            wellOuter: 9,
+            /** Each pillar rises and sinks at its own rate, picked between these
+                (radians per second). */
+            riseSpeedMin: 0.08,
+            riseSpeedMax: 0.22,
+            /** Cells per side of the grid is grid * 2 + 1. Raise if edges look empty. */
+            grid: 22,
+        },
+
+        lighting: {
+            /** Direction the light comes from (x, y, z; z points at the viewer). */
+            direction: [-0.45, 0.35, 0.82],
+            /** Brightness of faces turned away from the light, 0..1. */
+            ambient: 0.38,
+            /** How dark the sides get at their feet, 0..1 (1 = no darkening). */
+            footShade: 0.75,
+            /** Brightening along each pillar top&apos;s edge, 0..1. */
+            edgeGlow: 0.12,
+        },
+
+        fog: {
+            /** Height of the fog layer as a share of maxHeight. Below it, pillars are buried. */
+            level: 0.3,
+            /** How tightly the cloud is squeezed into the centre. Higher = smaller cloud. */
+            tightness: 11,
+            /** How lumpy the cloud&apos;s edge is, 0..2. */
+            edgeNoise: 0.9,
+            /** Cloud brightness, 0..1. */
+            glow: 0.85,
+            /** How much the violet mist streaks in the cloud show, 0..1. */
+            mist: 0.45,
+            /** Pulls everything toward the base colour, 0..1, so text stays readable. */
+            dim: 0.2,
+            /** How fast the cloud churns, relative to speed. */
+            churn: 1,
+        },
+
+        /** Gaussian blur on the pillar layer: the standard deviation, in
+            pixels. 0 = off. */
+        pillarBlur: 1.7,
+
+        /** Coloured wisps: glowing points trailing a fading tail, each flying a
+            random curve that stays inside the view, then fading out and
+            starting a new one. */
+        wisps: {
+            /** One wisp per colour. Any CSS colour works. */
+            colors: [&quot;#ff2f45&quot;, &quot;#35ff6a&quot;, &quot;#6f6bff&quot;, &quot;#ff3df2&quot;],
+            /** Seconds one flight takes, picked between these. Longer = slower. */
+            /** Speed multiplier: 2 = twice as fast, 0.5 = half. Scales the
+                flight times and rests below. */
+            speed: 0.2,
+            lifeMin: 7,
+            lifeMax: 14,
+            /** Pause before a wisp starts its next flight, up to this many seconds. */
+            restMax: 3,
+            /** Share of the screen (from the centre) the curves stay inside, 0..1. */
+            extent: 0.85,
+            /** Tail length, as a share of the whole flight path. */
+            tail: 0.3,
+            /** Tail thickness at the head, and the head&apos;s glow size (CSS pixels). */
+            width: 11.6,
+            headSize: 30,
+            /** Overall brightness, 0..1+. */
+            brightness: 0.3,
+        },
+
+        /** Colours for each site theme. Any CSS colour works. */
+        colors: {
+            dark: {
+                base: &quot;oklch(6% 0.02 268)&quot;,    // the black surround
+                glow: &quot;oklch(38% 0.17 266)&quot;,   // the heart of the cloud
+                wisp: &quot;oklch(36% 0.15 292)&quot;,   // drifting violet wisps
+                pillar: &quot;oklch(80% 0.04 262)&quot;, // lit pillar faces
+            },
+            light: {
+                base: &quot;oklch(93% 0.02 268)&quot;,
+                glow: &quot;oklch(82% 0.07 266)&quot;,
+                wisp: &quot;oklch(85% 0.06 292)&quot;,
+                pillar: &quot;oklch(64% 0.05 264)&quot;,
+            },
+        },
+
+        /** Largest device pixel ratio drawn at; the fog is soft, so more is wasted work. */
+        maxDpr: 1.25,
+        /** Frame rate cap. The motion is slow, so 30 looks the same as 60 for
+            half the work. */
+        maxFps: 30,
+        /** Scene time (seconds) of the single frame shown with reduced motion on. */
+        stillTime: 40,
+        /** Seconds the effect takes to fade in over the site background when
+            the page opens. 0 = appear at once. */
+        introSeconds: 5,
+    };
+
+    /* ================================================================== */
+
+    const stage = document.getElementById(&quot;fog-stage&quot;);
+    // Lift the stage out of the post body to &lt;body&gt;, so no stacking context in
+    // the content (like page-posts-showcase.html&apos;s backdrop) can trap it in
+    // front of the page.
+    document.body.appendChild(stage);
+    const canvas = stage.querySelector(&quot;canvas&quot;);
+    const gl = canvas.getContext(&quot;webgl2&quot;, { antialias: false, alpha: false });
+    if (!gl) { stage.remove(); return; }
+
+    const reduceMotion = window.matchMedia(&quot;(prefers-reduced-motion: reduce)&quot;);
+
+    /**
+     * Formats a number as a GLSL float literal (always with a decimal point).
+     * @param {number} x
+     * @returns {string}
+     */
+    const f = (x) =&gt; (Number.isInteger(x) ? x.toFixed(1) : String(x));
+
+    const P = TUNE.pillars, L = TUNE.lighting, F = TUNE.fog;
+
+    /** Noise helpers shared by every shader. */
+    const NOISE = `
+    float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+    }
+    float noise(vec2 p) {
+        vec2 i = floor(p), f = fract(p);
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x),
+                   mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
+    }
+    float fbm(vec2 p) {
+        float v = 0.0, a = 0.5;
+        for (int i = 0; i &lt; 5; i++) { v += a * noise(p); p = p * 2.03 + 17.0; a *= 0.5; }
+        return v;
+    }`;
+
+    /**
+     * The fog&apos;s own light at a screen position: a glowing cloud squeezed into
+     * the middle of the view (straight down), with an uneven edge falling off
+     * to black and slow wisps that turn with the camera. Pillars sink into
+     * this same colour.
+     */
+    const FOG = `
+    uniform vec2 uRes;
+    uniform float uTime;
+    uniform float uAngle;
+    uniform vec3 uFogBase;
+    uniform vec3 uFogGlow;
+    uniform vec3 uFogWisp;
+    vec3 fogAt(vec2 frag) {
+        vec2 p = (frag - 0.5 * uRes) / uRes.y;
+        float c = cos(uAngle), s = sin(uAngle);
+        vec2 q = mat2(c, -s, s, c) * p;          // wisps turn with the view
+        float t = uTime * ${f(F.churn)};
+        float r = length(p);
+        float w = fbm(q * 2.4 + vec2(t * 0.02, -t * 0.015));
+        float cloud = fbm(q * 3.2 + w * 1.6 + vec2(0.0, t * 0.01));
+        float rr = r * (1.0 + (0.5 - w) * ${f(F.edgeNoise)});
+        float heart = exp(-rr * rr * ${f(F.tightness)});
+        float g = heart * (0.5 + 0.8 * cloud);
+        float wisp = smoothstep(0.5, 0.85, cloud) * exp(-rr * rr * ${f(F.tightness * 0.55)});
+        vec3 col = mix(uFogBase, uFogGlow, clamp(g * ${f(F.glow)}, 0.0, 1.0));
+        return mix(col, uFogWisp, wisp * ${f(F.mist * F.glow)});
+    }
+    vec3 dim(vec3 c) {
+        return mix(c, uFogBase, ${f(F.dim)});
+    }`;
+
+    const FULLSCREEN_VERT = `#version 300 es
+    void main() {
+        vec2 p = vec2((gl_VertexID &lt;&lt; 1) &amp; 2, gl_VertexID &amp; 2);
+        gl_Position = vec4(p * 2.0 - 1.0, 1.0, 1.0);
+    }`;
+
+    const PILLAR_VERT = `#version 300 es
+    precision highp float;
+    layout(location = 0) in vec3 aPos;     // unit box: x,y in [-0.5,0.5], z in [0,1]
+    layout(location = 1) in vec3 aNormal;
+    uniform mat4 uViewProj;
+    uniform vec2 uCenter;                  // grid cell under the camera
+    uniform vec3 uCam;
+    uniform float uTime;
+    out vec3 vWorld;
+    out vec3 vNormal;
+    out vec3 vLocal;
+    ${NOISE}
+
+    /**
+     * A pillar&apos;s height at time t. Each rises and sinks on its own slow clock;
+     * near the camera they stay low, leaving a well to look down into the
+     * cloud, and farther out they reach up toward the camera.
+     */
+    float heightAt(vec2 cell, float t, vec2 cam) {
+        float r = length(cell - cam);
+        float rate = mix(${f(P.riseSpeedMin)}, ${f(P.riseSpeedMax)}, hash(cell + 7.0));
+        float own = 0.5 + 0.5 * sin(t * rate + hash(cell) * 6.2832);
+        float swell = noise(cell * 0.15 + t * 0.02);
+        float reach = mix(${f(P.centerHeight)}, 1.0, smoothstep(${f(P.wellInner)}, ${f(P.wellOuter)}, r));
+        return ${f(P.maxHeight)} * reach * clamp(own * 0.7 + swell * 0.45, 0.05, 1.0);
+    }
+
+    void main() {
+        const int side = ${P.grid * 2 + 1};
+        vec2 cell = vec2(gl_InstanceID % side, gl_InstanceID / side) - ${f(P.grid)} + uCenter;
+
+        // Most cells are empty: collapse them off screen so nothing is drawn.
+        if (hash(cell + 3.17) &gt; ${f(P.density)}) {
+            gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+            return;
+        }
+
+        vec3 world = vec3(cell + aPos.xy * ${f(P.width)}, aPos.z * heightAt(cell, uTime, uCam.xy));
+        vWorld = world;
+        vNormal = aNormal;
+        vLocal = aPos;
+        gl_Position = uViewProj * vec4(world, 1.0);
+    }`;
+
+    const PILLAR_FRAG = `#version 300 es
+    precision highp float;
+    in vec3 vWorld;
+    in vec3 vNormal;
+    in vec3 vLocal;
+    uniform vec3 uPillar;
+    ${NOISE}
+    ${FOG}
+    out vec4 outColor;
+    void main() {
+        vec3 fog = fogAt(gl_FragCoord.xy);
+
+        // Flat, solid shading: tops face the viewer and are brightest, each
+        // side a fixed shade by how it faces the light, so the faces turn
+        // lighter and darker as the view rotates.
+        vec3 L = normalize(vec3(${L.direction.map(f).join(&quot;, &quot;)}));
+        float lit = ${f(L.ambient)} + ${f(1 - L.ambient)} * max(dot(vNormal, L), 0.0);
+        lit *= vNormal.z &gt; 0.5 ? 1.0 : mix(${f(L.footShade)}, 1.0, vLocal.z);
+        vec3 col = uPillar * lit;
+        float edge = vNormal.z &gt; 0.5 ? smoothstep(0.46, 0.5, max(abs(vLocal.x), abs(vLocal.y))) : 0.0;
+        col = mix(col, vec3(1.0), edge * ${f(L.edgeGlow)});
+
+        // Fog layer: everything below its ragged top is buried, so pillars
+        // read as peeking up out of it.
+        float level = ${f(P.maxHeight * F.level)};
+        float stir = fbm(vWorld.xy * 0.25 + vec2(uTime * 0.03, -uTime * 0.02)) - 0.5;
+        float clear = smoothstep(level * 0.4, level * 1.6, vWorld.z + stir * level);
+        outColor = vec4(dim(mix(fog, col, clear)), 1.0);
+    }`;
+
+    /**
+     * Composite pass: the fog, drawn at full resolution, with the pillar layer
+     * laid over it. The layer is transparent where there&apos;s no pillar, and its
+     * colours are premultiplied, so the blurred edges blend cleanly into the
+     * fog.
+     */
+    /** Taps each side of centre in the blur: three standard deviations covers it. */
+    const BLUR_RADIUS = Math.ceil(TUNE.pillarBlur * 3);
+
+    /**
+     * One direction of a separable Gaussian blur, run horizontally then
+     * vertically over the pillar layer. The layer is premultiplied, so
+     * blurring all four channels together keeps the edges clean.
+     */
+    const BLUR_FRAG = `#version 300 es
+    precision highp float;
+    uniform sampler2D uSrc;
+    uniform vec2 uDir;                     // (1, 0) or (0, 1)
+    out vec4 outColor;
+    void main() {
+        vec2 texel = 1.0 / vec2(textureSize(uSrc, 0));
+        vec2 uv = gl_FragCoord.xy * texel;
+        vec2 step = uDir * texel;
+        vec4 sum = texture(uSrc, uv);
+        float total = 1.0;
+        for (int i = 1; i &lt;= ${Math.max(1, BLUR_RADIUS)}; i++) {
+            float w = exp(-float(i * i) / ${f(2 * Math.max(TUNE.pillarBlur, 0.01) ** 2)});
+            sum += w * (texture(uSrc, uv + step * float(i)) + texture(uSrc, uv - step * float(i)));
+            total += 2.0 * w;
+        }
+        outColor = sum / total;
+    }`;
+
+    const COMPOSITE_FRAG = `#version 300 es
+    precision highp float;
+    uniform sampler2D uPillars;
+    ${NOISE}
+    ${FOG}
+    out vec4 outColor;
+    void main() {
+        vec4 pillar = texture(uPillars, gl_FragCoord.xy / uRes);
+        vec3 fog = dim(fogAt(gl_FragCoord.xy));
+        outColor = vec4(fog * (1.0 - pillar.a) + pillar.rgb, 1.0);
+    }`;
+
+    /**
+     * Compiles and links a shader program, throwing with the driver&apos;s log on failure.
+     * @param {string} vs vertex shader source
+     * @param {string} fs fragment shader source
+     * @returns {WebGLProgram}
+     */
+    function program(vs, fs) {
+        const p = gl.createProgram();
+        for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+            const s = gl.createShader(type);
+            gl.shaderSource(s, src);
+            gl.compileShader(s);
+            if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+            gl.attachShader(p, s);
+        }
+        gl.linkProgram(p);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+        return p;
+    }
+
+    /**
+     * Looks up every active uniform of a program by name.
+     * @param {WebGLProgram} p
+     * @returns {Record&lt;string, WebGLUniformLocation&gt;}
+     */
+    function uniforms(p) {
+        const out = {};
+        const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+        for (let i = 0; i &lt; n; i++) {
+            const name = gl.getActiveUniform(p, i).name;
+            out[name] = gl.getUniformLocation(p, name);
+        }
+        return out;
+    }
+
+    /**
+     * Builds the five visible faces of a unit pillar (no floor), interleaved
+     * as position xyz + normal xyz per vertex.
+     * @returns {Float32Array}
+     */
+    function pillarMesh() {
+        const faces = [
+            // normal, then the four corners counter-clockwise from outside
+            [[0, 0, 1], [[-.5, -.5, 1], [.5, -.5, 1], [.5, .5, 1], [-.5, .5, 1]]],
+            [[1, 0, 0], [[.5, -.5, 0], [.5, .5, 0], [.5, .5, 1], [.5, -.5, 1]]],
+            [[-1, 0, 0], [[-.5, .5, 0], [-.5, -.5, 0], [-.5, -.5, 1], [-.5, .5, 1]]],
+            [[0, 1, 0], [[.5, .5, 0], [-.5, .5, 0], [-.5, .5, 1], [.5, .5, 1]]],
+            [[0, -1, 0], [[-.5, -.5, 0], [.5, -.5, 0], [.5, -.5, 1], [-.5, -.5, 1]]],
+        ];
+        const out = [];
+        for (const [n, q] of faces) {
+            for (const i of [0, 1, 2, 0, 2, 3]) out.push(...q[i], ...n);
+        }
+        return new Float32Array(out);
+    }
+
+    const composite = program(FULLSCREEN_VERT, COMPOSITE_FRAG);
+    const blurProg = program(FULLSCREEN_VERT, BLUR_FRAG);
+    const blurU = uniforms(blurProg);
+
+    /**
+     * Wisp sprites, drawn last, straight onto the canvas. Vertices come in
+     * pixels with a kind flag: 0 for the tail ribbon (u runs -1..1 across it,
+     * for a soft edge) and 1 for the head (uv runs -1..1 over a square, for a
+     * round glow). Colours are premultiplied.
+     */
+    const WISP_VERT = `#version 300 es
+    layout(location = 0) in vec2 aPos;
+    layout(location = 1) in vec2 aUv;
+    layout(location = 2) in float aKind;
+    layout(location = 3) in vec4 aColor;
+    uniform vec2 uRes;
+    out vec2 vUv;
+    out float vKind;
+    out vec4 vColor;
+    void main() {
+        vUv = aUv;
+        vKind = aKind;
+        vColor = aColor;
+        gl_Position = vec4(aPos / uRes * 2.0 - 1.0, 0.0, 1.0);
+    }`;
+
+    const WISP_FRAG = `#version 300 es
+    precision highp float;
+    in vec2 vUv;
+    in float vKind;
+    in vec4 vColor;
+    out vec4 outColor;
+    void main() {
+        if (vKind &lt; 0.5) {
+            // Tail: brightest along its centre line, soft at the edges.
+            float a = 1.0 - abs(vUv.x);
+            outColor = vColor * a * a;
+        } else {
+            // Head: a white-hot core inside a coloured halo.
+            float r2 = dot(vUv, vUv);
+            float core = exp(-r2 * 60.0);
+            float halo = exp(-r2 * 7.0) * 0.55;
+            vec3 rgb = mix(vColor.rgb, vec3(vColor.a), core * 0.7);
+            outColor = vec4(rgb, vColor.a) * (core + halo);
+        }
+    }`;
+
+    const wispProg = program(WISP_VERT, WISP_FRAG);
+    const wispU = uniforms(wispProg);
+    /** Floats per wisp vertex: x, y, u, v, kind, r, g, b, a. */
+    const WISP_STRIDE = 9;
+    /** Points along each tail. */
+    const TAIL_POINTS = 48;
+    const wispVao = gl.createVertexArray();
+    const wispBuf = gl.createBuffer();
+    gl.bindVertexArray(wispVao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, wispBuf);
+    for (const [loc, size, off] of [[0, 2, 0], [1, 2, 2], [2, 1, 4], [3, 4, 5]]) {
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, size, gl.FLOAT, false, WISP_STRIDE * 4, off * 4);
+    }
+    gl.bindVertexArray(null);
+    const wispData = new Float32Array(
+        TUNE.wisps.colors.length * (TAIL_POINTS * 6 + 6) * WISP_STRIDE);
+
+    /**
+     * A wisp&apos;s current flight: a cubic Bezier in view units (y from -1 to 1
+     * spans the screen height, x is scaled by the aspect ratio), plus when it
+     * started, how long it lasts, and how long it rests before the next.
+     * @typedef {{pts: number[][], born: number, life: number, rest: number, color: number}} Wisp
+     */
+
+    /** @type {Wisp[]} */
+    const wisps = [];
+
+    /**
+     * Starts a wisp on a new random flight. All four control points lie inside
+     * the view, and a Bezier curve never leaves the hull of its control
+     * points, so the whole flight stays on screen.
+     * @param {Wisp} w
+     * @param {number} born scene time the flight starts
+     */
+    function launch(w, born) {
+        const W = TUNE.wisps;
+        const pt = () =&gt; [(Math.random() * 2 - 1) * W.extent, (Math.random() * 2 - 1) * W.extent];
+        w.pts = [pt(), pt(), pt(), pt()];
+        w.life = W.lifeMin + Math.random() * (W.lifeMax - W.lifeMin);
+        w.rest = Math.random() * W.restMax;
+        w.born = born;
+    }
+
+    TUNE.wisps.colors.forEach((_, i) =&gt; {
+        const w = { pts: [], born: 0, life: 1, rest: 0, color: i };
+        // Start each one part way through a flight, so they don&apos;t all appear at once.
+        launch(w, TUNE.stillTime * TUNE.wisps.speed - Math.random() * TUNE.wisps.lifeMax);
+        wisps.push(w);
+    });
+
+    /**
+     * Point on a wisp&apos;s curve at parameter s (0..1), in view units.
+     * @param {number[][]} p the four control points
+     * @param {number} s
+     * @returns {number[]} [x, y]
+     */
+    function bezier(p, s) {
+        const m = 1 - s;
+        const a = m * m * m, b = 3 * m * m * s, c = 3 * m * s * s, d = s * s * s;
+        return [a * p[0][0] + b * p[1][0] + c * p[2][0] + d * p[3][0],
+            a * p[0][1] + b * p[1][1] + c * p[2][1] + d * p[3][1]];
+    }
+
+    /**
+     * Builds every wisp&apos;s tail ribbon and head sprite for time t and draws
+     * them onto the canvas: added as light over the dark theme, laid over the
+     * light one.
+     * @param {number} t scene time in seconds
+     */
+    function drawWisps(t) {
+        // Wisps run on their own clock, scaled by their speed setting.
+        const tw = t * TUNE.wisps.speed;
+        const W = TUNE.wisps;
+        const dpr = Math.min(window.devicePixelRatio || 1, TUNE.maxDpr);
+        const cw = canvas.width, ch = canvas.height;
+        const half = ch / 2, aspect = cw / ch;
+        const toPx = (v) =&gt; [cw / 2 + v[0] * half * aspect, ch / 2 + v[1] * half];
+        let n = 0;
+        const put = (x, y, u, v, kind, c, a) =&gt; {
+            wispData.set([x, y, u, v, kind, c[0] * a, c[1] * a, c[2] * a, a], n);
+            n += WISP_STRIDE;
+        };
+
+        for (const w of wisps) {
+            // Past the end of this flight (and its rest): start the next one.
+            if (tw &gt; w.born + w.life + w.rest) launch(w, tw);
+            const s = (tw - w.born) / w.life;
+            if (s &lt;= 0 || s &gt;= 1) continue;
+            // Fade in over the first 10% of the flight, out over the last 20%.
+            const env = Math.min(1, s / 0.1, (1 - s) / 0.2) * W.brightness;
+            const c = colors.wisps[w.color];
+
+            // Tail: points back along the curve from the head, thinning and
+            // fading toward the end. It never reaches back past the start.
+            const pts = [];
+            for (let i = 0; i &lt; TAIL_POINTS; i++) {
+                const si = s - W.tail * (i / (TAIL_POINTS - 1));
+                if (si &lt; 0) break;
+                pts.push(toPx(bezier(w.pts, si)));
+            }
+            for (let i = 0; i + 1 &lt; pts.length; i++) {
+                const seg = [];
+                for (const j of [i, i + 1]) {
+                    const a = pts[Math.max(0, j - 1)], b = pts[Math.min(pts.length - 1, j + 1)];
+                    let nx = -(b[1] - a[1]), ny = b[0] - a[0];
+                    const len = Math.hypot(nx, ny) || 1;
+                    nx /= len; ny /= len;
+                    const k = j / (TAIL_POINTS - 1);
+                    // +1px so the soft edge has room to fade.
+                    const hw = (W.width * Math.pow(1 - k, 0.7) + 1) * dpr;
+                    const alpha = env * Math.pow(1 - k, 1.6);
+                    seg.push([pts[j][0] + nx * hw, pts[j][1] + ny * hw, pts[j][0] - nx * hw, pts[j][1] - ny * hw, alpha]);
+                }
+                const [p, q] = seg;
+                put(p[0], p[1], -1, 0, 0, c, p[4]); put(p[2], p[3], 1, 0, 0, c, p[4]); put(q[0], q[1], -1, 0, 0, c, q[4]);
+                put(p[2], p[3], 1, 0, 0, c, p[4]); put(q[2], q[3], 1, 0, 0, c, q[4]); put(q[0], q[1], -1, 0, 0, c, q[4]);
+            }
+
+            // Head: a glowing square sprite centred on the leading point.
+            const [hx, hy] = pts[0];
+            const r = W.headSize * dpr;
+            put(hx - r, hy - r, -1, -1, 1, c, env); put(hx + r, hy - r, 1, -1, 1, c, env); put(hx + r, hy + r, 1, 1, 1, c, env);
+            put(hx - r, hy - r, -1, -1, 1, c, env); put(hx + r, hy + r, 1, 1, 1, c, env); put(hx - r, hy + r, -1, 1, 1, c, env);
+        }
+        if (!n) return;
+
+        gl.useProgram(wispProg);
+        gl.uniform2f(wispU.uRes, cw, ch);
+        gl.bindVertexArray(wispVao);
+        gl.bindBuffer(gl.ARRAY_BUFFER, wispBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, wispData.subarray(0, n), gl.DYNAMIC_DRAW);
+        gl.enable(gl.BLEND);
+        const dark = document.body.dataset.darkMode !== &quot;off&quot;;
+        gl.blendFunc(gl.ONE, dark ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
+        gl.drawArrays(gl.TRIANGLES, 0, n / WISP_STRIDE);
+        gl.disable(gl.BLEND);
+    }
+    const compositeU = uniforms(composite);
+    const pillars = program(PILLAR_VERT, PILLAR_FRAG);
+    const pillarU = uniforms(pillars);
+
+    const emptyVao = gl.createVertexArray();
+    const mesh = pillarMesh();
+    const pillarVao = gl.createVertexArray();
+    gl.bindVertexArray(pillarVao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, mesh, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+    gl.enableVertexAttribArray(1);
+    gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+    gl.bindVertexArray(null);
+    const vertCount = mesh.length / 6;
+    const instances = (P.grid * 2 + 1) ** 2;
+
+    gl.enable(gl.CULL_FACE);
+
+    /**
+     * The pillar layer: a full-resolution colour texture (cleared to
+     * transparent each frame) with its own depth buffer.
+     */
+    const layer = {
+        fb: gl.createFramebuffer(),
+        tex: gl.createTexture(),
+        depth: gl.createRenderbuffer(),
+        // Holds the horizontal blur pass before the vertical pass writes back.
+        tmpFb: gl.createFramebuffer(),
+        tmpTex: gl.createTexture(),
+        w: 0, h: 0,
+    };
+
+    /**
+     * (Re)allocates the pillar layer at w x h.
+     * @param {number} w
+     * @param {number} h
+     */
+    function sizeLayer(w, h) {
+        layer.w = w; layer.h = h;
+        for (const [tex, fb] of [[layer.tex, layer.fb], [layer.tmpTex, layer.tmpFb]]) {
+            gl.bindTexture(gl.TEXTURE_2D, tex);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+            gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+            gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+        }
+        gl.bindRenderbuffer(gl.RENDERBUFFER, layer.depth);
+        gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, layer.fb);
+        gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, layer.depth);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    }
+
+    /** Scratch 2D context used to turn any CSS colour (oklch included) into sRGB. */
+    const probe = Object.assign(document.createElement(&quot;canvas&quot;), { width: 1, height: 1 })
+        .getContext(&quot;2d&quot;, { willReadFrequently: true });
+
+    /**
+     * Resolves a CSS colour string to 0..1 sRGB via the 2D canvas.
+     * @param {string} css any colour the browser understands
+     * @returns {number[]} [r, g, b]
+     */
+    function rgb(css) {
+        probe.clearRect(0, 0, 1, 1);
+        probe.fillStyle = &quot;#000&quot;;
+        probe.fillStyle = css;
+        probe.fillRect(0, 0, 1, 1);
+        const d = probe.getImageData(0, 0, 1, 1).data;
+        return [d[0] / 255, d[1] / 255, d[2] / 255];
+    }
+
+    /** The current theme&apos;s colours, as 0..1 RGB. */
+    let colors;
+
+    /** Picks the colour set for the site&apos;s current theme. */
+    function readColors() {
+        const set = document.body.dataset.darkMode === &quot;off&quot; ? TUNE.colors.light : TUNE.colors.dark;
+        colors = Object.fromEntries(Object.entries(set).map(([k, v]) =&gt; [k, rgb(v)]));
+        colors.wisps = TUNE.wisps.colors.map(rgb);
+    }
+
+    /**
+     * Column-major perspective projection.
+     * @param {number} fovy vertical field of view, radians
+     * @param {number} aspect width / height
+     * @param {number} near
+     * @param {number} far
+     * @returns {Float32Array}
+     */
+    function perspective(fovy, aspect, near, far) {
+        const f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
+        return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1,
+            0, 0, 2 * far * near * nf, 0]);
+    }
+
+    /**
+     * Column-major look-at view matrix.
+     * @param {number[]} eye
+     * @param {number[]} target
+     * @param {number[]} up
+     * @returns {Float32Array}
+     */
+    function lookAt(eye, target, up) {
+        const sub = (a, b) =&gt; [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+        const norm = (a) =&gt; { const l = Math.hypot(...a); return a.map((x) =&gt; x / l); };
+        const cross = (a, b) =&gt; [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+        const dot = (a, b) =&gt; a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+        const z = norm(sub(eye, target)), x = norm(cross(up, z)), y = cross(z, x);
+        return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0,
+            -dot(x, eye), -dot(y, eye), -dot(z, eye), 1]);
+    }
+
+    /**
+     * Multiplies two column-major 4x4 matrices (a * b).
+     * @param {Float32Array} a
+     * @param {Float32Array} b
+     * @returns {Float32Array}
+     */
+    function mul(a, b) {
+        const o = new Float32Array(16);
+        for (let c = 0; c &lt; 4; c++) {
+            for (let r = 0; r &lt; 4; r++) {
+                let s = 0;
+                for (let k = 0; k &lt; 4; k++) s += a[k * 4 + r] * b[c * 4 + k];
+                o[c * 4 + r] = s;
+            }
+        }
+        return o;
+    }
+
+    /** Matches the canvas&apos;s backing store to its displayed size. */
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, TUNE.maxDpr);
+        const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+        if (canvas.width !== w || canvas.height !== h) {
+            canvas.width = w;
+            canvas.height = h;
+        }
+    }
+
+    /**
+     * Sets the fog uniforms both programs share.
+     * @param {Record&lt;string, WebGLUniformLocation&gt;} uu the bound program&apos;s uniforms
+     * @param {number} w width of the target being drawn, pixels
+     * @param {number} h height of the target being drawn, pixels
+     * @param {number} t scene time in seconds
+     * @param {number} angle current view rotation, radians
+     */
+    function setFog(uu, w, h, t, angle) {
+        gl.uniform2f(uu.uRes, w, h);
+        gl.uniform1f(uu.uTime, t);
+        gl.uniform1f(uu.uAngle, angle);
+        gl.uniform3fv(uu.uFogBase, colors.base);
+        gl.uniform3fv(uu.uFogGlow, colors.glow);
+        gl.uniform3fv(uu.uFogWisp, colors.wisp);
+    }
+
+    /**
+     * The camera at time t: straight down from above, turning about the
+     * pillars&apos; axis while drifting slowly across the field.
+     * @param {number} t scene time in seconds
+     * @returns {{eye: number[], angle: number, vp: Float32Array}}
+     */
+    function cameraAt(t) {
+        const C = TUNE.camera;
+        const angle = (t / C.turnSeconds) * Math.PI * 2;
+        const cx = Math.sin(t * C.swaySpeed) * C.swayAmount, cy = t * C.drift;
+        const eye = [cx, cy, C.height];
+        const vp = mul(perspective(C.fov * Math.PI / 180, canvas.width / canvas.height, 0.3, C.height * 3),
+            lookAt(eye, [cx, cy, 0], [Math.sin(angle), Math.cos(angle), 0]));
+        return { eye, angle, vp };
+    }
+
+    /**
+     * Draws one frame: the pillars onto their own layer, a Gaussian blur over
+     * that layer, then the fog with the layer laid over it.
+     * @param {number} t seconds of scene time
+     */
+    function draw(t) {
+        resize();
+        const lw = canvas.width, lh = canvas.height;
+        if (layer.w !== lw || layer.h !== lh) sizeLayer(lw, lh);
+        const cam = cameraAt(t);
+
+        gl.bindFramebuffer(gl.FRAMEBUFFER, layer.fb);
+        gl.viewport(0, 0, lw, lh);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.enable(gl.DEPTH_TEST);
+        gl.useProgram(pillars);
+        setFog(pillarU, lw, lh, t, cam.angle);
+        gl.uniformMatrix4fv(pillarU.uViewProj, false, cam.vp);
+        gl.uniform2f(pillarU.uCenter, Math.round(cam.eye[0]), Math.round(cam.eye[1]));
+        gl.uniform3fv(pillarU.uCam, cam.eye);
+        gl.uniform3fv(pillarU.uPillar, colors.pillar);
+        gl.bindVertexArray(pillarVao);
+        gl.drawArraysInstanced(gl.TRIANGLES, 0, vertCount, instances);
+
+        // Gaussian blur on the layer: horizontal into tmp, vertical back.
+        gl.disable(gl.DEPTH_TEST);
+        if (TUNE.pillarBlur &gt; 0) {
+            gl.useProgram(blurProg);
+            gl.uniform1i(blurU.uSrc, 0);
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindVertexArray(emptyVao);
+            for (const [src, dst, dir] of [[layer.tex, layer.tmpFb, [1, 0]], [layer.tmpTex, layer.fb, [0, 1]]]) {
+                gl.bindFramebuffer(gl.FRAMEBUFFER, dst);
+                gl.bindTexture(gl.TEXTURE_2D, src);
+                gl.uniform2fv(blurU.uDir, dir);
+                gl.drawArrays(gl.TRIANGLES, 0, 3);
+            }
+        }
+
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.disable(gl.DEPTH_TEST);
+        gl.useProgram(composite);
+        setFog(compositeU, canvas.width, canvas.height, t, cam.angle);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, layer.tex);
+        gl.uniform1i(compositeU.uPillars, 0);
+        gl.bindVertexArray(emptyVao);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+        drawWisps(t);
+    }
+
+    const start = performance.now();
+    /** Shortest gap between drawn frames, ms. */
+    const frameGap = 1000 / TUNE.maxFps;
+    let frame = 0;
+    let lastDrawn = -Infinity;
+
+    /**
+     * Animation loop, capped at TUNE.maxFps: display refreshes that come too
+     * soon after the last drawn frame are skipped. Draws a single still frame
+     * when reduced motion is on.
+     * @param {number} now rAF timestamp, ms
+     */
+    function tick(now) {
+        frame = 0;
+        if (reduceMotion.matches) { draw(TUNE.stillTime); reveal(); return; }
+        // A couple of ms of slack, so a 60 Hz display reliably draws every
+        // second refresh instead of drifting onto every third.
+        if (now - lastDrawn &gt;= frameGap - 2) {
+            lastDrawn = now;
+            draw(TUNE.stillTime + ((now - start) / 1000) * TUNE.speed);
+            reveal();
+        }
+        frame = requestAnimationFrame(tick);
+    }
+
+    let revealed = false;
+
+    /**
+     * Intro: once the first frame is on the canvas, fades the whole effect in
+     * over the site background (the stage starts fully transparent). With
+     * reduced motion on it just appears.
+     */
+    function reveal() {
+        if (revealed) return;
+        revealed = true;
+        const secs = reduceMotion.matches ? 0 : TUNE.introSeconds;
+        stage.style.transition = secs &gt; 0 ? `opacity ${secs}s ease-in-out` : &quot;none&quot;;
+        // Next frame, so the transition starts from the transparent state.
+        requestAnimationFrame(() =&gt; { stage.style.opacity = &quot;1&quot;; });
+    }
+
+    /** Schedules a frame, restarting the loop if it isn&apos;t running. */
+    function kick() {
+        if (!frame) frame = requestAnimationFrame(tick);
+    }
+
+    readColors();
+    kick();
+    window.addEventListener(&quot;resize&quot;, kick);
+    reduceMotion.addEventListener(&quot;change&quot;, kick);
+    // The site&apos;s theme toggle flips data-dark-mode on &lt;body&gt;.
+    new MutationObserver(() =&gt; { readColors(); kick(); })
+        .observe(document.body, { attributes: true, attributeFilter: [&quot;data-dark-mode&quot;] });
+})();
+&lt;/script&gt;
+
+  
+
+&lt;!--
+    The PlayStation logo, floated right like figure_right (same layout
+    classes) but bare: no frame, caption or link. The SVG is inline (a copy of
+    logo.svg) so its black wordmark can take the page&apos;s text colour.
+--&gt;
+&lt;style&gt;
+    .ps-logo { margin-bottom: 1rem; }
+    .ps-logo svg { display: block; width: 100%; height: auto; }
+    .ps-logo g[fill=&quot;#000000&quot;] { fill: var(--color-lighter); }
+&lt;/style&gt;
+&lt;div class=&quot;ps-logo mx-auto float-md-right w-100 w-md-40 w-sm-75&quot; role=&quot;img&quot; aria-label=&quot;PlayStation logo&quot;&gt;
+&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;420&quot; height=&quot;419&quot; viewBox=&quot;0 0 1680 1676&quot;&gt;
+&lt;g transform=&quot;translate(0.000000,1676.000000) scale(0.100000,-0.100000)&quot;
+fill=&quot;#cc2229&quot; stroke=&quot;none&quot;&gt;
+&lt;path d=&quot;M6807 15142 c-16 -17 -17 -272 -16 -3393 0 -1856 0 -3383 0 -3394 0
+-11 0 -618 -1 -1349 0 -1175 1 -1332 15 -1352 12 -19 159 -71 868 -304 468
+-155 951 -314 1071 -355 142 -48 225 -71 234 -66 13 7 15 499 13 4072 -2 4438
+-6 4116 54 4195 66 87 223 150 348 142 186 -13 310 -121 363 -316 28 -101 36
+-711 30 -2212 l-6 -1396 27 -26 c57 -52 357 -156 587 -203 319 -65 596 -53
+857 36 309 106 569 366 778 778 247 488 359 1029 330 1591 -13 260 -47 450
+-125 690 -134 416 -340 738 -691 1081 -213 207 -409 344 -769 538 -576 309
+-1279 566 -2254 826 -714 190 -1658 435 -1677 435 -11 0 -27 -8 -36 -18z&quot;/&gt;
+&lt;/g&gt;
+&lt;g transform=&quot;translate(0.000000,1676.000000) scale(0.100000,-0.100000)&quot;
+fill=&quot;#43ad9c&quot; stroke=&quot;none&quot;&gt;
+&lt;path d=&quot;M5760 9225 c-69 -23 -566 -199 -1105 -390 -539 -191 -1113 -393
+-1275 -450 -443 -155 -512 -183 -578 -232 -28 -21 -32 -28 -20 -38 7 -8 128
+-48 268 -90 343 -103 958 -292 1155 -355 88 -28 203 -62 255 -76 52 -15 108
+-34 123 -43 27 -15 34 -14 280 70 139 48 365 127 502 177 138 50 358 129 490
+177 132 48 353 127 490 177 138 50 293 105 345 122 52 17 101 35 108 39 16 10
+18 658 2 688 -6 10 -19 19 -30 19 -10 0 -99 23 -197 51 -153 43 -275 80 -601
+180 -34 10 -68 19 -75 19 -6 -1 -68 -21 -137 -45z&quot;/&gt;
+&lt;path d=&quot;M8981 8292 c-8 -14 -11 -208 -11 -624 0 -496 2 -608 14 -623 13 -18
+17 -17 117 22 57 22 275 99 484 171 1278 438 1306 448 1305 471 0 3 -8 16 -18
+29 -13 17 -58 34 -187 71 -94 27 -278 83 -410 124 -132 41 -337 105 -455 141
+-118 36 -289 88 -380 115 -156 48 -363 105 -422 118 -20 4 -29 0 -37 -15z&quot;/&gt;
+&lt;path d=&quot;M6640 7509 c-368 -140 -740 -292 -754 -308 -14 -16 -15 -20 -2 -30 8
+-7 140 -50 293 -95 153 -46 349 -105 436 -132 122 -37 162 -46 175 -38 15 10
+17 42 20 314 2 215 -1 307 -9 316 -17 21 -45 17 -159 -27z&quot;/&gt;
+&lt;path d=&quot;M11940 7345 c-58 -18 -330 -107 -605 -198 -275 -91 -828 -274 -1230
+-406 -1041 -343 -1117 -369 -1126 -383 -12 -18 -11 -106 1 -128 11 -21 5 -19
+778 -254 282 -86 604 -185 715 -220 111 -36 240 -74 287 -86 47 -13 95 -29
+107 -36 12 -8 27 -14 33 -14 6 0 115 38 243 84 127 46 435 157 682 246 248 89
+556 200 685 247 461 166 1177 423 1362 488 59 20 115 46 124 57 32 34 -12 62
+-166 107 -74 21 -310 93 -525 159 -214 66 -541 166 -725 222 -184 56 -370 113
+-412 126 -42 13 -87 24 -100 23 -13 0 -70 -15 -128 -34z&quot;/&gt;
+&lt;/g&gt;
+&lt;g transform=&quot;translate(0.000000,1676.000000) scale(0.100000,-0.100000)&quot;
+fill=&quot;#ecb731&quot; stroke=&quot;none&quot;&gt;
+&lt;path d=&quot;M2732 8115 c-51 -23 -308 -194 -417 -279 -55 -43 -140 -117 -188
+-165 -198 -193 -293 -378 -286 -550 3 -65 10 -89 42 -154 66 -133 231 -279
+434 -380 462 -233 1351 -432 2313 -519 192 -17 311 -21 655 -22 450 0 551 7
+865 60 238 40 623 143 648 172 16 20 18 593 2 623 -6 10 -19 19 -28 19 -10 0
+-98 25 -195 55 -320 100 -681 207 -712 212 -19 2 -77 -13 -160 -42 -623 -222
+-877 -285 -1155 -285 -218 0 -398 39 -526 116 -81 48 -114 88 -114 139 0 111
+166 225 515 355 77 28 146 57 154 65 23 23 4 43 -56 60 -88 25 -265 79 -763
+233 -406 126 -940 288 -980 298 -8 2 -30 -3 -48 -11z&quot;/&gt;
+&lt;path d=&quot;M8980 6210 c-11 -20 -11 -473 -1 -970 l6 -295 25 -3 c14 -2 66 13
+115 32 104 40 1124 408 1489 537 137 48 256 95 265 103 25 26 -4 44 -120 75
+-57 16 -212 62 -344 104 -286 90 -1191 368 -1363 417 -60 18 -62 18 -72 0z&quot;/&gt;
+&lt;/g&gt;
+&lt;g transform=&quot;translate(0.000000,1676.000000) scale(0.100000,-0.100000)&quot;
+fill=&quot;#3b73b8&quot; stroke=&quot;none&quot;&gt;
+&lt;path d=&quot;M6600 9524 c-80 -29 -255 -92 -390 -139 -135 -48 -256 -94 -268 -102
+-22 -14 -23 -16 -7 -33 9 -10 46 -25 83 -35 37 -9 137 -38 222 -65 200 -63
+506 -150 529 -150 39 0 41 15 41 283 0 159 -4 266 -10 278 -15 27 -37 23 -200
+-37z&quot;/&gt;
+&lt;path d=&quot;M11340 8900 c-141 -9 -228 -22 -440 -65 -170 -34 -679 -160 -900
+-221 -516 -145 -923 -268 -959 -291 l-25 -16 21 -17 c12 -9 70 -29 130 -43 59
+-15 180 -49 268 -76 88 -27 259 -79 380 -116 121 -37 348 -107 505 -156 157
+-48 337 -102 400 -119 95 -26 120 -37 142 -62 l27 -31 413 141 c464 159 538
+181 758 219 133 23 184 26 365 27 223 0 315 -10 474 -50 186 -47 254 -101 217
+-173 -52 -99 -326 -232 -796 -386 -113 -36 -211 -71 -218 -77 -21 -18 3 -35
+81 -58 131 -39 727 -220 1122 -342 215 -66 451 -138 525 -159 107 -31 139 -44
+157 -65 l21 -27 54 17 c83 27 242 106 371 184 333 202 580 442 659 640 18 46
+22 77 23 157 0 93 -2 104 -33 169 -101 204 -403 402 -907 591 -612 229 -1402
+370 -2270 405 -275 11 -392 11 -565 0z&quot;/&gt;
+&lt;/g&gt;
+&lt;g transform=&quot;translate(0.000000,1676.000000) scale(0.100000,-0.100000)&quot;
+fill=&quot;#000000&quot; stroke=&quot;none&quot;&gt;
+&lt;path d=&quot;M2736 4129 l-26 -20 0 -825 c0 -811 0 -824 20 -844 17 -17 33 -20
+123 -20 95 0 105 2 125 23 l22 23 0 735 c0 558 3 738 12 747 8 8 55 12 147 12
+286 0 347 -54 358 -322 6 -127 -7 -227 -37 -296 -27 -60 -82 -83 -210 -90 -78
+-4 -99 -8 -118 -25 -20 -18 -22 -27 -16 -67 3 -25 16 -55 27 -67 19 -21 30
+-23 122 -23 133 0 258 16 316 42 60 25 137 106 171 178 40 84 60 197 59 340 0
+199 -39 309 -142 404 -48 44 -73 60 -127 76 -96 29 -251 40 -543 40 -244 0
+-258 -1 -283 -21z&quot;/&gt;
+&lt;path d=&quot;M4045 4125 l-25 -24 0 -821 c0 -807 0 -820 20 -840 17 -17 33 -20
+123 -20 93 0 106 2 123 21 18 20 19 51 22 840 l3 819 -25 25 c-23 23 -32 25
+-121 25 -88 0 -98 -2 -120 -25z&quot;/&gt;
+&lt;path d=&quot;M7410 4140 c-125 -18 -229 -90 -280 -194 -53 -111 -72 -286 -46 -434
+20 -117 45 -169 107 -227 81 -76 144 -96 350 -114 170 -14 209 -46 230 -184
+19 -133 -15 -287 -74 -331 -61 -46 -97 -51 -315 -49 -189 2 -204 1 -222 -17
+-31 -31 -27 -92 8 -130 l27 -29 180 -7 c209 -7 378 6 462 38 147 55 219 193
+230 439 9 215 -24 337 -116 430 -76 75 -137 98 -301 110 -68 5 -142 15 -163
+21 -84 25 -112 85 -112 238 0 84 3 102 28 152 24 50 35 61 85 85 l57 28 192
+-3 191 -3 21 27 c29 37 28 95 -2 130 l-24 27 -224 3 c-123 1 -253 -1 -289 -6z&quot;/&gt;
+&lt;path d=&quot;M11234 4143 c-55 -7 -69 -34 -68 -124 0 -69 4 -82 24 -104 22 -24 30
+-25 127 -25 137 0 143 6 143 128 0 113 -6 120 -115 126 -44 2 -94 2 -111 -1z&quot;/&gt;
+&lt;path d=&quot;M8349 3959 c-20 -20 -20 -26 -17 -702 3 -734 1 -700 56 -759 48 -52
+119 -69 282 -70 144 0 145 0 167 27 32 37 31 98 -2 130 -21 22 -33 25 -99 25
+-117 0 -110 -35 -107 498 1 245 4 450 7 454 3 4 59 8 125 8 143 0 159 9 159
+88 0 80 -9 85 -157 97 l-128 10 -5 89 c-8 120 -15 126 -156 126 -92 0 -106 -2
+-125 -21z&quot;/&gt;
+&lt;path d=&quot;M10400 3960 c-20 -20 -20 -33 -20 -681 0 -456 3 -674 11 -705 14 -56
+80 -117 144 -133 24 -6 107 -11 184 -11 168 0 181 7 181 88 0 64 -17 79 -100
+87 -101 10 -107 12 -119 46 -16 47 -15 891 1 907 8 8 51 12 128 12 109 0 118
+2 138 23 31 33 31 105 -1 135 -19 18 -39 22 -137 28 -63 4 -121 11 -127 17 -9
+6 -13 37 -13 86 0 68 -3 80 -23 99 -21 20 -34 22 -125 22 -89 0 -105 -3 -122
+-20z&quot;/&gt;
+&lt;path d=&quot;M12135 3750 c-131 -21 -212 -59 -278 -129 -79 -84 -118 -196 -138
+-393 -21 -200 10 -451 72 -583 74 -158 235 -229 514 -228 284 0 439 69 511
+228 81 177 106 493 55 715 -29 129 -57 194 -108 250 -58 65 -110 95 -209 121
+-91 24 -321 34 -419 19z m265 -202 c81 -25 110 -64 141 -194 19 -80 21 -109
+16 -299 -5 -236 -20 -308 -77 -377 -88 -106 -318 -86 -378 33 -40 80 -54 200
+-50 424 5 214 18 285 67 354 50 69 166 93 281 59z&quot;/&gt;
+&lt;path d=&quot;M4789 3743 c-32 -3 -53 -11 -69 -28 -20 -21 -22 -30 -16 -78 12 -95
+5 -92 238 -92 230 0 259 -7 303 -74 40 -60 44 -109 45 -477 0 -315 -2 -353
+-17 -365 -12 -10 -52 -14 -157 -14 -130 0 -145 2 -191 25 -75 38 -97 87 -93
+205 6 156 60 216 203 223 89 5 115 25 115 89 0 30 -6 49 -21 64 -20 20 -29 21
+-168 17 -121 -4 -156 -9 -206 -28 -75 -29 -156 -107 -192 -186 -52 -114 -49
+-296 6 -408 37 -76 80 -117 153 -144 105 -39 195 -47 512 -45 l300 2 25 26 26
+25 0 468 c0 414 -2 474 -17 530 -31 112 -112 203 -217 244 -51 20 -76 22 -286
+23 -126 2 -251 1 -276 -2z&quot;/&gt;
+&lt;path d=&quot;M5739 3729 c-13 -13 -18 -27 -14 -37 10 -25 339 -909 420 -1130 l38
+-102 -31 -78 c-17 -42 -74 -182 -126 -311 -53 -128 -96 -241 -96 -250 0 -32
+22 -41 105 -41 76 0 83 2 107 28 32 34 388 864 705 1645 126 312 127 297 -27
+297 -135 0 -112 35 -270 -400 -114 -314 -191 -501 -204 -497 -6 2 -75 194
+-153 428 -113 335 -149 429 -169 447 -23 20 -35 22 -145 22 -107 0 -121 -2
+-140 -21z&quot;/&gt;
+&lt;path d=&quot;M9301 3741 c-84 -8 -104 -31 -95 -108 11 -91 4 -88 236 -88 228 0
+261 -8 305 -73 38 -57 43 -116 43 -481 0 -312 -2 -350 -17 -362 -12 -10 -52
+-14 -157 -14 -130 0 -145 2 -191 25 -74 37 -97 87 -93 200 6 158 59 218 201
+228 93 6 117 25 117 92 0 78 -12 84 -182 77 -167 -6 -226 -21 -296 -76 -97
+-77 -142 -184 -142 -335 0 -191 62 -306 192 -354 105 -39 196 -47 512 -45
+l300 2 25 26 26 25 3 378 c5 468 -5 601 -48 689 -51 103 -150 174 -269 194
+-59 9 -362 9 -470 0z&quot;/&gt;
+&lt;path d=&quot;M11192 3727 l-22 -23 0 -621 0 -622 26 -20 c23 -18 41 -21 129 -21
+93 0 103 2 123 23 l22 23 0 620 0 621 -23 21 c-21 20 -34 22 -128 22 -97 0
+-107 -2 -127 -23z&quot;/&gt;
+&lt;path d=&quot;M13164 3736 c-18 -14 -19 -35 -24 -638 -5 -562 -4 -625 11 -648 15
+-24 21 -25 127 -28 169 -4 152 -66 152 568 0 494 1 530 18 539 25 13 212 24
+281 16 78 -9 119 -37 151 -100 l25 -50 5 -466 c5 -441 6 -468 24 -488 17 -19
+30 -21 126 -21 93 0 109 3 124 19 16 18 17 57 14 528 l-3 508 -33 67 c-54 110
+-159 182 -289 199 -37 4 -208 8 -379 9 -252 0 -314 -3 -330 -14z&quot;/&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;/div&gt;
+&lt;p&gt;Sony Computer Entertainment launched the PlayStation 2 in Japan on March 4th, 2000, and North America on October 26th 2000. It was the successor to the widely popular PlayStation game console released in 1994.&lt;/p&gt;
+&lt;p&gt;The new console was impressive for the time. It came with a custom CPU named the &lt;strong&gt;Emotion Engine&lt;/strong&gt; as well as a GPU called the &lt;strong&gt;Graphics Synthesizer&lt;/strong&gt;. Total system performance was in excess of 6 GFLOPS (6 Billion Floating Point Operations per Second).&lt;/p&gt;
+&lt;p&gt;For a short amount of time following launch, the Japanese Ministry of Trade chose to impose export restrictions on the console. The government was concerned that they console’s new and powerful computing hardware would be used for military applications. There was a specific concern that it could be used in missile guidance systems, as well as advanced encryption.&lt;/p&gt;
+&lt;p&gt;Specifically, the restriction was that individuals were not allowed to leave the country with more than two PlayStation 2 units. The Japanese government would revise its decision relatively quickly, the restriction was lifted fully by the end of April 2000.&lt;/p&gt;
+&lt;p&gt;The console would go on to become massively successful, having sold over 160 million units throughout its production run. Its game library includes over 4000 titles, which in total sold more than 1.5 billion copies.&lt;/p&gt;
+&lt;p&gt;The PlayStation 2 is currently the single best-selling video game console of all time.&lt;/p&gt;
+&lt;p&gt;Source: &lt;a href=&quot;https://www.gamedeveloper.com/game-platforms/loosened-controls&quot;&gt;https://www.gamedeveloper.com/game-platforms/loosened-controls&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://www.theregister.com/on-prem/2000/04/18/playstation-2-export-limit-lifted/766498&quot;&gt;https://www.theregister.com/on-prem/2000/04/18/playstation-2-export-limit-lifted/766498&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/PlayStation_2&quot;&gt;https://en.wikipedia.org/wiki/PlayStation_2&lt;/a&gt;&lt;/p&gt;
+</description>
+      </item>
       <item>
           <title>The PlayStation 2 &amp;amp; 3 game controllers had pressure sensitive buttons.</title>
           <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
