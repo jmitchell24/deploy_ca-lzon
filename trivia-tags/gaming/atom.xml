@@ -2041,12 +2041,12 @@ l300 2 25 26 26 25 3 378 c5 468 -5 601 -48 689 -51 103 -150 174 -269 194
   </entry>
   <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
-    <title>The PlayStation 2 &amp;amp; 3 game controllers had pressure sensitive buttons.</title>
+    <title>The PlayStation 2 game controller had pressure sensitive buttons.</title>
     <id>https://lzon.ca/posts/trivia/12</id>
     <link rel="alternate" href="https://lzon.ca/posts/trivia/000012/"/>
     <category term="trivia" label="Trivia" scheme="https://lzon.ca/posts/trivia/"/>
     <published>2026-12-02T12:00:00Z</published>
-    <updated>2026-12-02T12:00:00Z</updated>
+    <updated>2026-12-04T12:00:00Z</updated>
     <author><name>Lzon</name></author>
     <content type="html" xml:base="https://lzon.ca/posts/trivia/000012/">
 

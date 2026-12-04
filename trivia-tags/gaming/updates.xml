@@ -1001,6 +1001,31 @@
   </entry>
   <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
+    <title>The PlayStation 2 game controller had pressure sensitive buttons.</title>
+    <id>https://lzon.ca/posts/trivia/12</id>
+    <link rel="alternate" href="https://lzon.ca/posts/trivia/000012/"/>
+    <category term="trivia" label="Trivia" scheme="https://lzon.ca/posts/trivia/"/>
+    <published>2026-12-02T12:00:00Z</published>
+    <updated>2026-12-04T12:00:00Z</updated>
+    <author><name>Lzon</name></author>
+    <content type="html" xml:base="https://lzon.ca/posts/trivia/000012/">
+
+&lt;p&gt;The 8 face buttons, and left/right bumpers on the PlayStation 2 game controller were able to sense how hard they were being pressed. When the player pressed one of these buttons the game would see a ‘pressure’ signal between 1 and 256 instead of a digital ‘pressed’ or ’not ‘pressed’ signal. The intent was to enable developers to make their games more interactive.&lt;/p&gt;
+&lt;p&gt;A significant number of games supported the feature. It was commonly used for acceleration and braking in driving games such as Gran Tursimo. Other games which made use of the feature included:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Metal Gear Solid 2 (To aim a gun without firing)&lt;/li&gt;
+&lt;li&gt;Killzone (To control the speed of option sliders)&lt;/li&gt;
+&lt;li&gt;Silent Hill 2 (To make strong or weak melee attacks)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The Sixaxis and Dualshock 3 controllers for the PlayStation 3 would also share this feature, but the list of games that supported it was much shorter. Metal Gear Solid 4 was one of them, it used the feature for variable speed zooming on maps.&lt;/p&gt;
+&lt;p&gt;The feature was dropped entirely from the Dualshock 4, and did not return for the Dualsense controller either.&lt;/p&gt;
+&lt;p&gt;In a 2013 interview a Sony product planner named Toshimasa Aoki explained, “With the Dualshock 3, we were able to get analog data, which games didn’t really use”, and “For the Dualshock 4, we deleted that, and now it’s all digital.”&lt;/p&gt;
+&lt;p&gt;The only other controller to have supported the feature was the original Xbox ‘Duke’ controller. The list of games that supported it was small and Microsoft never used the feature again in later console generations.&lt;/p&gt;
+&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/DualShock#DualShock&quot;&gt;https://en.wikipedia.org/wiki/DualShock#DualShock&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://emulation.gametechwiki.com/index.php/List_of_console_games_that_support_pressure-sensitive_buttons&quot;&gt;https://emulation.gametechwiki.com/index.php/List_of_console_games_that_support_pressure-sensitive_buttons&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://www.engadget.com/2013-10-24-dualshock-4-drops-analog-buttons-citing-lack-of-interest.html&quot;&gt;https://www.engadget.com/2013-10-24-dualshock-4-drops-analog-buttons-citing-lack-of-interest.html&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
+  <entry>
     <title>The government of Japan briefly restricted exports of the PlayStation 2 fearing its military applications.</title>
     <id>https://lzon.ca/posts/trivia/13</id>
     <link rel="alternate" href="https://lzon.ca/posts/trivia/000013/"/>
@@ -2062,31 +2087,6 @@ l300 2 25 26 26 25 3 378 c5 468 -5 601 -48 689 -51 103 -150 174 -269 194
 &lt;p&gt;The console would go on to become massively successful, having sold over 160 million units throughout its production run. Its game library includes over 4000 titles, which in total sold more than 1.5 billion copies.&lt;/p&gt;
 &lt;p&gt;The PlayStation 2 is currently the single best-selling video game console of all time.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://www.gamedeveloper.com/game-platforms/loosened-controls&quot;&gt;https://www.gamedeveloper.com/game-platforms/loosened-controls&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://www.theregister.com/on-prem/2000/04/18/playstation-2-export-limit-lifted/766498&quot;&gt;https://www.theregister.com/on-prem/2000/04/18/playstation-2-export-limit-lifted/766498&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/PlayStation_2&quot;&gt;https://en.wikipedia.org/wiki/PlayStation_2&lt;/a&gt;&lt;/p&gt;
-</content>
-  </entry>
-  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
-  <entry>
-    <title>The PlayStation 2 &amp;amp; 3 game controllers had pressure sensitive buttons.</title>
-    <id>https://lzon.ca/posts/trivia/12</id>
-    <link rel="alternate" href="https://lzon.ca/posts/trivia/000012/"/>
-    <category term="trivia" label="Trivia" scheme="https://lzon.ca/posts/trivia/"/>
-    <published>2026-12-02T12:00:00Z</published>
-    <updated>2026-12-02T12:00:00Z</updated>
-    <author><name>Lzon</name></author>
-    <content type="html" xml:base="https://lzon.ca/posts/trivia/000012/">
-
-&lt;p&gt;The 8 face buttons, and left/right bumpers on the PlayStation 2 game controller were able to sense how hard they were being pressed. When the player pressed one of these buttons the game would see a ‘pressure’ signal between 1 and 256 instead of a digital ‘pressed’ or ’not ‘pressed’ signal. The intent was to enable developers to make their games more interactive.&lt;/p&gt;
-&lt;p&gt;A significant number of games supported the feature. It was commonly used for acceleration and braking in driving games such as Gran Tursimo. Other games which made use of the feature included:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Metal Gear Solid 2 (To aim a gun without firing)&lt;/li&gt;
-&lt;li&gt;Killzone (To control the speed of option sliders)&lt;/li&gt;
-&lt;li&gt;Silent Hill 2 (To make strong or weak melee attacks)&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The Sixaxis and Dualshock 3 controllers for the PlayStation 3 would also share this feature, but the list of games that supported it was much shorter. Metal Gear Solid 4 was one of them, it used the feature for variable speed zooming on maps.&lt;/p&gt;
-&lt;p&gt;The feature was dropped entirely from the Dualshock 4, and did not return for the Dualsense controller either.&lt;/p&gt;
-&lt;p&gt;In a 2013 interview a Sony product planner named Toshimasa Aoki explained, “With the Dualshock 3, we were able to get analog data, which games didn’t really use”, and “For the Dualshock 4, we deleted that, and now it’s all digital.”&lt;/p&gt;
-&lt;p&gt;The only other controller to have supported the feature was the original Xbox ‘Duke’ controller. The list of games that supported it was small and Microsoft never used the feature again in later console generations.&lt;/p&gt;
-&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/DualShock#DualShock&quot;&gt;https://en.wikipedia.org/wiki/DualShock#DualShock&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://emulation.gametechwiki.com/index.php/List_of_console_games_that_support_pressure-sensitive_buttons&quot;&gt;https://emulation.gametechwiki.com/index.php/List_of_console_games_that_support_pressure-sensitive_buttons&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://www.engadget.com/2013-10-24-dualshock-4-drops-analog-buttons-citing-lack-of-interest.html&quot;&gt;https://www.engadget.com/2013-10-24-dualshock-4-drops-analog-buttons-citing-lack-of-interest.html&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
 
