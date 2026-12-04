@@ -8,7 +8,7 @@
       <generator>Zola</generator>
       <language>en</language>
       <atom:link href="https://lzon.ca/posts/rss.xml" rel="self" type="application/rss+xml"/>
-      <lastBuildDate>Thu, 03 Dec 2026 12:00:00 +0000</lastBuildDate>
+      <lastBuildDate>Fri, 04 Dec 2026 12:00:00 +0000</lastBuildDate>
       <!-- Items. Quotes (their own section feed) list one quote each. Posts go through
            macros/feed.html, so this feed, atom.xml and pages.json agree: each item is titled
            as the site titles the post, carries its type as a <category>, and in the merged
@@ -23,6 +23,16 @@
       
         
       
+      <item>
+          <title>[ Blog ] Twenty Twenty Six</title>
+          <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
+          <author>Lzon</author>
+          <link>https://lzon.ca/posts/blog/000097-my-title/</link>
+          <guid isPermaLink="false">https://lzon.ca/posts/blog/000097-my-title/</guid>
+          <category domain="https://lzon.ca/posts/blog/">Blog</category>
+          <description xml:base="https://lzon.ca/posts/blog/000097-my-title/">&lt;p&gt;Another year that was a year.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/000097-my-title/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
+</description>
+      </item>
       <item>
           <title>[ Trivia ] The government of Japan briefly restricted exports of the PlayStation 2 fearing its military applications.</title>
           <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
@@ -190,7 +200,7 @@
         stillTime: 40,
         /** Seconds the effect takes to fade in over the site background when
             the page opens. 0 = appear at once. */
-        introSeconds: 5,
+        introSeconds: 1,
     };
 
     /* ================================================================== */
