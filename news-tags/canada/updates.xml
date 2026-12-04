@@ -26,11 +26,14 @@
       
       
       
-    
-      
-      
       
     
+      
+      
+      
+      
+    
+      
       
       
       
@@ -55,6 +58,7 @@
   
     
   
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Trump renames Lake Ontario as &apos;Lake America&apos;</title>
     <id>https://lzon.ca/posts/news/25</id>
@@ -71,6 +75,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://www.cbc.ca/news/world/trump-lake-ontario-america-9.7322947&quot;&gt;https://www.cbc.ca/news/world/trump-lake-ontario-america-9.7322947&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260827174105/https://www.cbc.ca/news/world/trump-lake-ontario-america-9.7322947&quot;&gt;https://web.archive.org/web/20260827174105/https://www.cbc.ca/news/world/trump-lake-ontario-america-9.7322947&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>First Chinese-made EVs arrive in Canada under deal Carney struck with Xi</title>
     <id>https://lzon.ca/posts/news/16</id>
@@ -86,6 +91,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://financialpost.com/commodities/energy/electric-vehicles/first-chinese-made-evs-arrive-canada&quot;&gt;https://financialpost.com/commodities/energy/electric-vehicles/first-chinese-made-evs-arrive-canada&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260530193713/https://financialpost.com/commodities/energy/electric-vehicles/first-chinese-made-evs-arrive-canada&quot;&gt;https://web.archive.org/web/20260530193713/https://financialpost.com/commodities/energy/electric-vehicles/first-chinese-made-evs-arrive-canada&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Waymo to expand Robo-taxi service into Canada</title>
     <id>https://lzon.ca/posts/news/28</id>

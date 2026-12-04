@@ -23,6 +23,7 @@
       
         
       
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Concerning Hobbits</title>
           <pubDate>Tue, 22 Sep 2026 12:00:00 +0000</pubDate>
@@ -33,6 +34,7 @@
           <description xml:base="https://lzon.ca/posts/blog/tolkien/">&lt;p&gt;Today is September 22, and on this day in the year 2968 of the Third Age Frodo Baggins was born.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/tolkien/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Gratitude for an Open Android</title>
           <pubDate>Sun, 03 May 2026 12:00:00 +0000</pubDate>
@@ -43,6 +45,7 @@
           <description xml:base="https://lzon.ca/posts/blog/keep-android-open/">&lt;p&gt;Today I’m grateful for the open Android operating system.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/keep-android-open/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>On Typing and Keyboards</title>
           <pubDate>Sun, 29 Mar 2026 12:00:00 +0000</pubDate>
@@ -53,6 +56,7 @@
           <description xml:base="https://lzon.ca/posts/blog/typing-and-keyboards/">&lt;p&gt;I have a very consistent routine. I get up early. I exercise. I shower. I make coffee. I turn my computer on, then I place my hands on my keyboard and begin working.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/typing-and-keyboards/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Christine&apos;s Homestyle Bakery</title>
           <pubDate>Thu, 29 Jan 2026 12:00:00 +0000</pubDate>
@@ -63,6 +67,7 @@
           <description xml:base="https://lzon.ca/posts/blog/christine-bakery/">&lt;p&gt;Today I’m grateful for Christine’s Homestyle Bakery.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/christine-bakery/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Dream Trawler</title>
           <pubDate>Wed, 07 Jan 2026 12:00:00 +0000</pubDate>
@@ -73,6 +78,7 @@
           <description xml:base="https://lzon.ca/posts/blog/dream-trawler/">&lt;p&gt;Today I’m grateful for Dream Trawler, a card from the game Magic the Gathering.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/dream-trawler/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Driving</title>
           <pubDate>Sat, 27 Dec 2025 12:00:00 +0000</pubDate>
@@ -83,6 +89,7 @@
           <description xml:base="https://lzon.ca/posts/blog/driving/">&lt;p&gt;Today I’m grateful just for driving.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/driving/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Chip Nuts</title>
           <pubDate>Fri, 26 Dec 2025 12:00:00 +0000</pubDate>
@@ -93,6 +100,7 @@
           <description xml:base="https://lzon.ca/posts/blog/chip-nuts/">&lt;p&gt;Today I’m grateful for a simple local snack called Chip Nuts.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/chip-nuts/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Tomatoes and Bread</title>
           <pubDate>Thu, 25 Dec 2025 12:00:00 +0000</pubDate>
@@ -103,6 +111,7 @@
           <description xml:base="https://lzon.ca/posts/blog/tomatoes-and-bread/">&lt;p&gt;Yep, today (and most days) I’m grateful for Tomatoes and Bread.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/tomatoes-and-bread/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Riegelein Chocolate Lady Bugs</title>
           <pubDate>Wed, 24 Dec 2025 12:00:00 +0000</pubDate>
@@ -113,6 +122,7 @@
           <description xml:base="https://lzon.ca/posts/blog/riegelein-lady-bugs/">&lt;p&gt;Today I’m grateful for &lt;em&gt;Riegelein Chocolate Lady Bugs&lt;/em&gt;.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/riegelein-lady-bugs/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Why I&apos;m Grateful Today</title>
           <pubDate>Tue, 23 Dec 2025 12:00:00 +0000</pubDate>

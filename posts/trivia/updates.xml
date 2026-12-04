@@ -26,15 +26,9 @@
       
       
       
-    
-      
-      
       
     
       
-      
-      
-    
       
       
       
@@ -42,15 +36,9 @@
       
       
       
-    
-      
-      
       
     
       
-      
-      
-    
       
       
       
@@ -58,19 +46,44 @@
       
       
       
-    
-      
-      
       
     
       
       
       
+      
+    
+      
+      
+      
+      
     
       
       
       
+      
     
+      
+      
+      
+      
+    
+      
+      
+      
+      
+    
+      
+      
+      
+      
+    
+      
+      
+      
+      
+    
+      
       
       
       
@@ -95,6 +108,7 @@
   
     
   
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>The government of Japan briefly restricted exports of the PlayStation 2 fearing its military applications.</title>
     <id>https://lzon.ca/posts/trivia/13</id>
@@ -1150,6 +1164,7 @@ l300 2 25 26 26 25 3 378 c5 468 -5 601 -48 689 -51 103 -150 174 -269 194
 &lt;p&gt;Source: &lt;a href=&quot;https://www.gamedeveloper.com/game-platforms/loosened-controls&quot;&gt;https://www.gamedeveloper.com/game-platforms/loosened-controls&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://www.theregister.com/on-prem/2000/04/18/playstation-2-export-limit-lifted/766498&quot;&gt;https://www.theregister.com/on-prem/2000/04/18/playstation-2-export-limit-lifted/766498&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/PlayStation_2&quot;&gt;https://en.wikipedia.org/wiki/PlayStation_2&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>The PlayStation 2 &amp;amp; 3 game controllers had pressure sensitive buttons.</title>
     <id>https://lzon.ca/posts/trivia/12</id>
@@ -1174,6 +1189,7 @@ l300 2 25 26 26 25 3 378 c5 468 -5 601 -48 689 -51 103 -150 174 -269 194
 &lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/DualShock#DualShock&quot;&gt;https://en.wikipedia.org/wiki/DualShock#DualShock&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://emulation.gametechwiki.com/index.php/List_of_console_games_that_support_pressure-sensitive_buttons&quot;&gt;https://emulation.gametechwiki.com/index.php/List_of_console_games_that_support_pressure-sensitive_buttons&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://www.engadget.com/2013-10-24-dualshock-4-drops-analog-buttons-citing-lack-of-interest.html&quot;&gt;https://www.engadget.com/2013-10-24-dualshock-4-drops-analog-buttons-citing-lack-of-interest.html&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>If all of human history was just a single 24-hour day, farming and agriculture would have only been
 invented in the last 6 minutes before midnight.</title>
@@ -3386,6 +3402,7 @@ It ended on July 19 with Spain as winner.&lt;/p&gt;
 
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>NVIDIA founder Jensen Huang is a relative of AMD CEO Lisa Su.</title>
     <id>https://lzon.ca/posts/trivia/10</id>
@@ -3839,6 +3856,7 @@ It ended on July 19 with Spain as winner.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Jensen_Huang&quot;&gt;https://en.wikipedia.org/wiki/Jensen_Huang&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Lisa_Su&quot;&gt;https://en.wikipedia.org/wiki/Lisa_Su&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://www.tomshardware.com/news/jensen-huang-and-lisa-su-family-tree-shows-how-closely-they-are-related&quot;&gt;https://www.tomshardware.com/news/jensen-huang-and-lisa-su-family-tree-shows-how-closely-they-are-related&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Among all species Humans are one of the best at long-distance endurance running.</title>
     <id>https://lzon.ca/posts/trivia/6</id>
@@ -4378,6 +4396,7 @@ succumb to exhaustion, overheating or injury.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Endurance_running_hypothesis&quot;&gt;https://en.wikipedia.org/wiki/Endurance_running_hypothesis&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Persistence_hunting&quot;&gt;https://en.wikipedia.org/wiki/Persistence_hunting&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://www.ucdavis.edu/blog/humans-are-born-run&quot;&gt;https://www.ucdavis.edu/blog/humans-are-born-run&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>George Renninger, the 19th century confectioner is regarded as the original creator of Candy Corn.</title>
     <id>https://lzon.ca/posts/trivia/9</id>
@@ -4394,6 +4413,7 @@ succumb to exhaustion, overheating or injury.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Candy_corn&quot;&gt;https://en.wikipedia.org/wiki/Candy_corn&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://alwaysatreat.com/candy-moments/halloween-central/everything-candy-corn/&quot;&gt;https://alwaysatreat.com/candy-moments/halloween-central/everything-candy-corn/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://www.thederrick.com/opinion/greene-column-like-it-or-not-candy-corn-withstands-the-test-of-time/article_8d728b97-3ac0-4845-a4ab-17282341bf04.html&quot;&gt;https://www.thederrick.com/opinion/greene-column-like-it-or-not-candy-corn-withstands-the-test-of-time/article_8d728b97-3ac0-4845-a4ab-17282341bf04.html&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>The term ‘Computer Bug’ was popularized by programmer Grace Hopper after she removed a moth from a malfunctioning computer.</title>
     <id>https://lzon.ca/posts/trivia/8</id>
@@ -4414,6 +4434,7 @@ a tool that helps to identify bad codes is called a &lt;em&gt;‘debugger’&lt;
 &lt;p&gt;Source: &lt;a href=&quot;https://www.vassar.edu/grace-hopper/achievements&quot;&gt;https://www.vassar.edu/grace-hopper/achievements&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Grace_Hopper&quot;&gt;https://en.wikipedia.org/wiki/Grace_Hopper&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Harvard_Mark_II&quot;&gt;https://en.wikipedia.org/wiki/Harvard_Mark_II&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Phineas Gage was a 19th century American man who survived an iron rod piercing his skull.</title>
     <id>https://lzon.ca/posts/trivia/7</id>
@@ -4431,6 +4452,7 @@ a tool that helps to identify bad codes is called a &lt;em&gt;‘debugger’&lt;
 &lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Phineas_Gage&quot;&gt;https://en.wikipedia.org/wiki/Phineas_Gage&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://www.britannica.com/biography/Phineas-Gage&quot;&gt;https://www.britannica.com/biography/Phineas-Gage&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>The Pygmalion Effect is a psychological phenomemon in which placing high expectations on someone leads
 to their better performance.</title>
@@ -4451,6 +4473,7 @@ Conversely, children who were expected to perform poorly by their teachers had l
 &lt;p&gt;Source: &lt;a href=&quot;https://example.org&quot;&gt;https://example.org&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Pygmalion_effect&quot;&gt;https://en.wikipedia.org/wiki/Pygmalion_effect&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Pygmalion_(mythology)&quot;&gt;https://en.wikipedia.org/wiki/Pygmalion_(mythology)&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>People can be Ambiverted, meaning they are equal parts Introverted and Extroverted.</title>
     <id>https://lzon.ca/posts/trivia/4</id>
@@ -4467,6 +4490,7 @@ It was first proposed in 1923 by the American psychologist &lt;a rel=&quot;noope
 &lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Extraversion_and_introversion#Ambiversion&quot;&gt;https://en.wikipedia.org/wiki/Extraversion_and_introversion#Ambiversion&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>The Costco hotdog combo has not had a price increase in over four decades.</title>
     <id>https://lzon.ca/posts/trivia/3</id>
@@ -4483,6 +4507,7 @@ As late as 2024 Costco has stated publically that they do not ever intend to inc
 &lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Costco_hot_dog&quot;&gt;https://en.wikipedia.org/wiki/Costco_hot_dog&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>A 3D scan of Nicolas Cage’s skull was used in the 2007 film Ghost Rider.</title>
     <id>https://lzon.ca/posts/trivia/2</id>
@@ -4498,6 +4523,7 @@ super-hero form, including the shape of the flame-covered skull.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://www.cbr.com/nicolas-cage-ghost-rider-secret-skull-abs-skin/&quot;&gt;https://www.cbr.com/nicolas-cage-ghost-rider-secret-skull-abs-skin/&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>The Batman effect describes a spontaneous event that triggers prosocial behavior.</title>
     <id>https://lzon.ca/posts/trivia/1</id>

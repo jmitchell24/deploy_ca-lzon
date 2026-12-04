@@ -23,6 +23,7 @@
       
         
       
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Patrick Stewart has died</title>
           <pubDate>Fri, 30 Oct 2026 12:00:00 +0000</pubDate>
@@ -39,6 +40,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Patrick_Stewart&quot;&gt;https://en.wikipedia.org/wiki/Patrick_Stewart&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Richard Dawkins believes Claude LLM is concious</title>
           <pubDate>Tue, 05 May 2026 12:00:00 +0000</pubDate>

@@ -36,6 +36,7 @@
   
     
   
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>How C++20 improved the for-loop syntax</title>
     <id>https://lzon.ca/posts/blog/cpp-for-range-init/</id>
@@ -47,6 +48,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/cpp-for-range-init/">&lt;p&gt;Here’s a small piece of syntactic sugar from C++20.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cpp-for-range-init/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>A value_lock type for C++</title>
     <id>https://lzon.ca/posts/blog/cpp-value-lock-type/</id>
@@ -58,6 +60,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/cpp-value-lock-type/">&lt;p&gt;Here’s yet another idea I had for a C++ type. It’s a useful tool for simplifying the use of a mutex with a shared resource.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cpp-value-lock-type/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>A maybe type for C++</title>
     <id>https://lzon.ca/posts/blog/cpp-maybe-type/</id>
@@ -69,6 +72,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/cpp-maybe-type/">&lt;p&gt;Here’s an idea I had for a useful C++ class that adds a little syntactic sugar to null pointer checking.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cpp-maybe-type/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>A result type for C++</title>
     <id>https://lzon.ca/posts/blog/cpp-result-type/</id>
@@ -80,6 +84,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/cpp-result-type/">&lt;p&gt;I wrote my own version of the very useful ‘result type’ pattern for C++.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cpp-result-type/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>A hack for Zola SSG feed templates</title>
     <id>https://lzon.ca/posts/blog/zola-feed-hack/</id>
@@ -91,6 +96,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/zola-feed-hack/">&lt;p&gt;Here’s an interesting little hack I discovered for the Zola static site generator.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/zola-feed-hack/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>How to make a single instance program in C++</title>
     <id>https://lzon.ca/posts/blog/cpp-single-instance/</id>
@@ -102,6 +108,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/cpp-single-instance/">&lt;p&gt;I just discovered a neat trick for enforcing a single instance of a C++ program.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cpp-single-instance/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Pleasant Passwords</title>
     <id>https://lzon.ca/posts/blog/pleasant-passwords/</id>
@@ -113,6 +120,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/pleasant-passwords/">&lt;p&gt;A method for making passwords that you won’t hate to use.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/pleasant-passwords/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>How to Organize Your Files by Date</title>
     <id>https://lzon.ca/posts/blog/filename-dating/</id>
@@ -124,6 +132,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/filename-dating/">&lt;p&gt;Here’s a technique I often use for organizing my files, as well as some useful scripts for generating filenames.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/filename-dating/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>3 tips for your to-do list</title>
     <id>https://lzon.ca/posts/blog/todo-howto/</id>
@@ -135,6 +144,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/todo-howto/">&lt;p&gt;How I manage my personal to-do list, including 3 things you can do to make your own list better.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/todo-howto/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>How to fix tmux over ssh in ghostty</title>
     <id>https://lzon.ca/posts/blog/ghostty-tmux-ssh/</id>
@@ -146,6 +156,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/ghostty-tmux-ssh/">&lt;p&gt;tmux might break when you try to use it over SSH in Ghostty. Here’s how to fix it.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/ghostty-tmux-ssh/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>ZFS Dataset Tuning</title>
     <id>https://lzon.ca/posts/blog/zfs-dataset-tuning/</id>

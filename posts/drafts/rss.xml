@@ -23,6 +23,7 @@
       
         
       
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>My Title</title>
           <pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate>
@@ -33,6 +34,7 @@
           <description xml:base="https://lzon.ca/posts/drafts/000016-my-title/">
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>GLP-1 drug makes your schlong bigger, drug maker claims</title>
           <pubDate>Mon, 30 Nov 2026 12:00:00 +0000</pubDate>
@@ -43,6 +45,7 @@
           <description xml:base="https://lzon.ca/posts/drafts/000014-glp-schlong/">
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>My Title</title>
           <pubDate>Mon, 30 Nov 2026 12:00:00 +0000</pubDate>
@@ -53,6 +56,7 @@
           <description xml:base="https://lzon.ca/posts/drafts/000015-my-title/">
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Preview for my next Typing game</title>
           <pubDate>Fri, 27 Nov 2026 12:00:00 +0000</pubDate>
@@ -63,6 +67,7 @@
           <description xml:base="https://lzon.ca/posts/drafts/000012-quote-typing-game/">&lt;p&gt;Here’s a preview for my new typing mini-game.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/drafts/000012-quote-typing-game/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Quote Play</title>
           <pubDate>Fri, 27 Nov 2026 12:00:00 +0000</pubDate>

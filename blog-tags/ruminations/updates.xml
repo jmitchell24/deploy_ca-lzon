@@ -26,15 +26,10 @@
       
       
       
-    
-      
-      
-      
-    
-      
       
       
     
+      
       
       
       
@@ -42,7 +37,14 @@
       
       
       
+      
     
+      
+      
+      
+      
+    
+      
       
       
       
@@ -55,7 +57,7 @@
   
 
   <!-- the feed's own updated time: its newest change (updates.xml), else its newest post -->
-  <updated>2026-12-04T12:00:00Z</updated>
+  <updated>2026-05-17T12:00:00Z</updated>
   
 
   <!-- Entries. Quotes (their own section feed) list one quote each. Posts go through
@@ -67,17 +69,7 @@
   
     
   
-  <entry>
-    <title>Twenty Twenty Six</title>
-    <id>https://lzon.ca/posts/blog/000097-my-title/</id>
-    <link rel="alternate" href="https://lzon.ca/posts/blog/000097-my-title/"/>
-    <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
-    <published>2026-12-04T12:00:00Z</published>
-    <updated>2026-12-04T12:00:00Z</updated>
-    <author><name>Lzon</name></author>
-    <content type="html" xml:base="https://lzon.ca/posts/blog/000097-my-title/">&lt;p&gt;Another year that was a year.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/000097-my-title/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
-</content>
-  </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Sleep Well</title>
     <id>https://lzon.ca/posts/blog/sleep-well/</id>
@@ -89,6 +81,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/sleep-well/">&lt;p&gt;A small bit of life advice from a professional insomniac.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/sleep-well/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>You need to make your bed</title>
     <id>https://lzon.ca/posts/blog/make-your-bed/</id>
@@ -100,6 +93,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/make-your-bed/">&lt;p&gt;What to do when you are at rock bottom, from someone who’s been there.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/make-your-bed/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Twenty Twenty-Five</title>
     <id>https://lzon.ca/posts/blog/twenty-five/</id>
@@ -144,6 +138,7 @@
 
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Gratitude</title>
     <id>https://lzon.ca/posts/blog/gratitude/</id>
@@ -159,6 +154,7 @@
 
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Precarity</title>
     <id>https://lzon.ca/posts/blog/precarity/</id>

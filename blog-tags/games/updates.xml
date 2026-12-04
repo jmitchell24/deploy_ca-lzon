@@ -26,6 +26,7 @@
       
       
       
+      
     
     
     <!-- the entries loop walks the keys and looks each page up as it goes: collecting the
@@ -47,6 +48,7 @@
   
     
   
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>My next mini-game</title>
     <id>https://lzon.ca/posts/blog/000096-quote-typing-game/</id>

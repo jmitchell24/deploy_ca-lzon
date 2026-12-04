@@ -36,6 +36,7 @@
   
     
   
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Concerning Hobbits</title>
     <id>https://lzon.ca/posts/blog/tolkien/</id>
@@ -47,6 +48,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/tolkien/">&lt;p&gt;Today is September 22, and on this day in the year 2968 of the Third Age Frodo Baggins was born.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/tolkien/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Gratitude for an Open Android</title>
     <id>https://lzon.ca/posts/blog/keep-android-open/</id>
@@ -58,6 +60,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/keep-android-open/">&lt;p&gt;Today I’m grateful for the open Android operating system.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/keep-android-open/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>On Typing and Keyboards</title>
     <id>https://lzon.ca/posts/blog/typing-and-keyboards/</id>
@@ -69,6 +72,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/typing-and-keyboards/">&lt;p&gt;I have a very consistent routine. I get up early. I exercise. I shower. I make coffee. I turn my computer on, then I place my hands on my keyboard and begin working.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/typing-and-keyboards/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Christine&apos;s Homestyle Bakery</title>
     <id>https://lzon.ca/posts/blog/christine-bakery/</id>
@@ -80,6 +84,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/christine-bakery/">&lt;p&gt;Today I’m grateful for Christine’s Homestyle Bakery.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/christine-bakery/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Dream Trawler</title>
     <id>https://lzon.ca/posts/blog/dream-trawler/</id>
@@ -91,6 +96,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/dream-trawler/">&lt;p&gt;Today I’m grateful for Dream Trawler, a card from the game Magic the Gathering.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/dream-trawler/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Driving</title>
     <id>https://lzon.ca/posts/blog/driving/</id>
@@ -102,6 +108,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/driving/">&lt;p&gt;Today I’m grateful just for driving.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/driving/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Chip Nuts</title>
     <id>https://lzon.ca/posts/blog/chip-nuts/</id>
@@ -113,6 +120,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/chip-nuts/">&lt;p&gt;Today I’m grateful for a simple local snack called Chip Nuts.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/chip-nuts/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Tomatoes and Bread</title>
     <id>https://lzon.ca/posts/blog/tomatoes-and-bread/</id>
@@ -124,6 +132,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/tomatoes-and-bread/">&lt;p&gt;Yep, today (and most days) I’m grateful for Tomatoes and Bread.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/tomatoes-and-bread/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Riegelein Chocolate Lady Bugs</title>
     <id>https://lzon.ca/posts/blog/riegelein-lady-bugs/</id>
@@ -135,6 +144,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/riegelein-lady-bugs/">&lt;p&gt;Today I’m grateful for &lt;em&gt;Riegelein Chocolate Lady Bugs&lt;/em&gt;.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/riegelein-lady-bugs/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Why I&apos;m Grateful Today</title>
     <id>https://lzon.ca/posts/blog/lzon/</id>

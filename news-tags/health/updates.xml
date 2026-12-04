@@ -26,6 +26,7 @@
       
       
       
+      
     
     
     <!-- the entries loop walks the keys and looks each page up as it goes: collecting the
@@ -47,6 +48,7 @@
   
     
   
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Study demonstrates potential anti-aging effect in GLP-1 drugs</title>
     <id>https://lzon.ca/posts/news/29</id>

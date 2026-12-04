@@ -26,15 +26,9 @@
       
       
       
-    
-      
-      
       
     
       
-      
-      
-    
       
       
       
@@ -42,15 +36,9 @@
       
       
       
-    
-      
-      
       
     
       
-      
-      
-    
       
       
       
@@ -58,11 +46,34 @@
       
       
       
+      
+    
+      
+      
+      
+      
     
       
       
       
+      
     
+      
+      
+      
+      
+    
+      
+      
+      
+      
+    
+      
+      
+      
+      
+    
+      
       
       
       
@@ -87,6 +98,7 @@
   
     
   
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Bethesda has revealed TES VI to be set in Hammerfell</title>
     <id>https://lzon.ca/posts/news/32</id>
@@ -102,6 +114,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://www.ign.com/articles/the-elder-scrolls-6-sentinel-name-logo-officially-revealed-as-bethesda-marks-40th-anniversary&quot;&gt;https://www.ign.com/articles/the-elder-scrolls-6-sentinel-name-logo-officially-revealed-as-bethesda-marks-40th-anniversary&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Star Citizen has reached $1 billion in funding</title>
     <id>https://lzon.ca/posts/news/13</id>
@@ -118,6 +131,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://robertsspaceindustries.com/en/funding-goals&quot;&gt;https://robertsspaceindustries.com/en/funding-goals&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260524175020/https://robertsspaceindustries.com/en/funding-goals&quot;&gt;https://web.archive.org/web/20260524175020/https://robertsspaceindustries.com/en/funding-goals&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Warhorse Studios Announces a new Lord of the Rings RPG</title>
     <id>https://lzon.ca/posts/news/11</id>
@@ -133,6 +147,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://news.instant-gaming.com/en/articles/19632-warhorse-announces-a-lord-of-the-rings-rpg-and-a-new-kingdom-come-adventure&quot;&gt;https://news.instant-gaming.com/en/articles/19632-warhorse-announces-a-lord-of-the-rings-rpg-and-a-new-kingdom-come-adventure&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260520191759/https://news.instant-gaming.com/en/articles/19632-warhorse-announces-a-lord-of-the-rings-rpg-and-a-new-kingdom-come-adventure&quot;&gt;https://web.archive.org/web/20260520191759/https://news.instant-gaming.com/en/articles/19632-warhorse-announces-a-lord-of-the-rings-rpg-and-a-new-kingdom-come-adventure&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Pirates are already playing Forza Horizon 6 days before its launch</title>
     <id>https://lzon.ca/posts/news/7</id>
@@ -147,6 +162,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://arstechnica.com/gaming/2026/05/pirates-are-already-playing-forza-horizon-6-days-before-its-launch/&quot;&gt;https://arstechnica.com/gaming/2026/05/pirates-are-already-playing-forza-horizon-6-days-before-its-launch/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260511153835/https://arstechnica.com/gaming/2026/05/pirates-are-already-playing-forza-horizon-6-days-before-its-launch/&quot;&gt;https://web.archive.org/web/20260511153835/https://arstechnica.com/gaming/2026/05/pirates-are-already-playing-forza-horizon-6-days-before-its-launch/&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Steam Controller to have a reservation queue</title>
     <id>https://lzon.ca/posts/news/4</id>
@@ -169,6 +185,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://store.steampowered.com/news/group/45479024/view/702141174212725149&quot;&gt;https://store.steampowered.com/news/group/45479024/view/702141174212725149&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260507180659/https://store.steampowered.com/news/group/45479024/view/702141174212725149&quot;&gt;https://web.archive.org/web/20260507180659/https://store.steampowered.com/news/group/45479024/view/702141174212725149&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Valve launches the Steam Machine starting at $1049 USD.</title>
     <id>https://lzon.ca/posts/news/21</id>
@@ -185,6 +202,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://store.steampowered.com/news/group/45479024/view/685257114654870245&quot;&gt;https://store.steampowered.com/news/group/45479024/view/685257114654870245&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260623124120/https://store.steampowered.com/news/group/45479024/view/685257114654870245&quot;&gt;https://web.archive.org/web/20260623124120/https://store.steampowered.com/news/group/45479024/view/685257114654870245&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Microsoft is closing game studio Ninja Theory</title>
     <id>https://lzon.ca/posts/news/20</id>
@@ -200,6 +218,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://www.theverge.com/games/950204/xbox-ninja-theory-shutdown-hellblade-senua&quot;&gt;https://www.theverge.com/games/950204/xbox-ninja-theory-shutdown-hellblade-senua&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260616005349/https://www.theverge.com/games/950204/xbox-ninja-theory-shutdown-hellblade-senua&quot;&gt;https://web.archive.org/web/20260616005349/https://www.theverge.com/games/950204/xbox-ninja-theory-shutdown-hellblade-senua&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Rockstar Games employees have formed a union</title>
     <id>https://lzon.ca/posts/news/17</id>
@@ -217,6 +236,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://www.eurogamer.net/were-determined-to-win-justice-for-the-31-fired-workers-rockstar-games-workers-publicly-launch-union-as-legal-battle-with-the-gta-6-maker-rages-on&quot;&gt;https://www.eurogamer.net/were-determined-to-win-justice-for-the-31-fired-workers-rockstar-games-workers-publicly-launch-union-as-legal-battle-with-the-gta-6-maker-rages-on&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260530024600/https://www.eurogamer.net/were-determined-to-win-justice-for-the-31-fired-workers-rockstar-games-workers-publicly-launch-union-as-legal-battle-with-the-gta-6-maker-rages-on&quot;&gt;https://web.archive.org/web/20260530024600/https://www.eurogamer.net/were-determined-to-win-justice-for-the-31-fired-workers-rockstar-games-workers-publicly-launch-union-as-legal-battle-with-the-gta-6-maker-rages-on&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Steam Controller released, quickly sold out</title>
     <id>https://lzon.ca/posts/news/1</id>
@@ -235,6 +255,7 @@ I was fortunate that I only had to wait a single month. It’s a nice controller
 &lt;p&gt;Source: &lt;a href=&quot;https://store.steampowered.com/sale/steamcontroller&quot;&gt;https://store.steampowered.com/sale/steamcontroller&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260505024813/https://store.steampowered.com/sale/steamcontroller&quot;&gt;https://web.archive.org/web/20260505024813/https://store.steampowered.com/sale/steamcontroller&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>GTA VI will launch at $80 USD</title>
     <id>https://lzon.ca/posts/news/22</id>
@@ -250,6 +271,7 @@ I was fortunate that I only had to wait a single month. It’s a nice controller
 &lt;p&gt;Source: &lt;a href=&quot;https://www.ign.com/articles/gta-6-price-finally-confirmed-features-a-single-player-experience-at-launch&quot;&gt;https://www.ign.com/articles/gta-6-price-finally-confirmed-features-a-single-player-experience-at-launch&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260624110818/https://www.ign.com/articles/gta-6-price-finally-confirmed-features-a-single-player-experience-at-launch&quot;&gt;https://web.archive.org/web/20260624110818/https://www.ign.com/articles/gta-6-price-finally-confirmed-features-a-single-player-experience-at-launch&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Micro Center now lists GeForce RTX 5090 cards as &apos;Not Carried&apos;</title>
     <id>https://lzon.ca/posts/news/27</id>

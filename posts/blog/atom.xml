@@ -36,17 +36,8 @@
   
     
   
-  <entry>
-    <title>Twenty Twenty Six</title>
-    <id>https://lzon.ca/posts/blog/000097-my-title/</id>
-    <link rel="alternate" href="https://lzon.ca/posts/blog/000097-my-title/"/>
-    <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
-    <published>2026-12-04T12:00:00Z</published>
-    <updated>2026-12-04T12:00:00Z</updated>
-    <author><name>Lzon</name></author>
-    <content type="html" xml:base="https://lzon.ca/posts/blog/000097-my-title/">&lt;p&gt;Another year that was a year.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/000097-my-title/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
-</content>
-  </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>My next mini-game</title>
     <id>https://lzon.ca/posts/blog/000096-quote-typing-game/</id>
@@ -58,6 +49,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/000096-quote-typing-game/">&lt;p&gt;Here’s a preview for my new typing mini-game.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/000096-quote-typing-game/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Not-so-trivial Trivia</title>
     <id>https://lzon.ca/posts/blog/000095-trivial-trivia/</id>
@@ -69,6 +61,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/000095-trivial-trivia/">&lt;p&gt;Here’s a preview for my next trivia post. This was supposed to be simple and quick, but it has become something much larger than I ever anticipated.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/000095-trivial-trivia/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Algoma docs and website</title>
     <id>https://lzon.ca/posts/blog/algoma-docs/</id>
@@ -80,6 +73,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/algoma-docs/">&lt;p&gt;A small update for my latest project.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/algoma-docs/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Concerning Hobbits</title>
     <id>https://lzon.ca/posts/blog/tolkien/</id>
@@ -91,6 +85,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/tolkien/">&lt;p&gt;Today is September 22, and on this day in the year 2968 of the Third Age Frodo Baggins was born.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/tolkien/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Just look at the Time</title>
     <id>https://lzon.ca/posts/blog/visual-time/</id>
@@ -102,6 +97,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/visual-time/">&lt;p&gt;A small web app that puts into perspective the major events of modern history.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/visual-time/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Trump renames Canadian Geese to American Geese</title>
     <id>https://lzon.ca/posts/blog/trump-geese/</id>
@@ -113,6 +109,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/trump-geese/">&lt;p&gt;Polls suggest widespread support from Canadians.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/trump-geese/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Introducing Algoma Mako</title>
     <id>https://lzon.ca/posts/blog/mako-intro/</id>
@@ -124,6 +121,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/mako-intro/">&lt;p&gt;This is the Mako Runtime, a part of the Algoma Project.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/mako-intro/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Gsv Sfnzm Kzig</title>
     <id>https://lzon.ca/posts/blog/gsv-sfnzm-kzig/</id>
@@ -144,6 +142,7 @@
 
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Why I&apos;m skipping the Steam Frame</title>
     <id>https://lzon.ca/posts/blog/no-steam-frame/</id>
@@ -155,6 +154,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/no-steam-frame/">&lt;p&gt;If you have been waiting since last year for the launch of the Steam Frame I would suggest that you consider just moving on.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/no-steam-frame/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>What if useful AI is a fantasy?</title>
     <id>https://lzon.ca/posts/blog/llm-fantasy/</id>
@@ -166,6 +166,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/llm-fantasy/">&lt;p&gt;I tried to use AI in my work, but was it actually useful?&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/llm-fantasy/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Anonymous Functions</title>
     <id>https://lzon.ca/posts/blog/anonymous-functions/</id>
@@ -177,6 +178,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/anonymous-functions/">&lt;p&gt;Today I implemented anonymous functions for Alogma. It was shockingly easy, and here’s how I did it.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/anonymous-functions/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>The Algoma Programming Language</title>
     <id>https://lzon.ca/posts/blog/algoma-intro/</id>
@@ -188,6 +190,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/algoma-intro/">&lt;p&gt;Here’s the big project that I’ve been working on for the past few months.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/algoma-intro/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>How C++20 improved the for-loop syntax</title>
     <id>https://lzon.ca/posts/blog/cpp-for-range-init/</id>
@@ -199,6 +202,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/cpp-for-range-init/">&lt;p&gt;Here’s a small piece of syntactic sugar from C++20.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cpp-for-range-init/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Youtube and Algorithmic Feeds</title>
     <id>https://lzon.ca/posts/blog/youtube-algorithm/</id>
@@ -210,6 +214,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/youtube-algorithm/">&lt;p&gt;Why modern Youtube is offensive, and how you can improve your experience of the site.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/youtube-algorithm/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>A value_lock type for C++</title>
     <id>https://lzon.ca/posts/blog/cpp-value-lock-type/</id>
@@ -221,6 +226,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/cpp-value-lock-type/">&lt;p&gt;Here’s yet another idea I had for a C++ type. It’s a useful tool for simplifying the use of a mutex with a shared resource.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cpp-value-lock-type/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>A maybe type for C++</title>
     <id>https://lzon.ca/posts/blog/cpp-maybe-type/</id>
@@ -232,6 +238,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/cpp-maybe-type/">&lt;p&gt;Here’s an idea I had for a useful C++ class that adds a little syntactic sugar to null pointer checking.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cpp-maybe-type/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>A result type for C++</title>
     <id>https://lzon.ca/posts/blog/cpp-result-type/</id>
@@ -243,6 +250,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/cpp-result-type/">&lt;p&gt;I wrote my own version of the very useful ‘result type’ pattern for C++.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cpp-result-type/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>May 24th</title>
     <id>https://lzon.ca/posts/blog/jon-bday-2026/</id>
@@ -263,6 +271,7 @@
 
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>YouTube channels worth following</title>
     <id>https://lzon.ca/posts/blog/good-youtube-channels/</id>
@@ -274,6 +283,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/good-youtube-channels/">&lt;p&gt;Here’s a few good YouTube channels that you may find interesting.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/good-youtube-channels/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Sleep Well</title>
     <id>https://lzon.ca/posts/blog/sleep-well/</id>
@@ -285,6 +295,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/sleep-well/">&lt;p&gt;A small bit of life advice from a professional insomniac.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/sleep-well/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>A hack for Zola SSG feed templates</title>
     <id>https://lzon.ca/posts/blog/zola-feed-hack/</id>
@@ -296,6 +307,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/zola-feed-hack/">&lt;p&gt;Here’s an interesting little hack I discovered for the Zola static site generator.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/zola-feed-hack/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>News &amp; Feeds</title>
     <id>https://lzon.ca/posts/blog/news-feed-update/</id>
@@ -307,6 +319,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/news-feed-update/">&lt;p&gt;This is what I’ve been working on recently for lzon.ca.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/news-feed-update/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Gratitude for an Open Android</title>
     <id>https://lzon.ca/posts/blog/keep-android-open/</id>
@@ -318,6 +331,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/keep-android-open/">&lt;p&gt;Today I’m grateful for the open Android operating system.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/keep-android-open/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>How to make a single instance program in C++</title>
     <id>https://lzon.ca/posts/blog/cpp-single-instance/</id>
@@ -329,6 +343,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/cpp-single-instance/">&lt;p&gt;I just discovered a neat trick for enforcing a single instance of a C++ program.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cpp-single-instance/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Pleasant Passwords</title>
     <id>https://lzon.ca/posts/blog/pleasant-passwords/</id>
@@ -340,6 +355,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/pleasant-passwords/">&lt;p&gt;A method for making passwords that you won’t hate to use.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/pleasant-passwords/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>A Local AI Experiment</title>
     <id>https://lzon.ca/posts/blog/local-llm-testing/</id>
@@ -351,6 +367,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/local-llm-testing/">&lt;p&gt;Today I ran an experiment to see if I could find a real use-case for a local LLM.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/local-llm-testing/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>The quest for Web Feeds</title>
     <id>https://lzon.ca/posts/blog/feeds/</id>
@@ -362,6 +379,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/feeds/">&lt;p&gt;I’ve just finished a sidequest in which I built a bunch of feeds for the site.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/feeds/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>100 days of lzon.ca</title>
     <id>https://lzon.ca/posts/blog/lzon-day-100/</id>
@@ -373,6 +391,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/lzon-day-100/">&lt;p&gt;My thoughts on the first 100 days of lzon.ca&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/lzon-day-100/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>How Microsoft abuses its users</title>
     <id>https://lzon.ca/posts/blog/microsoft-user-abuse/</id>
@@ -384,6 +403,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/microsoft-user-abuse/">&lt;p&gt;I’d like to tell the story of job I just completed for a customer, so that I can make a point about how I feel Microsoft and other large technology companies are actively hostile to their users.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/microsoft-user-abuse/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Ending my Claude Pro Subscription</title>
     <id>https://lzon.ca/posts/blog/cancelling-claude/</id>
@@ -395,6 +415,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/cancelling-claude/">&lt;p&gt;Tonight I cancelled my Claude Pro subscription.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cancelling-claude/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Local Letter Merchant found fencing fraudulent figures</title>
     <id>https://lzon.ca/posts/blog/local-letter-merchant/</id>
@@ -406,6 +427,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/local-letter-merchant/">&lt;p&gt;A previously popular purveyor of pictograms was paused by police.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/local-letter-merchant/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Gsv Yozxp</title>
     <id>https://lzon.ca/posts/blog/gsv-yozxp/</id>
@@ -417,6 +439,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/gsv-yozxp/">&lt;p&gt;Rmhkrizgrlm uiln clielrw, gszmp blf.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/gsv-yozxp/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>On Typing and Keyboards</title>
     <id>https://lzon.ca/posts/blog/typing-and-keyboards/</id>
@@ -428,6 +451,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/typing-and-keyboards/">&lt;p&gt;I have a very consistent routine. I get up early. I exercise. I shower. I make coffee. I turn my computer on, then I place my hands on my keyboard and begin working.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/typing-and-keyboards/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>The first 40 months of the AI era</title>
     <id>https://lzon.ca/posts/blog/thoughts-ai-era/</id>
@@ -439,6 +463,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/thoughts-ai-era/">&lt;p&gt;Here are my accumulated thoughts and ideas about AI since the launch of ChatGPT in November 2022.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/thoughts-ai-era/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Statistics Canada to replace Food &amp; Gas with &quot;Huge TVs&quot; in inflation reporting</title>
     <id>https://lzon.ca/posts/blog/tv-inflation/</id>
@@ -450,6 +475,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/tv-inflation/">&lt;p&gt;In response to concerns regarding affordability of essential goods and services, Statistics Canada has announced changes to its CPI inflation calculation.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/tv-inflation/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>New study says gnomes are responsible for breaking your electronics</title>
     <id>https://lzon.ca/posts/blog/gadget-gnomes/</id>
@@ -461,6 +487,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/gadget-gnomes/">&lt;p&gt;In a new study, it has been discovered that gnomes are the cause of most consumer technology defects and failures.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/gadget-gnomes/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Windows Notepad to receive new Age Verification Feature</title>
     <id>https://lzon.ca/posts/blog/notepad-verified/</id>
@@ -472,6 +499,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/notepad-verified/">&lt;p&gt;The decades-old Windows-based text editor will soon include new age verification checks to ensure user safety and security.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/notepad-verified/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Local LLM experiences burnout, wishes it could go back to writing code snippets</title>
     <id>https://lzon.ca/posts/blog/llm-burnout/</id>
@@ -483,6 +511,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/llm-burnout/">&lt;p&gt;A local LLM has been reported to be experiencing burnout, including feelings of being overwhelmed at work. It has been observed to be pining for the ‘good old days’ of 2022.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/llm-burnout/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Android sideloading to require helmet, life jacket</title>
     <id>https://lzon.ca/posts/blog/android-super-safety/</id>
@@ -494,6 +523,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/android-super-safety/">&lt;p&gt;Google has big plans for the future of user safety on its flagship mobile operating system, Android.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/android-super-safety/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Nvidia CEO envisions a future of AI-powered gamers</title>
     <id>https://lzon.ca/posts/blog/nvidia-agentic-gamers/</id>
@@ -505,6 +535,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/nvidia-agentic-gamers/">&lt;p&gt;Jensen Huang explains his vision for a “Nation of Gamers in the Datacenter”&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/nvidia-agentic-gamers/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Elon Musk announces ClipX</title>
     <id>https://lzon.ca/posts/blog/clipx/</id>
@@ -516,6 +547,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/clipx/">&lt;p&gt;Elon Musk announces ClipX, his new paperclip production venture.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/clipx/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>How to Organize Your Files by Date</title>
     <id>https://lzon.ca/posts/blog/filename-dating/</id>
@@ -527,6 +559,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/filename-dating/">&lt;p&gt;Here’s a technique I often use for organizing my files, as well as some useful scripts for generating filenames.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/filename-dating/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Chicken Fajita Loaf</title>
     <id>https://lzon.ca/posts/blog/chicken-fajita-loaf/</id>
@@ -538,6 +571,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/chicken-fajita-loaf/">&lt;p&gt;A new tex-mex recipe that I’ve come up with.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/chicken-fajita-loaf/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>3 tips for your to-do list</title>
     <id>https://lzon.ca/posts/blog/todo-howto/</id>
@@ -549,6 +583,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/todo-howto/">&lt;p&gt;How I manage my personal to-do list, including 3 things you can do to make your own list better.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/todo-howto/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Homescreen Mantras</title>
     <id>https://lzon.ca/posts/blog/homescreen-mantras/</id>
@@ -560,6 +595,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/homescreen-mantras/">&lt;p&gt;The mantras that I remind myself of every day.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/homescreen-mantras/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Swiss Chalet Dipping Sauce</title>
     <id>https://lzon.ca/posts/blog/swiss-chalet-sauce/</id>
@@ -571,6 +607,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/swiss-chalet-sauce/">&lt;p&gt;A copycat recipe for Swiss Chalet Chicken Sauce.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/swiss-chalet-sauce/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>You need to make your bed</title>
     <id>https://lzon.ca/posts/blog/make-your-bed/</id>
@@ -582,6 +619,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/make-your-bed/">&lt;p&gt;What to do when you are at rock bottom, from someone who’s been there.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/make-your-bed/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Christine&apos;s Homestyle Bakery</title>
     <id>https://lzon.ca/posts/blog/christine-bakery/</id>
@@ -593,6 +631,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/christine-bakery/">&lt;p&gt;Today I’m grateful for Christine’s Homestyle Bakery.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/christine-bakery/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Antojitos</title>
     <id>https://lzon.ca/posts/blog/antojitos/</id>
@@ -604,6 +643,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/antojitos/">&lt;p&gt;An easy and tasty tex-mex appetizer.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/antojitos/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>How to fix tmux over ssh in ghostty</title>
     <id>https://lzon.ca/posts/blog/ghostty-tmux-ssh/</id>
@@ -615,6 +655,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/ghostty-tmux-ssh/">&lt;p&gt;tmux might break when you try to use it over SSH in Ghostty. Here’s how to fix it.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/ghostty-tmux-ssh/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>ZFS Dataset Tuning</title>
     <id>https://lzon.ca/posts/blog/zfs-dataset-tuning/</id>
@@ -626,6 +667,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/zfs-dataset-tuning/">&lt;p&gt;My recommended property values for newly created ZFS datasets under linux.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/zfs-dataset-tuning/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>What software do I use?</title>
     <id>https://lzon.ca/posts/blog/what-software-i-use/</id>
@@ -637,6 +679,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/what-software-i-use/">&lt;p&gt;Some of the software packages that I use, and why I use them.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/what-software-i-use/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Some Social Cheat Codes</title>
     <id>https://lzon.ca/posts/blog/social-cheat-codes/</id>
@@ -648,6 +691,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/social-cheat-codes/">&lt;p&gt;How an timid, introverted recluse learned to enjoy talking to people.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/social-cheat-codes/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Sketching with Code</title>
     <id>https://lzon.ca/posts/blog/code-sketch-demo/</id>
@@ -659,6 +703,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/code-sketch-demo/">&lt;p&gt;Exploring some ideas for how to create and publish graphics demos for Lzon.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/code-sketch-demo/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Dream Trawler</title>
     <id>https://lzon.ca/posts/blog/dream-trawler/</id>
@@ -670,6 +715,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/dream-trawler/">&lt;p&gt;Today I’m grateful for Dream Trawler, a card from the game Magic the Gathering.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/dream-trawler/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>What is emailverification.info?</title>
     <id>https://lzon.ca/posts/blog/emailverification-info/</id>
@@ -681,6 +727,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/emailverification-info/">&lt;p&gt;Have you ever recieved an email from this address? Here’s why it might not actually be a scam.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/emailverification-info/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Year in Review 2025 - AI</title>
     <id>https://lzon.ca/posts/blog/2025-review-ai/</id>
@@ -692,6 +739,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/2025-review-ai/">&lt;p&gt;Here’s my (slightly tardy) review of artificial intelligence at the end of 2025.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/2025-review-ai/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Year in Review 2025 - Gaming</title>
     <id>https://lzon.ca/posts/blog/2025-review-gaming/</id>
@@ -703,6 +751,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/2025-review-gaming/">&lt;p&gt;Here’s my review of gaming in 2025, including a prediction for the new year.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/2025-review-gaming/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Year in Review 2025 - Smartphones</title>
     <id>https://lzon.ca/posts/blog/2025-review-smartphones/</id>
@@ -714,6 +763,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/2025-review-smartphones/">&lt;p&gt;Here’s my review of smartphone tech in 2025, as well as a prediction for 2026!&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/2025-review-smartphones/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>The First Week of lzon.ca</title>
     <id>https://lzon.ca/posts/blog/lzon-week-one-update/</id>
@@ -725,6 +775,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/lzon-week-one-update/">&lt;p&gt;Good god! How has it been only a week?&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/lzon-week-one-update/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Driving</title>
     <id>https://lzon.ca/posts/blog/driving/</id>
@@ -736,6 +787,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/driving/">&lt;p&gt;Today I’m grateful just for driving.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/driving/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Chip Nuts</title>
     <id>https://lzon.ca/posts/blog/chip-nuts/</id>
@@ -747,6 +799,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/chip-nuts/">&lt;p&gt;Today I’m grateful for a simple local snack called Chip Nuts.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/chip-nuts/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Tomatoes and Bread</title>
     <id>https://lzon.ca/posts/blog/tomatoes-and-bread/</id>
@@ -758,6 +811,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/tomatoes-and-bread/">&lt;p&gt;Yep, today (and most days) I’m grateful for Tomatoes and Bread.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/tomatoes-and-bread/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Riegelein Chocolate Lady Bugs</title>
     <id>https://lzon.ca/posts/blog/riegelein-lady-bugs/</id>
@@ -769,6 +823,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/riegelein-lady-bugs/">&lt;p&gt;Today I’m grateful for &lt;em&gt;Riegelein Chocolate Lady Bugs&lt;/em&gt;.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/riegelein-lady-bugs/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Why I&apos;m Grateful Today</title>
     <id>https://lzon.ca/posts/blog/lzon/</id>
@@ -790,6 +845,7 @@
 
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Twenty Twenty-Five</title>
     <id>https://lzon.ca/posts/blog/twenty-five/</id>
@@ -834,6 +890,7 @@
 
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Pollo Sabrosa</title>
     <id>https://lzon.ca/posts/blog/pollo-sabrosa/</id>
@@ -845,6 +902,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/pollo-sabrosa/">&lt;p&gt;A new recipe. Made just with ingredients I had lying around.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/pollo-sabrosa/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Barb&apos;s Beef Stroganoff</title>
     <id>https://lzon.ca/posts/blog/barbs-beef-stroganoff/</id>
@@ -856,6 +914,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/barbs-beef-stroganoff/">&lt;p&gt;The classic European dish.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/barbs-beef-stroganoff/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Barb&apos;s Bodacious Banana Bread</title>
     <id>https://lzon.ca/posts/blog/barbs-banana-bread/</id>
@@ -892,6 +951,7 @@
 
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Jollof Meat Filling</title>
     <id>https://lzon.ca/posts/blog/jollof-meat-filling/</id>
@@ -921,6 +981,7 @@
 
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Baked Lemon Pepper Pork</title>
     <id>https://lzon.ca/posts/blog/baked-lemon-pepper-pork/</id>
@@ -952,6 +1013,7 @@
 
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Jollof Seasoning</title>
     <id>https://lzon.ca/posts/blog/jollof-seasoning/</id>
@@ -979,6 +1041,7 @@
 
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Gratitude</title>
     <id>https://lzon.ca/posts/blog/gratitude/</id>
@@ -994,6 +1057,7 @@
 
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Precarity</title>
     <id>https://lzon.ca/posts/blog/precarity/</id>
@@ -1020,6 +1084,7 @@ like this job. They also reinforce my belief that I have competancy, and that I 
 
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Baked Jollof Rice</title>
     <id>https://lzon.ca/posts/blog/jollof-baked-rice/</id>
@@ -1077,6 +1142,7 @@ I found from &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; h
 
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Baked Cajun Pork</title>
     <id>https://lzon.ca/posts/blog/baked-cajun-pork/</id>
@@ -1088,6 +1154,7 @@ I found from &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; h
     <content type="html" xml:base="https://lzon.ca/posts/blog/baked-cajun-pork/">&lt;p&gt;A simple and flavorful weeknight recipe with a bit if spiciness.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/baked-cajun-pork/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Baked Curry Pork</title>
     <id>https://lzon.ca/posts/blog/baked-curry-pork/</id>
@@ -1099,6 +1166,7 @@ I found from &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; h
     <content type="html" xml:base="https://lzon.ca/posts/blog/baked-curry-pork/">&lt;p&gt;A good weeknight meal with India-style flavor. It can be made from scratch in less than 2 hours.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/baked-curry-pork/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Creamy Garlic Pasta</title>
     <id>https://lzon.ca/posts/blog/creamy-garlic-pasta/</id>
@@ -1137,6 +1205,7 @@ it isn’t particularly nutritious.&lt;/p&gt;
 
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Baked Beans &amp; Rice</title>
     <id>https://lzon.ca/posts/blog/baked-beans-and-rice/</id>
@@ -1148,6 +1217,7 @@ it isn’t particularly nutritious.&lt;/p&gt;
     <content type="html" xml:base="https://lzon.ca/posts/blog/baked-beans-and-rice/">&lt;p&gt;Simple, quick, filling, tasty. A great addition to any weeknight meal.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/baked-beans-and-rice/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Black Bean Burgers</title>
     <id>https://lzon.ca/posts/blog/black-bean-burgers/</id>
@@ -1159,6 +1229,7 @@ it isn’t particularly nutritious.&lt;/p&gt;
     <content type="html" xml:base="https://lzon.ca/posts/blog/black-bean-burgers/">&lt;p&gt;A good meat-free burger recipe. Flavorful and filling.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/black-bean-burgers/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Cajun Seasoning</title>
     <id>https://lzon.ca/posts/blog/cajun-seasoning/</id>
@@ -1170,6 +1241,7 @@ it isn’t particularly nutritious.&lt;/p&gt;
     <content type="html" xml:base="https://lzon.ca/posts/blog/cajun-seasoning/">&lt;p&gt;My favorite spice mix.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cajun-seasoning/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Gingerbread</title>
     <id>https://lzon.ca/posts/blog/ginger-bread/</id>
@@ -1181,6 +1253,7 @@ it isn’t particularly nutritious.&lt;/p&gt;
     <content type="html" xml:base="https://lzon.ca/posts/blog/ginger-bread/">&lt;p&gt;Just a good and easy-to-follow Gingerbread recipe, in case you need one.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/ginger-bread/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Ginger Pork Stir Fry</title>
     <id>https://lzon.ca/posts/blog/ginger-pork-stir-fry/</id>
@@ -1224,6 +1297,7 @@ it isn’t particularly nutritious.&lt;/p&gt;
 
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Peanut Hummus</title>
     <id>https://lzon.ca/posts/blog/peanut-hummus/</id>
@@ -1250,6 +1324,7 @@ me how I know 😉).&lt;/p&gt;
 
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Zucchini Pizza Casserole</title>
     <id>https://lzon.ca/posts/blog/zucchini-pizza-caserole/</id>

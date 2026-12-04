@@ -36,6 +36,7 @@
   
     
   
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>George Renninger, the 19th century confectioner is regarded as the original creator of Candy Corn.</title>
     <id>https://lzon.ca/posts/trivia/9</id>

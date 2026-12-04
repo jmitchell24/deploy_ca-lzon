@@ -23,16 +23,8 @@
       
         
       
-      <item>
-          <title>Twenty Twenty Six</title>
-          <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
-          <author>Lzon</author>
-          <link>https://lzon.ca/posts/blog/000097-my-title/</link>
-          <guid isPermaLink="false">https://lzon.ca/posts/blog/000097-my-title/</guid>
-          <category domain="https://lzon.ca/posts/blog/">Blog</category>
-          <description xml:base="https://lzon.ca/posts/blog/000097-my-title/">&lt;p&gt;Another year that was a year.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/000097-my-title/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
-</description>
-      </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>My next mini-game</title>
           <pubDate>Sat, 28 Nov 2026 12:00:00 +0000</pubDate>
@@ -43,6 +35,7 @@
           <description xml:base="https://lzon.ca/posts/blog/000096-quote-typing-game/">&lt;p&gt;Here’s a preview for my new typing mini-game.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/000096-quote-typing-game/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Not-so-trivial Trivia</title>
           <pubDate>Thu, 19 Nov 2026 12:00:00 +0000</pubDate>
@@ -53,6 +46,7 @@
           <description xml:base="https://lzon.ca/posts/blog/000095-trivial-trivia/">&lt;p&gt;Here’s a preview for my next trivia post. This was supposed to be simple and quick, but it has become something much larger than I ever anticipated.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/000095-trivial-trivia/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Algoma docs and website</title>
           <pubDate>Sat, 26 Sep 2026 12:00:00 +0000</pubDate>
@@ -63,6 +57,7 @@
           <description xml:base="https://lzon.ca/posts/blog/algoma-docs/">&lt;p&gt;A small update for my latest project.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/algoma-docs/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Concerning Hobbits</title>
           <pubDate>Tue, 22 Sep 2026 12:00:00 +0000</pubDate>
@@ -73,6 +68,7 @@
           <description xml:base="https://lzon.ca/posts/blog/tolkien/">&lt;p&gt;Today is September 22, and on this day in the year 2968 of the Third Age Frodo Baggins was born.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/tolkien/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Just look at the Time</title>
           <pubDate>Mon, 14 Sep 2026 12:00:00 +0000</pubDate>
@@ -83,6 +79,7 @@
           <description xml:base="https://lzon.ca/posts/blog/visual-time/">&lt;p&gt;A small web app that puts into perspective the major events of modern history.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/visual-time/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Trump renames Canadian Geese to American Geese</title>
           <pubDate>Sun, 30 Aug 2026 12:00:00 +0000</pubDate>
@@ -93,6 +90,7 @@
           <description xml:base="https://lzon.ca/posts/blog/trump-geese/">&lt;p&gt;Polls suggest widespread support from Canadians.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/trump-geese/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Introducing Algoma Mako</title>
           <pubDate>Sat, 29 Aug 2026 12:00:00 +0000</pubDate>
@@ -103,6 +101,7 @@
           <description xml:base="https://lzon.ca/posts/blog/mako-intro/">&lt;p&gt;This is the Mako Runtime, a part of the Algoma Project.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/mako-intro/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Gsv Sfnzm Kzig</title>
           <pubDate>Mon, 10 Aug 2026 12:00:00 +0000</pubDate>
@@ -122,6 +121,7 @@
 
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Why I&apos;m skipping the Steam Frame</title>
           <pubDate>Tue, 04 Aug 2026 12:00:00 +0000</pubDate>
@@ -132,6 +132,7 @@
           <description xml:base="https://lzon.ca/posts/blog/no-steam-frame/">&lt;p&gt;If you have been waiting since last year for the launch of the Steam Frame I would suggest that you consider just moving on.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/no-steam-frame/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>What if useful AI is a fantasy?</title>
           <pubDate>Tue, 28 Jul 2026 12:00:00 +0000</pubDate>
@@ -142,6 +143,7 @@
           <description xml:base="https://lzon.ca/posts/blog/llm-fantasy/">&lt;p&gt;I tried to use AI in my work, but was it actually useful?&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/llm-fantasy/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Anonymous Functions</title>
           <pubDate>Mon, 20 Jul 2026 12:00:00 +0000</pubDate>
@@ -152,6 +154,7 @@
           <description xml:base="https://lzon.ca/posts/blog/anonymous-functions/">&lt;p&gt;Today I implemented anonymous functions for Alogma. It was shockingly easy, and here’s how I did it.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/anonymous-functions/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>The Algoma Programming Language</title>
           <pubDate>Mon, 13 Jul 2026 12:00:00 +0000</pubDate>
@@ -162,6 +165,7 @@
           <description xml:base="https://lzon.ca/posts/blog/algoma-intro/">&lt;p&gt;Here’s the big project that I’ve been working on for the past few months.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/algoma-intro/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>How C++20 improved the for-loop syntax</title>
           <pubDate>Sat, 11 Jul 2026 12:00:00 +0000</pubDate>
@@ -172,6 +176,7 @@
           <description xml:base="https://lzon.ca/posts/blog/cpp-for-range-init/">&lt;p&gt;Here’s a small piece of syntactic sugar from C++20.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cpp-for-range-init/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Youtube and Algorithmic Feeds</title>
           <pubDate>Tue, 30 Jun 2026 12:00:00 +0000</pubDate>
@@ -182,6 +187,7 @@
           <description xml:base="https://lzon.ca/posts/blog/youtube-algorithm/">&lt;p&gt;Why modern Youtube is offensive, and how you can improve your experience of the site.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/youtube-algorithm/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>A value_lock type for C++</title>
           <pubDate>Thu, 25 Jun 2026 12:00:00 +0000</pubDate>
@@ -192,6 +198,7 @@
           <description xml:base="https://lzon.ca/posts/blog/cpp-value-lock-type/">&lt;p&gt;Here’s yet another idea I had for a C++ type. It’s a useful tool for simplifying the use of a mutex with a shared resource.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cpp-value-lock-type/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>A maybe type for C++</title>
           <pubDate>Thu, 18 Jun 2026 12:00:00 +0000</pubDate>
@@ -202,6 +209,7 @@
           <description xml:base="https://lzon.ca/posts/blog/cpp-maybe-type/">&lt;p&gt;Here’s an idea I had for a useful C++ class that adds a little syntactic sugar to null pointer checking.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cpp-maybe-type/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>A result type for C++</title>
           <pubDate>Mon, 01 Jun 2026 12:00:00 +0000</pubDate>
@@ -212,6 +220,7 @@
           <description xml:base="https://lzon.ca/posts/blog/cpp-result-type/">&lt;p&gt;I wrote my own version of the very useful ‘result type’ pattern for C++.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cpp-result-type/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>May 24th</title>
           <pubDate>Sun, 24 May 2026 12:00:00 +0000</pubDate>
@@ -231,6 +240,7 @@
 
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>YouTube channels worth following</title>
           <pubDate>Sun, 17 May 2026 12:00:00 +0000</pubDate>
@@ -241,6 +251,7 @@
           <description xml:base="https://lzon.ca/posts/blog/good-youtube-channels/">&lt;p&gt;Here’s a few good YouTube channels that you may find interesting.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/good-youtube-channels/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Sleep Well</title>
           <pubDate>Sun, 17 May 2026 12:00:00 +0000</pubDate>
@@ -251,6 +262,7 @@
           <description xml:base="https://lzon.ca/posts/blog/sleep-well/">&lt;p&gt;A small bit of life advice from a professional insomniac.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/sleep-well/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>A hack for Zola SSG feed templates</title>
           <pubDate>Wed, 13 May 2026 12:00:00 +0000</pubDate>
@@ -261,6 +273,7 @@
           <description xml:base="https://lzon.ca/posts/blog/zola-feed-hack/">&lt;p&gt;Here’s an interesting little hack I discovered for the Zola static site generator.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/zola-feed-hack/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>News &amp; Feeds</title>
           <pubDate>Sun, 10 May 2026 12:00:00 +0000</pubDate>
@@ -271,6 +284,7 @@
           <description xml:base="https://lzon.ca/posts/blog/news-feed-update/">&lt;p&gt;This is what I’ve been working on recently for lzon.ca.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/news-feed-update/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Gratitude for an Open Android</title>
           <pubDate>Sun, 03 May 2026 12:00:00 +0000</pubDate>
@@ -281,6 +295,7 @@
           <description xml:base="https://lzon.ca/posts/blog/keep-android-open/">&lt;p&gt;Today I’m grateful for the open Android operating system.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/keep-android-open/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>How to make a single instance program in C++</title>
           <pubDate>Sat, 02 May 2026 12:00:00 +0000</pubDate>
@@ -291,6 +306,7 @@
           <description xml:base="https://lzon.ca/posts/blog/cpp-single-instance/">&lt;p&gt;I just discovered a neat trick for enforcing a single instance of a C++ program.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cpp-single-instance/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Pleasant Passwords</title>
           <pubDate>Tue, 28 Apr 2026 12:00:00 +0000</pubDate>
@@ -301,6 +317,7 @@
           <description xml:base="https://lzon.ca/posts/blog/pleasant-passwords/">&lt;p&gt;A method for making passwords that you won’t hate to use.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/pleasant-passwords/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>A Local AI Experiment</title>
           <pubDate>Tue, 21 Apr 2026 12:00:00 +0000</pubDate>
@@ -311,6 +328,7 @@
           <description xml:base="https://lzon.ca/posts/blog/local-llm-testing/">&lt;p&gt;Today I ran an experiment to see if I could find a real use-case for a local LLM.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/local-llm-testing/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>The quest for Web Feeds</title>
           <pubDate>Sat, 18 Apr 2026 12:00:00 +0000</pubDate>
@@ -321,6 +339,7 @@
           <description xml:base="https://lzon.ca/posts/blog/feeds/">&lt;p&gt;I’ve just finished a sidequest in which I built a bunch of feeds for the site.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/feeds/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>100 days of lzon.ca</title>
           <pubDate>Tue, 14 Apr 2026 12:00:00 +0000</pubDate>
@@ -331,6 +350,7 @@
           <description xml:base="https://lzon.ca/posts/blog/lzon-day-100/">&lt;p&gt;My thoughts on the first 100 days of lzon.ca&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/lzon-day-100/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>How Microsoft abuses its users</title>
           <pubDate>Thu, 09 Apr 2026 12:00:00 +0000</pubDate>
@@ -341,6 +361,7 @@
           <description xml:base="https://lzon.ca/posts/blog/microsoft-user-abuse/">&lt;p&gt;I’d like to tell the story of job I just completed for a customer, so that I can make a point about how I feel Microsoft and other large technology companies are actively hostile to their users.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/microsoft-user-abuse/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Ending my Claude Pro Subscription</title>
           <pubDate>Sun, 05 Apr 2026 12:00:00 +0000</pubDate>
@@ -351,6 +372,7 @@
           <description xml:base="https://lzon.ca/posts/blog/cancelling-claude/">&lt;p&gt;Tonight I cancelled my Claude Pro subscription.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cancelling-claude/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Local Letter Merchant found fencing fraudulent figures</title>
           <pubDate>Thu, 02 Apr 2026 12:00:00 +0000</pubDate>
@@ -361,6 +383,7 @@
           <description xml:base="https://lzon.ca/posts/blog/local-letter-merchant/">&lt;p&gt;A previously popular purveyor of pictograms was paused by police.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/local-letter-merchant/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Gsv Yozxp</title>
           <pubDate>Tue, 31 Mar 2026 12:00:00 +0000</pubDate>
@@ -371,6 +394,7 @@
           <description xml:base="https://lzon.ca/posts/blog/gsv-yozxp/">&lt;p&gt;Rmhkrizgrlm uiln clielrw, gszmp blf.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/gsv-yozxp/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>On Typing and Keyboards</title>
           <pubDate>Sun, 29 Mar 2026 12:00:00 +0000</pubDate>
@@ -381,6 +405,7 @@
           <description xml:base="https://lzon.ca/posts/blog/typing-and-keyboards/">&lt;p&gt;I have a very consistent routine. I get up early. I exercise. I shower. I make coffee. I turn my computer on, then I place my hands on my keyboard and begin working.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/typing-and-keyboards/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>The first 40 months of the AI era</title>
           <pubDate>Sat, 28 Mar 2026 12:00:00 +0000</pubDate>
@@ -391,6 +416,7 @@
           <description xml:base="https://lzon.ca/posts/blog/thoughts-ai-era/">&lt;p&gt;Here are my accumulated thoughts and ideas about AI since the launch of ChatGPT in November 2022.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/thoughts-ai-era/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Statistics Canada to replace Food &amp; Gas with &quot;Huge TVs&quot; in inflation reporting</title>
           <pubDate>Fri, 27 Mar 2026 12:00:00 +0000</pubDate>
@@ -401,6 +427,7 @@
           <description xml:base="https://lzon.ca/posts/blog/tv-inflation/">&lt;p&gt;In response to concerns regarding affordability of essential goods and services, Statistics Canada has announced changes to its CPI inflation calculation.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/tv-inflation/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>New study says gnomes are responsible for breaking your electronics</title>
           <pubDate>Thu, 26 Mar 2026 12:00:00 +0000</pubDate>
@@ -411,6 +438,7 @@
           <description xml:base="https://lzon.ca/posts/blog/gadget-gnomes/">&lt;p&gt;In a new study, it has been discovered that gnomes are the cause of most consumer technology defects and failures.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/gadget-gnomes/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Windows Notepad to receive new Age Verification Feature</title>
           <pubDate>Wed, 25 Mar 2026 12:00:00 +0000</pubDate>
@@ -421,6 +449,7 @@
           <description xml:base="https://lzon.ca/posts/blog/notepad-verified/">&lt;p&gt;The decades-old Windows-based text editor will soon include new age verification checks to ensure user safety and security.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/notepad-verified/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Local LLM experiences burnout, wishes it could go back to writing code snippets</title>
           <pubDate>Tue, 24 Mar 2026 12:00:00 +0000</pubDate>
@@ -431,6 +460,7 @@
           <description xml:base="https://lzon.ca/posts/blog/llm-burnout/">&lt;p&gt;A local LLM has been reported to be experiencing burnout, including feelings of being overwhelmed at work. It has been observed to be pining for the ‘good old days’ of 2022.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/llm-burnout/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Android sideloading to require helmet, life jacket</title>
           <pubDate>Sun, 22 Mar 2026 12:00:00 +0000</pubDate>
@@ -441,6 +471,7 @@
           <description xml:base="https://lzon.ca/posts/blog/android-super-safety/">&lt;p&gt;Google has big plans for the future of user safety on its flagship mobile operating system, Android.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/android-super-safety/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Nvidia CEO envisions a future of AI-powered gamers</title>
           <pubDate>Sat, 21 Mar 2026 12:00:00 +0000</pubDate>
@@ -451,6 +482,7 @@
           <description xml:base="https://lzon.ca/posts/blog/nvidia-agentic-gamers/">&lt;p&gt;Jensen Huang explains his vision for a “Nation of Gamers in the Datacenter”&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/nvidia-agentic-gamers/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Elon Musk announces ClipX</title>
           <pubDate>Fri, 20 Mar 2026 12:00:00 +0000</pubDate>
@@ -461,6 +493,7 @@
           <description xml:base="https://lzon.ca/posts/blog/clipx/">&lt;p&gt;Elon Musk announces ClipX, his new paperclip production venture.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/clipx/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>How to Organize Your Files by Date</title>
           <pubDate>Sun, 15 Mar 2026 12:00:00 +0000</pubDate>
@@ -471,6 +504,7 @@
           <description xml:base="https://lzon.ca/posts/blog/filename-dating/">&lt;p&gt;Here’s a technique I often use for organizing my files, as well as some useful scripts for generating filenames.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/filename-dating/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Chicken Fajita Loaf</title>
           <pubDate>Thu, 12 Mar 2026 12:00:00 +0000</pubDate>
@@ -481,6 +515,7 @@
           <description xml:base="https://lzon.ca/posts/blog/chicken-fajita-loaf/">&lt;p&gt;A new tex-mex recipe that I’ve come up with.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/chicken-fajita-loaf/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>3 tips for your to-do list</title>
           <pubDate>Sat, 21 Feb 2026 12:00:00 +0000</pubDate>
@@ -491,6 +526,7 @@
           <description xml:base="https://lzon.ca/posts/blog/todo-howto/">&lt;p&gt;How I manage my personal to-do list, including 3 things you can do to make your own list better.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/todo-howto/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Homescreen Mantras</title>
           <pubDate>Fri, 13 Feb 2026 12:00:00 +0000</pubDate>
@@ -501,6 +537,7 @@
           <description xml:base="https://lzon.ca/posts/blog/homescreen-mantras/">&lt;p&gt;The mantras that I remind myself of every day.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/homescreen-mantras/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Swiss Chalet Dipping Sauce</title>
           <pubDate>Mon, 09 Feb 2026 12:00:00 +0000</pubDate>
@@ -511,6 +548,7 @@
           <description xml:base="https://lzon.ca/posts/blog/swiss-chalet-sauce/">&lt;p&gt;A copycat recipe for Swiss Chalet Chicken Sauce.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/swiss-chalet-sauce/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>You need to make your bed</title>
           <pubDate>Tue, 03 Feb 2026 12:00:00 +0000</pubDate>
@@ -521,6 +559,7 @@
           <description xml:base="https://lzon.ca/posts/blog/make-your-bed/">&lt;p&gt;What to do when you are at rock bottom, from someone who’s been there.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/make-your-bed/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Christine&apos;s Homestyle Bakery</title>
           <pubDate>Thu, 29 Jan 2026 12:00:00 +0000</pubDate>
@@ -531,6 +570,7 @@
           <description xml:base="https://lzon.ca/posts/blog/christine-bakery/">&lt;p&gt;Today I’m grateful for Christine’s Homestyle Bakery.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/christine-bakery/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Antojitos</title>
           <pubDate>Wed, 28 Jan 2026 12:00:00 +0000</pubDate>
@@ -541,6 +581,7 @@
           <description xml:base="https://lzon.ca/posts/blog/antojitos/">&lt;p&gt;An easy and tasty tex-mex appetizer.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/antojitos/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>How to fix tmux over ssh in ghostty</title>
           <pubDate>Tue, 27 Jan 2026 12:00:00 +0000</pubDate>
@@ -551,6 +592,7 @@
           <description xml:base="https://lzon.ca/posts/blog/ghostty-tmux-ssh/">&lt;p&gt;tmux might break when you try to use it over SSH in Ghostty. Here’s how to fix it.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/ghostty-tmux-ssh/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>ZFS Dataset Tuning</title>
           <pubDate>Sat, 24 Jan 2026 12:00:00 +0000</pubDate>
@@ -561,6 +603,7 @@
           <description xml:base="https://lzon.ca/posts/blog/zfs-dataset-tuning/">&lt;p&gt;My recommended property values for newly created ZFS datasets under linux.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/zfs-dataset-tuning/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>What software do I use?</title>
           <pubDate>Sun, 18 Jan 2026 12:00:00 +0000</pubDate>
@@ -571,6 +614,7 @@
           <description xml:base="https://lzon.ca/posts/blog/what-software-i-use/">&lt;p&gt;Some of the software packages that I use, and why I use them.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/what-software-i-use/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Some Social Cheat Codes</title>
           <pubDate>Thu, 15 Jan 2026 12:00:00 +0000</pubDate>
@@ -581,6 +625,7 @@
           <description xml:base="https://lzon.ca/posts/blog/social-cheat-codes/">&lt;p&gt;How an timid, introverted recluse learned to enjoy talking to people.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/social-cheat-codes/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Sketching with Code</title>
           <pubDate>Fri, 09 Jan 2026 12:00:00 +0000</pubDate>
@@ -591,6 +636,7 @@
           <description xml:base="https://lzon.ca/posts/blog/code-sketch-demo/">&lt;p&gt;Exploring some ideas for how to create and publish graphics demos for Lzon.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/code-sketch-demo/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Dream Trawler</title>
           <pubDate>Wed, 07 Jan 2026 12:00:00 +0000</pubDate>
@@ -601,6 +647,7 @@
           <description xml:base="https://lzon.ca/posts/blog/dream-trawler/">&lt;p&gt;Today I’m grateful for Dream Trawler, a card from the game Magic the Gathering.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/dream-trawler/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>What is emailverification.info?</title>
           <pubDate>Mon, 05 Jan 2026 12:00:00 +0000</pubDate>
@@ -611,6 +658,7 @@
           <description xml:base="https://lzon.ca/posts/blog/emailverification-info/">&lt;p&gt;Have you ever recieved an email from this address? Here’s why it might not actually be a scam.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/emailverification-info/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Year in Review 2025 - AI</title>
           <pubDate>Fri, 02 Jan 2026 12:00:00 +0000</pubDate>
@@ -621,6 +669,7 @@
           <description xml:base="https://lzon.ca/posts/blog/2025-review-ai/">&lt;p&gt;Here’s my (slightly tardy) review of artificial intelligence at the end of 2025.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/2025-review-ai/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Year in Review 2025 - Gaming</title>
           <pubDate>Thu, 01 Jan 2026 12:00:00 +0000</pubDate>
@@ -631,6 +680,7 @@
           <description xml:base="https://lzon.ca/posts/blog/2025-review-gaming/">&lt;p&gt;Here’s my review of gaming in 2025, including a prediction for the new year.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/2025-review-gaming/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Year in Review 2025 - Smartphones</title>
           <pubDate>Wed, 31 Dec 2025 12:00:00 +0000</pubDate>
@@ -641,6 +691,7 @@
           <description xml:base="https://lzon.ca/posts/blog/2025-review-smartphones/">&lt;p&gt;Here’s my review of smartphone tech in 2025, as well as a prediction for 2026!&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/2025-review-smartphones/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>The First Week of lzon.ca</title>
           <pubDate>Sun, 28 Dec 2025 12:00:00 +0000</pubDate>
@@ -651,6 +702,7 @@
           <description xml:base="https://lzon.ca/posts/blog/lzon-week-one-update/">&lt;p&gt;Good god! How has it been only a week?&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/lzon-week-one-update/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Driving</title>
           <pubDate>Sat, 27 Dec 2025 12:00:00 +0000</pubDate>
@@ -661,6 +713,7 @@
           <description xml:base="https://lzon.ca/posts/blog/driving/">&lt;p&gt;Today I’m grateful just for driving.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/driving/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Chip Nuts</title>
           <pubDate>Fri, 26 Dec 2025 12:00:00 +0000</pubDate>
@@ -671,6 +724,7 @@
           <description xml:base="https://lzon.ca/posts/blog/chip-nuts/">&lt;p&gt;Today I’m grateful for a simple local snack called Chip Nuts.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/chip-nuts/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Tomatoes and Bread</title>
           <pubDate>Thu, 25 Dec 2025 12:00:00 +0000</pubDate>
@@ -681,6 +735,7 @@
           <description xml:base="https://lzon.ca/posts/blog/tomatoes-and-bread/">&lt;p&gt;Yep, today (and most days) I’m grateful for Tomatoes and Bread.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/tomatoes-and-bread/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Riegelein Chocolate Lady Bugs</title>
           <pubDate>Wed, 24 Dec 2025 12:00:00 +0000</pubDate>
@@ -691,6 +746,7 @@
           <description xml:base="https://lzon.ca/posts/blog/riegelein-lady-bugs/">&lt;p&gt;Today I’m grateful for &lt;em&gt;Riegelein Chocolate Lady Bugs&lt;/em&gt;.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/riegelein-lady-bugs/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Why I&apos;m Grateful Today</title>
           <pubDate>Tue, 23 Dec 2025 12:00:00 +0000</pubDate>
@@ -711,6 +767,7 @@
 
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Twenty Twenty-Five</title>
           <pubDate>Mon, 24 Nov 2025 12:00:00 +0000</pubDate>
@@ -754,6 +811,7 @@
 
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Pollo Sabrosa</title>
           <pubDate>Sun, 18 May 2025 12:00:00 +0000</pubDate>
@@ -764,6 +822,7 @@
           <description xml:base="https://lzon.ca/posts/blog/pollo-sabrosa/">&lt;p&gt;A new recipe. Made just with ingredients I had lying around.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/pollo-sabrosa/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Barb&apos;s Beef Stroganoff</title>
           <pubDate>Sat, 19 Apr 2025 12:00:00 +0000</pubDate>
@@ -774,6 +833,7 @@
           <description xml:base="https://lzon.ca/posts/blog/barbs-beef-stroganoff/">&lt;p&gt;The classic European dish.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/barbs-beef-stroganoff/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Barb&apos;s Bodacious Banana Bread</title>
           <pubDate>Wed, 26 Mar 2025 12:00:00 +0000</pubDate>
@@ -809,6 +869,7 @@
 
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Jollof Meat Filling</title>
           <pubDate>Wed, 19 Mar 2025 12:00:00 +0000</pubDate>
@@ -837,6 +898,7 @@
 
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Baked Lemon Pepper Pork</title>
           <pubDate>Mon, 17 Mar 2025 12:00:00 +0000</pubDate>
@@ -867,6 +929,7 @@
 
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Jollof Seasoning</title>
           <pubDate>Mon, 17 Mar 2025 12:00:00 +0000</pubDate>
@@ -893,6 +956,7 @@
 
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Gratitude</title>
           <pubDate>Fri, 17 Jan 2025 12:00:00 +0000</pubDate>
@@ -907,6 +971,7 @@
 
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Precarity</title>
           <pubDate>Wed, 18 Dec 2024 12:00:00 +0000</pubDate>
@@ -932,6 +997,7 @@ like this job. They also reinforce my belief that I have competancy, and that I 
 
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Baked Jollof Rice</title>
           <pubDate>Sun, 22 Sep 2024 12:00:00 +0000</pubDate>
@@ -988,6 +1054,7 @@ I found from &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; h
 
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Baked Cajun Pork</title>
           <pubDate>Sun, 08 Sep 2024 12:00:00 +0000</pubDate>
@@ -998,6 +1065,7 @@ I found from &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; h
           <description xml:base="https://lzon.ca/posts/blog/baked-cajun-pork/">&lt;p&gt;A simple and flavorful weeknight recipe with a bit if spiciness.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/baked-cajun-pork/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Baked Curry Pork</title>
           <pubDate>Sun, 08 Sep 2024 12:00:00 +0000</pubDate>
@@ -1008,6 +1076,7 @@ I found from &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; h
           <description xml:base="https://lzon.ca/posts/blog/baked-curry-pork/">&lt;p&gt;A good weeknight meal with India-style flavor. It can be made from scratch in less than 2 hours.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/baked-curry-pork/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Creamy Garlic Pasta</title>
           <pubDate>Sun, 18 Aug 2024 12:00:00 +0000</pubDate>
@@ -1045,6 +1114,7 @@ it isn’t particularly nutritious.&lt;/p&gt;
 
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Baked Beans &amp; Rice</title>
           <pubDate>Sat, 17 Aug 2024 12:00:00 +0000</pubDate>
@@ -1055,6 +1125,7 @@ it isn’t particularly nutritious.&lt;/p&gt;
           <description xml:base="https://lzon.ca/posts/blog/baked-beans-and-rice/">&lt;p&gt;Simple, quick, filling, tasty. A great addition to any weeknight meal.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/baked-beans-and-rice/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Black Bean Burgers</title>
           <pubDate>Sat, 17 Aug 2024 12:00:00 +0000</pubDate>
@@ -1065,6 +1136,7 @@ it isn’t particularly nutritious.&lt;/p&gt;
           <description xml:base="https://lzon.ca/posts/blog/black-bean-burgers/">&lt;p&gt;A good meat-free burger recipe. Flavorful and filling.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/black-bean-burgers/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Cajun Seasoning</title>
           <pubDate>Sat, 17 Aug 2024 12:00:00 +0000</pubDate>
@@ -1075,6 +1147,7 @@ it isn’t particularly nutritious.&lt;/p&gt;
           <description xml:base="https://lzon.ca/posts/blog/cajun-seasoning/">&lt;p&gt;My favorite spice mix.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cajun-seasoning/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Gingerbread</title>
           <pubDate>Sat, 17 Aug 2024 12:00:00 +0000</pubDate>
@@ -1085,6 +1158,7 @@ it isn’t particularly nutritious.&lt;/p&gt;
           <description xml:base="https://lzon.ca/posts/blog/ginger-bread/">&lt;p&gt;Just a good and easy-to-follow Gingerbread recipe, in case you need one.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/ginger-bread/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Ginger Pork Stir Fry</title>
           <pubDate>Sat, 17 Aug 2024 12:00:00 +0000</pubDate>
@@ -1127,6 +1201,7 @@ it isn’t particularly nutritious.&lt;/p&gt;
 
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Peanut Hummus</title>
           <pubDate>Sat, 17 Aug 2024 12:00:00 +0000</pubDate>
@@ -1152,6 +1227,7 @@ me how I know 😉).&lt;/p&gt;
 
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Zucchini Pizza Casserole</title>
           <pubDate>Sat, 17 Aug 2024 12:00:00 +0000</pubDate>

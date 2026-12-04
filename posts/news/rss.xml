@@ -23,6 +23,7 @@
       
         
       
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>NVIDIA CEO Jensen Huang Reinstated</title>
           <pubDate>Thu, 26 Nov 2026 12:00:00 +0000</pubDate>
@@ -39,6 +40,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://www.reuters.com/technology/nvidia-reinstates-jensen-huang-ceo-2026-11-23/&quot;&gt;https://www.reuters.com/technology/nvidia-reinstates-jensen-huang-ceo-2026-11-23/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://www.reuters.com/business/nvidia-board-forms-committee-national-security-export-control-oversight-2026-11-17/&quot;&gt;https://www.reuters.com/business/nvidia-board-forms-committee-national-security-export-control-oversight-2026-11-17/&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Space probe reaches farthest ever distance from Earth</title>
           <pubDate>Sun, 22 Nov 2026 12:00:00 +0000</pubDate>
@@ -54,6 +56,7 @@ to a single ‘light day’ meaning the distance that light can travel in 24 hou
 &lt;p&gt;Source: &lt;a href=&quot;https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/&quot;&gt;https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Jensen Huang resigns as CEO of NVIDIA</title>
           <pubDate>Thu, 12 Nov 2026 12:00:00 +0000</pubDate>
@@ -70,6 +73,7 @@ to a single ‘light day’ meaning the distance that light can travel in 24 hou
 &lt;p&gt;Source: &lt;a href=&quot;https://variety.com/2026/biz/news/nvidia-ceo-jensen-huang-resigns-affairs-alleged-chinese-spy-1236945653/?utm_id=97758_v0_s00_e0_tv4&quot;&gt;https://variety.com/2026/biz/news/nvidia-ceo-jensen-huang-resigns-affairs-alleged-chinese-spy-1236945653/?utm_id=97758_v0_s00_e0_tv4&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://event.technologyreview.com/emtech-digital-2023/speaker/725329/kimberly-powell&quot;&gt;https://event.technologyreview.com/emtech-digital-2023/speaker/725329/kimberly-powell&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://www.nytimes.com/2026/11/06/us/politics/chinese-spy-agency-nvidia-jensen-huang.html&quot;&gt;https://www.nytimes.com/2026/11/06/us/politics/chinese-spy-agency-nvidia-jensen-huang.html&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Jensen_Huang_spying_scandal&quot;&gt;https://en.wikipedia.org/wiki/Jensen_Huang_spying_scandal&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Tesla Cybertruck to be discontinued in 2027</title>
           <pubDate>Fri, 06 Nov 2026 12:00:00 +0000</pubDate>
@@ -90,6 +94,7 @@ to a single ‘light day’ meaning the distance that light can travel in 24 hou
 &lt;p&gt;Source: &lt;a href=&quot;https://x.com/elonmusk/status/2118591788701421573&quot;&gt;https://x.com/elonmusk/status/2118591788701421573&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://globalnews.ca/news/12139757/tesla-cybertruck-wind-down-production/&quot;&gt;https://globalnews.ca/news/12139757/tesla-cybertruck-wind-down-production/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Tesla_Cybertruck&quot;&gt;https://en.wikipedia.org/wiki/Tesla_Cybertruck&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Bethesda has revealed TES VI to be set in Hammerfell</title>
           <pubDate>Tue, 03 Nov 2026 12:00:00 +0000</pubDate>
@@ -104,6 +109,7 @@ to a single ‘light day’ meaning the distance that light can travel in 24 hou
 &lt;p&gt;Source: &lt;a href=&quot;https://www.ign.com/articles/the-elder-scrolls-6-sentinel-name-logo-officially-revealed-as-bethesda-marks-40th-anniversary&quot;&gt;https://www.ign.com/articles/the-elder-scrolls-6-sentinel-name-logo-officially-revealed-as-bethesda-marks-40th-anniversary&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Patrick Stewart has died</title>
           <pubDate>Fri, 30 Oct 2026 12:00:00 +0000</pubDate>
@@ -120,6 +126,7 @@ to a single ‘light day’ meaning the distance that light can travel in 24 hou
 &lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Patrick_Stewart&quot;&gt;https://en.wikipedia.org/wiki/Patrick_Stewart&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Waymo Robo-taxis cars experience 95% fewer crashes than human-driven cars</title>
           <pubDate>Tue, 20 Oct 2026 12:00:00 +0000</pubDate>
@@ -135,6 +142,7 @@ This finding has been corroborated by the Insurance Institute for Highway Safety
 &lt;p&gt;Source: &lt;a href=&quot;https://maccus.fr/en/waymo-robotaxis-serious-crashes/&quot;&gt;https://maccus.fr/en/waymo-robotaxis-serious-crashes/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20261020154837/https://maccus.fr/en/waymo-robotaxis-serious-crashes/&quot;&gt;https://web.archive.org/web/20261020154837/https://maccus.fr/en/waymo-robotaxis-serious-crashes/&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Study demonstrates potential anti-aging effect in GLP-1 drugs</title>
           <pubDate>Mon, 19 Oct 2026 12:00:00 +0000</pubDate>
@@ -148,6 +156,7 @@ This finding has been corroborated by the Insurance Institute for Highway Safety
 &lt;p&gt;Source: &lt;a href=&quot;https://www.universityofcalifornia.edu/news/new-study-shows-popular-glp-1-weight-loss-drug-may-slow-biological-aging&quot;&gt;https://www.universityofcalifornia.edu/news/new-study-shows-popular-glp-1-weight-loss-drug-may-slow-biological-aging&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260920023410/https://www.universityofcalifornia.edu/news/new-study-shows-popular-glp-1-weight-loss-drug-may-slow-biological-aging&quot;&gt;https://web.archive.org/web/20260920023410/https://www.universityofcalifornia.edu/news/new-study-shows-popular-glp-1-weight-loss-drug-may-slow-biological-aging&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Waymo to expand Robo-taxi service into Canada</title>
           <pubDate>Mon, 19 Oct 2026 12:00:00 +0000</pubDate>
@@ -162,6 +171,7 @@ This finding has been corroborated by the Insurance Institute for Highway Safety
 &lt;p&gt;Source: &lt;a href=&quot;https://techcrunch.com/2026/10/16/waymos-robotaxis-are-headed-to-canada/&quot;&gt;https://techcrunch.com/2026/10/16/waymos-robotaxis-are-headed-to-canada/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20261017110344/https://techcrunch.com/2026/10/16/waymos-robotaxis-are-headed-to-canada/&quot;&gt;https://web.archive.org/web/20261017110344/https://techcrunch.com/2026/10/16/waymos-robotaxis-are-headed-to-canada/&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Micro Center now lists GeForce RTX 5090 cards as &apos;Not Carried&apos;</title>
           <pubDate>Sat, 17 Oct 2026 12:00:00 +0000</pubDate>
@@ -178,6 +188,7 @@ This finding has been corroborated by the Insurance Institute for Highway Safety
 &lt;p&gt;Source: &lt;a href=&quot;https://videocardz.com/newz/micro-center-now-lists-geforce-rtx-5090-cards-as-not-carried&quot;&gt;https://videocardz.com/newz/micro-center-now-lists-geforce-rtx-5090-cards-as-not-carried&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>OpenAI&apos;s agent swarm breached security on many more websites.</title>
           <pubDate>Sat, 12 Sep 2026 12:00:00 +0000</pubDate>
@@ -193,6 +204,7 @@ This follows an earlier report of the same swarm breaching security at the AI st
 &lt;p&gt;Source: &lt;a href=&quot;https://www.theregister.com/ai-and-ml/2026/09/10/openais-website-hijacking-swarm-reached-far-further-than-we-thought/5295644&quot;&gt;https://www.theregister.com/ai-and-ml/2026/09/10/openais-website-hijacking-swarm-reached-far-further-than-we-thought/5295644&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260910193749/https://www.theregister.com/ai-and-ml/2026/09/10/openais-website-hijacking-swarm-reached-far-further-than-we-thought/5295644&quot;&gt;https://web.archive.org/web/20260910193749/https://www.theregister.com/ai-and-ml/2026/09/10/openais-website-hijacking-swarm-reached-far-further-than-we-thought/5295644&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Trump renames Lake Ontario as &apos;Lake America&apos;</title>
           <pubDate>Sun, 30 Aug 2026 12:00:00 +0000</pubDate>
@@ -208,6 +220,7 @@ This follows an earlier report of the same swarm breaching security at the AI st
 &lt;p&gt;Source: &lt;a href=&quot;https://www.cbc.ca/news/world/trump-lake-ontario-america-9.7322947&quot;&gt;https://www.cbc.ca/news/world/trump-lake-ontario-america-9.7322947&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260827174105/https://www.cbc.ca/news/world/trump-lake-ontario-america-9.7322947&quot;&gt;https://web.archive.org/web/20260827174105/https://www.cbc.ca/news/world/trump-lake-ontario-america-9.7322947&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Earth reaches its Amphelion for 2026</title>
           <pubDate>Mon, 06 Jul 2026 12:00:00 +0000</pubDate>
@@ -222,6 +235,7 @@ This follows an earlier report of the same swarm breaching security at the AI st
 &lt;p&gt;Source: &lt;a href=&quot;https://www.timeanddate.com/astronomy/perihelion-aphelion-solstice.html&quot;&gt;https://www.timeanddate.com/astronomy/perihelion-aphelion-solstice.html&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260625005048/https://www.timeanddate.com/astronomy/perihelion-aphelion-solstice.html&quot;&gt;https://web.archive.org/web/20260625005048/https://www.timeanddate.com/astronomy/perihelion-aphelion-solstice.html&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Meta to build cloud compute business to recoup its massive AI investment</title>
           <pubDate>Fri, 03 Jul 2026 12:00:00 +0000</pubDate>
@@ -237,6 +251,7 @@ This follows an earlier report of the same swarm breaching security at the AI st
 &lt;p&gt;Source: &lt;a href=&quot;https://www.fool.com/investing/2026/07/03/meta-is-reportedly-building-a-cloud-business-to-ri/&quot;&gt;https://www.fool.com/investing/2026/07/03/meta-is-reportedly-building-a-cloud-business-to-ri/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260703184337/https://www.fool.com/investing/2026/07/03/meta-is-reportedly-building-a-cloud-business-to-ri/&quot;&gt;https://web.archive.org/web/20260703184337/https://www.fool.com/investing/2026/07/03/meta-is-reportedly-building-a-cloud-business-to-ri/&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>GTA VI will launch at $80 USD</title>
           <pubDate>Sun, 28 Jun 2026 12:00:00 +0000</pubDate>
@@ -251,6 +266,7 @@ This follows an earlier report of the same swarm breaching security at the AI st
 &lt;p&gt;Source: &lt;a href=&quot;https://www.ign.com/articles/gta-6-price-finally-confirmed-features-a-single-player-experience-at-launch&quot;&gt;https://www.ign.com/articles/gta-6-price-finally-confirmed-features-a-single-player-experience-at-launch&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260624110818/https://www.ign.com/articles/gta-6-price-finally-confirmed-features-a-single-player-experience-at-launch&quot;&gt;https://web.archive.org/web/20260624110818/https://www.ign.com/articles/gta-6-price-finally-confirmed-features-a-single-player-experience-at-launch&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Valve launches the Steam Machine starting at $1049 USD.</title>
           <pubDate>Tue, 23 Jun 2026 12:00:00 +0000</pubDate>
@@ -266,6 +282,7 @@ This follows an earlier report of the same swarm breaching security at the AI st
 &lt;p&gt;Source: &lt;a href=&quot;https://store.steampowered.com/news/group/45479024/view/685257114654870245&quot;&gt;https://store.steampowered.com/news/group/45479024/view/685257114654870245&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260623124120/https://store.steampowered.com/news/group/45479024/view/685257114654870245&quot;&gt;https://web.archive.org/web/20260623124120/https://store.steampowered.com/news/group/45479024/view/685257114654870245&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Microsoft is closing game studio Ninja Theory</title>
           <pubDate>Tue, 16 Jun 2026 12:00:00 +0000</pubDate>
@@ -280,6 +297,7 @@ This follows an earlier report of the same swarm breaching security at the AI st
 &lt;p&gt;Source: &lt;a href=&quot;https://www.theverge.com/games/950204/xbox-ninja-theory-shutdown-hellblade-senua&quot;&gt;https://www.theverge.com/games/950204/xbox-ninja-theory-shutdown-hellblade-senua&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260616005349/https://www.theverge.com/games/950204/xbox-ninja-theory-shutdown-hellblade-senua&quot;&gt;https://web.archive.org/web/20260616005349/https://www.theverge.com/games/950204/xbox-ninja-theory-shutdown-hellblade-senua&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Elon Musk becomes world&apos;s first trillionaire</title>
           <pubDate>Fri, 12 Jun 2026 12:00:00 +0000</pubDate>
@@ -294,6 +312,7 @@ This follows an earlier report of the same swarm breaching security at the AI st
 &lt;p&gt;Source: &lt;a href=&quot;https://apnews.com/article/musk-spacex-tesla-ipo-trillionaire-billionaire-worth-rockets-7723f82b6063a9a17c194e25982cd66d&quot;&gt;https://apnews.com/article/musk-spacex-tesla-ipo-trillionaire-billionaire-worth-rockets-7723f82b6063a9a17c194e25982cd66d&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260612124718/https://apnews.com/article/musk-spacex-tesla-ipo-trillionaire-billionaire-worth-rockets-7723f82b6063a9a17c194e25982cd66d&quot;&gt;https://web.archive.org/web/20260612124718/https://apnews.com/article/musk-spacex-tesla-ipo-trillionaire-billionaire-worth-rockets-7723f82b6063a9a17c194e25982cd66d&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Fully autonomous drones have killed human soldiers for the first time</title>
           <pubDate>Thu, 11 Jun 2026 12:00:00 +0000</pubDate>
@@ -310,6 +329,7 @@ This follows an earlier report of the same swarm breaching security at the AI st
 &lt;p&gt;Source: &lt;a href=&quot;https://www.newscientist.com/article/2529849-fully-autonomous-drones-have-killed-human-soldiers-for-the-first-time/&quot;&gt;https://www.newscientist.com/article/2529849-fully-autonomous-drones-have-killed-human-soldiers-for-the-first-time/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260610143126/https://www.newscientist.com/article/2529849-fully-autonomous-drones-have-killed-human-soldiers-for-the-first-time/&quot;&gt;https://web.archive.org/web/20260610143126/https://www.newscientist.com/article/2529849-fully-autonomous-drones-have-killed-human-soldiers-for-the-first-time/&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Rockstar Games employees have formed a union</title>
           <pubDate>Tue, 09 Jun 2026 12:00:00 +0000</pubDate>
@@ -326,6 +346,7 @@ This follows an earlier report of the same swarm breaching security at the AI st
 &lt;p&gt;Source: &lt;a href=&quot;https://www.eurogamer.net/were-determined-to-win-justice-for-the-31-fired-workers-rockstar-games-workers-publicly-launch-union-as-legal-battle-with-the-gta-6-maker-rages-on&quot;&gt;https://www.eurogamer.net/were-determined-to-win-justice-for-the-31-fired-workers-rockstar-games-workers-publicly-launch-union-as-legal-battle-with-the-gta-6-maker-rages-on&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260530024600/https://www.eurogamer.net/were-determined-to-win-justice-for-the-31-fired-workers-rockstar-games-workers-publicly-launch-union-as-legal-battle-with-the-gta-6-maker-rages-on&quot;&gt;https://web.archive.org/web/20260530024600/https://www.eurogamer.net/were-determined-to-win-justice-for-the-31-fired-workers-rockstar-games-workers-publicly-launch-union-as-legal-battle-with-the-gta-6-maker-rages-on&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>First Chinese-made EVs arrive in Canada under deal Carney struck with Xi</title>
           <pubDate>Sat, 30 May 2026 12:00:00 +0000</pubDate>
@@ -340,6 +361,7 @@ This follows an earlier report of the same swarm breaching security at the AI st
 &lt;p&gt;Source: &lt;a href=&quot;https://financialpost.com/commodities/energy/electric-vehicles/first-chinese-made-evs-arrive-canada&quot;&gt;https://financialpost.com/commodities/energy/electric-vehicles/first-chinese-made-evs-arrive-canada&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260530193713/https://financialpost.com/commodities/energy/electric-vehicles/first-chinese-made-evs-arrive-canada&quot;&gt;https://web.archive.org/web/20260530193713/https://financialpost.com/commodities/energy/electric-vehicles/first-chinese-made-evs-arrive-canada&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Corsair to source DRAM chips from Chinese fab</title>
           <pubDate>Wed, 27 May 2026 12:00:00 +0000</pubDate>
@@ -353,6 +375,7 @@ This follows an earlier report of the same swarm breaching security at the AI st
 &lt;p&gt;Source: &lt;a href=&quot;https://www.tomshardware.com/pc-components/ddr5/chinese-memory-maker-cxmt-enters-the-mainstream-consumer-memory-with-corsair-vengeance-ddr5-kit-chinese-made-dram-emerges-as-an-antidote-for-crushing-shortages&quot;&gt;https://www.tomshardware.com/pc-components/ddr5/chinese-memory-maker-cxmt-enters-the-mainstream-consumer-memory-with-corsair-vengeance-ddr5-kit-chinese-made-dram-emerges-as-an-antidote-for-crushing-shortages&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260523052449/https://www.tomshardware.com/pc-components/ddr5/chinese-memory-maker-cxmt-enters-the-mainstream-consumer-memory-with-corsair-vengeance-ddr5-kit-chinese-made-dram-emerges-as-an-antidote-for-crushing-shortages&quot;&gt;https://web.archive.org/web/20260523052449/https://www.tomshardware.com/pc-components/ddr5/chinese-memory-maker-cxmt-enters-the-mainstream-consumer-memory-with-corsair-vengeance-ddr5-kit-chinese-made-dram-emerges-as-an-antidote-for-crushing-shortages&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Motorola phones are hijacking Amazon URLs to insert affiliate codes</title>
           <pubDate>Tue, 26 May 2026 12:00:00 +0000</pubDate>
@@ -368,6 +391,7 @@ This follows an earlier report of the same swarm breaching security at the AI st
 &lt;p&gt;Source: &lt;a href=&quot;https://9to5google.com/2026/05/25/motorola-amazon-app-hijacking-behavior/&quot;&gt;https://9to5google.com/2026/05/25/motorola-amazon-app-hijacking-behavior/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260526040500/https://9to5google.com/2026/05/25/motorola-amazon-app-hijacking-behavior/&quot;&gt;https://web.archive.org/web/20260526040500/https://9to5google.com/2026/05/25/motorola-amazon-app-hijacking-behavior/&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Star Citizen has reached $1 billion in funding</title>
           <pubDate>Mon, 25 May 2026 12:00:00 +0000</pubDate>
@@ -383,6 +407,7 @@ This follows an earlier report of the same swarm breaching security at the AI st
 &lt;p&gt;Source: &lt;a href=&quot;https://robertsspaceindustries.com/en/funding-goals&quot;&gt;https://robertsspaceindustries.com/en/funding-goals&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260524175020/https://robertsspaceindustries.com/en/funding-goals&quot;&gt;https://web.archive.org/web/20260524175020/https://robertsspaceindustries.com/en/funding-goals&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Starbucks scraps AI inventory tool across North America</title>
           <pubDate>Sat, 23 May 2026 12:00:00 +0000</pubDate>
@@ -401,6 +426,7 @@ This follows an earlier report of the same swarm breaching security at the AI st
 &lt;p&gt;Source: &lt;a href=&quot;https://www.reuters.com/business/starbucks-scraps-ai-inventory-tool-across-north-america-2026-05-21/&quot;&gt;https://www.reuters.com/business/starbucks-scraps-ai-inventory-tool-across-north-america-2026-05-21/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260522025326/https://www.reuters.com/business/starbucks-scraps-ai-inventory-tool-across-north-america-2026-05-21/&quot;&gt;https://web.archive.org/web/20260522025326/https://www.reuters.com/business/starbucks-scraps-ai-inventory-tool-across-north-america-2026-05-21/&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Warhorse Studios Announces a new Lord of the Rings RPG</title>
           <pubDate>Wed, 20 May 2026 12:00:00 +0000</pubDate>
@@ -415,6 +441,7 @@ This follows an earlier report of the same swarm breaching security at the AI st
 &lt;p&gt;Source: &lt;a href=&quot;https://news.instant-gaming.com/en/articles/19632-warhorse-announces-a-lord-of-the-rings-rpg-and-a-new-kingdom-come-adventure&quot;&gt;https://news.instant-gaming.com/en/articles/19632-warhorse-announces-a-lord-of-the-rings-rpg-and-a-new-kingdom-come-adventure&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260520191759/https://news.instant-gaming.com/en/articles/19632-warhorse-announces-a-lord-of-the-rings-rpg-and-a-new-kingdom-come-adventure&quot;&gt;https://web.archive.org/web/20260520191759/https://news.instant-gaming.com/en/articles/19632-warhorse-announces-a-lord-of-the-rings-rpg-and-a-new-kingdom-come-adventure&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Operating System Age Verification Pushed by Canadian Porn Company</title>
           <pubDate>Tue, 19 May 2026 12:00:00 +0000</pubDate>
@@ -430,6 +457,7 @@ This follows an earlier report of the same swarm breaching security at the AI st
 &lt;p&gt;Source: &lt;a href=&quot;https://defenddignity.ca/child-safety-privacy-and-the-responsibility-of-powerful-platforms/&quot;&gt;https://defenddignity.ca/child-safety-privacy-and-the-responsibility-of-powerful-platforms/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260519191539/https://defenddignity.ca/child-safety-privacy-and-the-responsibility-of-powerful-platforms/&quot;&gt;https://web.archive.org/web/20260519191539/https://defenddignity.ca/child-safety-privacy-and-the-responsibility-of-powerful-platforms/&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>The era of 15GB free Gmail storage is ending</title>
           <pubDate>Sat, 16 May 2026 12:00:00 +0000</pubDate>
@@ -444,6 +472,7 @@ This follows an earlier report of the same swarm breaching security at the AI st
 &lt;p&gt;Source: &lt;a href=&quot;https://www.androidauthority.com/google-gmail-5gb-free-storage-test-3667002&quot;&gt;https://www.androidauthority.com/google-gmail-5gb-free-storage-test-3667002&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260514142721/https://www.androidauthority.com/google-gmail-5gb-free-storage-test-3667002&quot;&gt;https://web.archive.org/web/20260514142721/https://www.androidauthority.com/google-gmail-5gb-free-storage-test-3667002&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Cisco posts record revenue, then cuts 4,000 jobs</title>
           <pubDate>Thu, 14 May 2026 12:00:00 +0000</pubDate>
@@ -457,6 +486,7 @@ This follows an earlier report of the same swarm breaching security at the AI st
 &lt;p&gt;Source: &lt;a href=&quot;https://www.sfchronicle.com/tech/article/cisco-layoffs-ai-restructuring-22257878.php&quot;&gt;https://www.sfchronicle.com/tech/article/cisco-layoffs-ai-restructuring-22257878.php&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260514010222/https://www.sfchronicle.com/tech/article/cisco-layoffs-ai-restructuring-22257878.php&quot;&gt;https://web.archive.org/web/20260514010222/https://www.sfchronicle.com/tech/article/cisco-layoffs-ai-restructuring-22257878.php&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Pirates are already playing Forza Horizon 6 days before its launch</title>
           <pubDate>Mon, 11 May 2026 12:00:00 +0000</pubDate>
@@ -470,6 +500,7 @@ This follows an earlier report of the same swarm breaching security at the AI st
 &lt;p&gt;Source: &lt;a href=&quot;https://arstechnica.com/gaming/2026/05/pirates-are-already-playing-forza-horizon-6-days-before-its-launch/&quot;&gt;https://arstechnica.com/gaming/2026/05/pirates-are-already-playing-forza-horizon-6-days-before-its-launch/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260511153835/https://arstechnica.com/gaming/2026/05/pirates-are-already-playing-forza-horizon-6-days-before-its-launch/&quot;&gt;https://web.archive.org/web/20260511153835/https://arstechnica.com/gaming/2026/05/pirates-are-already-playing-forza-horizon-6-days-before-its-launch/&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Mozilla, Mullvad, Proton, sign letter opposing UK age verification</title>
           <pubDate>Sun, 10 May 2026 12:00:00 +0000</pubDate>
@@ -484,6 +515,7 @@ In my opinion this is a trojan horse, like many such laws that came before it. C
 &lt;p&gt;Source: &lt;a href=&quot;https://www.openrightsgroup.org/press-releases/companies-and-civil-society-warn-that-uk-is-undermining-open-web/&quot;&gt;https://www.openrightsgroup.org/press-releases/companies-and-civil-society-warn-that-uk-is-undermining-open-web/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260508194502/https://www.openrightsgroup.org/press-releases/companies-and-civil-society-warn-that-uk-is-undermining-open-web/&quot;&gt;https://web.archive.org/web/20260508194502/https://www.openrightsgroup.org/press-releases/companies-and-civil-society-warn-that-uk-is-undermining-open-web/&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Tesla Recalls Cybertrucks Over Concerns Their Wheels Could Come Off</title>
           <pubDate>Fri, 08 May 2026 12:00:00 +0000</pubDate>
@@ -498,6 +530,7 @@ In my opinion this is a trojan horse, like many such laws that came before it. C
 &lt;p&gt;Source: &lt;a href=&quot;https://gizmodo.com/tesla-recalls-cybertrucks-over-concerns-their-wheels-could-come-off-2000756284&quot;&gt;https://gizmodo.com/tesla-recalls-cybertrucks-over-concerns-their-wheels-could-come-off-2000756284&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260508171032/https://gizmodo.com/tesla-recalls-cybertrucks-over-concerns-their-wheels-could-come-off-2000756284&quot;&gt;https://web.archive.org/web/20260508171032/https://gizmodo.com/tesla-recalls-cybertrucks-over-concerns-their-wheels-could-come-off-2000756284&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Steam Controller to have a reservation queue</title>
           <pubDate>Thu, 07 May 2026 12:00:00 +0000</pubDate>
@@ -519,6 +552,7 @@ In my opinion this is a trojan horse, like many such laws that came before it. C
 &lt;p&gt;Source: &lt;a href=&quot;https://store.steampowered.com/news/group/45479024/view/702141174212725149&quot;&gt;https://store.steampowered.com/news/group/45479024/view/702141174212725149&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260507180659/https://store.steampowered.com/news/group/45479024/view/702141174212725149&quot;&gt;https://web.archive.org/web/20260507180659/https://store.steampowered.com/news/group/45479024/view/702141174212725149&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Ghostty Is Leaving GitHub</title>
           <pubDate>Wed, 06 May 2026 12:00:00 +0000</pubDate>
@@ -532,6 +566,7 @@ In my opinion this is a trojan horse, like many such laws that came before it. C
 &lt;p&gt;Source: &lt;a href=&quot;https://mitchellh.com/writing/ghostty-leaving-github&quot;&gt;https://mitchellh.com/writing/ghostty-leaving-github&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260429002155/https://mitchellh.com/writing/ghostty-leaving-github&quot;&gt;https://web.archive.org/web/20260429002155/https://mitchellh.com/writing/ghostty-leaving-github&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Richard Dawkins believes Claude LLM is concious</title>
           <pubDate>Tue, 05 May 2026 12:00:00 +0000</pubDate>
@@ -546,6 +581,7 @@ He has stated that he believes the Claude LLM has achieved conciousness.&lt;/p&g
 &lt;p&gt;Source: &lt;a href=&quot;https://www.theguardian.com/technology/2026/may/05/richard-dawkins-ai-consciousness-anthropic-claude-openai-chatgpt&quot;&gt;https://www.theguardian.com/technology/2026/may/05/richard-dawkins-ai-consciousness-anthropic-claude-openai-chatgpt&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260505024813/https://www.theguardian.com/technology/2026/may/05/richard-dawkins-ai-consciousness-anthropic-claude-openai-chatgpt&quot;&gt;https://web.archive.org/web/20260505024813/https://www.theguardian.com/technology/2026/may/05/richard-dawkins-ai-consciousness-anthropic-claude-openai-chatgpt&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Steam Controller released, quickly sold out</title>
           <pubDate>Tue, 05 May 2026 12:00:00 +0000</pubDate>

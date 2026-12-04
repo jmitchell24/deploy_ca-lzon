@@ -38,6 +38,7 @@
   
     
   
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Trynix - Run any NixOS package in your browser</title>
     <id>https://lzon.ca/posts/curio/39</id>
@@ -54,6 +55,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://www.thestrangeloop.com/2013/the-birth-and-death-of-javascript.html&quot;&gt;https://www.thestrangeloop.com/2013/the-birth-and-death-of-javascript.html&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Internal Combustion Engine Simulator</title>
     <id>https://lzon.ca/posts/curio/38</id>
@@ -69,6 +71,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260830123902/https://random.ma.ttias.be/boxermotor&quot;&gt;https://web.archive.org/web/20260830123902/https://random.ma.ttias.be/boxermotor&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Syntax Across Languages (One Big Page)</title>
     <id>https://lzon.ca/posts/curio/37</id>
@@ -83,6 +86,7 @@
 
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Spurious Correlations</title>
     <id>https://lzon.ca/posts/curio/36</id>
@@ -96,6 +100,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260428065236/https://www.tylervigen.com/spurious-correlations&quot;&gt;https://web.archive.org/web/20260428065236/https://www.tylervigen.com/spurious-correlations&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Six Degrees of Wikipedia</title>
     <id>https://lzon.ca/posts/curio/35</id>
@@ -109,6 +114,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260420041603/https://www.sixdegreesofwikipedia.com&quot;&gt;https://web.archive.org/web/20260420041603/https://www.sixdegreesofwikipedia.com&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Nibble</title>
     <id>https://lzon.ca/posts/curio/34</id>
@@ -123,6 +129,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260204224218/https://en.wikipedia.org/wiki/Nibble&quot;&gt;https://web.archive.org/web/20260204224218/https://en.wikipedia.org/wiki/Nibble&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>taken.</title>
     <id>https://lzon.ca/posts/curio/33</id>
@@ -137,6 +144,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260509004715/https://sinceyouarrived.world/taken&quot;&gt;https://web.archive.org/web/20260509004715/https://sinceyouarrived.world/taken&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Crafting Interpreters</title>
     <id>https://lzon.ca/posts/curio/32</id>
@@ -152,6 +160,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260321095357/https://craftinginterpreters.com/&quot;&gt;https://web.archive.org/web/20260321095357/https://craftinginterpreters.com/&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Passwords vs. Pass Phrases</title>
     <id>https://lzon.ca/posts/curio/31</id>
@@ -165,6 +174,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20160215133755/https://blog.codinghorror.com/passwords-vs-pass-phrases/&quot;&gt;https://web.archive.org/web/20160215133755/https://blog.codinghorror.com/passwords-vs-pass-phrases/&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Brainwash An Executive Today!</title>
     <id>https://lzon.ca/posts/curio/30</id>
@@ -178,6 +188,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20250206221459/https://ludic.mataroa.blog/blog/brainwash-an-executive-today/&quot;&gt;https://web.archive.org/web/20250206221459/https://ludic.mataroa.blog/blog/brainwash-an-executive-today/&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Motivation in Hard Times</title>
     <id>https://lzon.ca/posts/curio/29</id>
@@ -191,6 +202,7 @@ also published as a book.&lt;/p&gt;
 
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Understand, by Ted Chiang</title>
     <id>https://lzon.ca/posts/curio/28</id>
@@ -204,6 +216,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20060101043301/https://web.archive.org/web/20060101043301/http://www.infinityplus.co.uk/stories/under.htm&quot;&gt;https://web.archive.org/web/20060101043301/https://web.archive.org/web/20060101043301/http://www.infinityplus.co.uk/stories/under.htm&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Waves &amp; Particles</title>
     <id>https://lzon.ca/posts/curio/27</id>
@@ -217,6 +230,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260409044459/https://taylor.town/waves&quot;&gt;https://web.archive.org/web/20260409044459/https://taylor.town/waves&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>The Last Question by Isaac Asimov</title>
     <id>https://lzon.ca/posts/curio/26</id>
@@ -230,6 +244,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260417124532/https://hex.ooo/library/last_question.html&quot;&gt;https://web.archive.org/web/20260417124532/https://hex.ooo/library/last_question.html&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>The Truth Dies on the Way Up</title>
     <id>https://lzon.ca/posts/curio/25</id>
@@ -243,6 +258,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260406041339/https://thegrounded.ghost.io/the-truth-dies-on-the-way-up/&quot;&gt;https://web.archive.org/web/20260406041339/https://thegrounded.ghost.io/the-truth-dies-on-the-way-up/&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>The Submarine</title>
     <id>https://lzon.ca/posts/curio/24</id>
@@ -257,6 +273,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20050512021712/https://paulgraham.com/submarine.html&quot;&gt;https://web.archive.org/web/20050512021712/https://paulgraham.com/submarine.html&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Why I don&apos;t think AGI is imminent</title>
     <id>https://lzon.ca/posts/curio/23</id>
@@ -270,6 +287,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260219050133/https://dlants.me/agi-not-imminent.html&quot;&gt;https://web.archive.org/web/20260219050133/https://dlants.me/agi-not-imminent.html&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>The Birth &amp; Death of JavaScript</title>
     <id>https://lzon.ca/posts/curio/22</id>
@@ -283,6 +301,7 @@ also published as a book.&lt;/p&gt;
 
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>The future of work when work is meaningless</title>
     <id>https://lzon.ca/posts/curio/21</id>
@@ -296,6 +315,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260124215113/https://letters.thedankoe.com/p/the-future-of-work-when-work-is-meaningless&quot;&gt;https://web.archive.org/web/20260124215113/https://letters.thedankoe.com/p/the-future-of-work-when-work-is-meaningless&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Manna by Marshall Brain</title>
     <id>https://lzon.ca/posts/curio/20</id>
@@ -311,6 +331,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260306144356/https://marshallbrain.com/manna1&quot;&gt;https://web.archive.org/web/20260306144356/https://marshallbrain.com/manna1&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>What Is Soul Fatigue?</title>
     <id>https://lzon.ca/posts/curio/19</id>
@@ -324,6 +345,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20251117045941/https://www.michelegargiulo.com/blog/what-is-soul-fatigue&quot;&gt;https://web.archive.org/web/20251117045941/https://www.michelegargiulo.com/blog/what-is-soul-fatigue&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Scientists find exercise rivals therapy for depression</title>
     <id>https://lzon.ca/posts/curio/18</id>
@@ -337,6 +359,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260116191240/https://www.sciencedaily.com/releases/2026/01/260107225516.htm&quot;&gt;https://web.archive.org/web/20260116191240/https://www.sciencedaily.com/releases/2026/01/260107225516.htm&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Are you already a Cyborg?</title>
     <id>https://lzon.ca/posts/curio/17</id>
@@ -351,6 +374,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20250115064053/https://www.sciencedirect.com/science/article/abs/pii/S0747563215001272&quot;&gt;https://web.archive.org/web/20250115064053/https://www.sciencedirect.com/science/article/abs/pii/S0747563215001272&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Vanitiy Activities</title>
     <id>https://lzon.ca/posts/curio/16</id>
@@ -365,6 +389,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20251213234415/https://quarter--mile.com/vanity-activities&quot;&gt;https://web.archive.org/web/20251213234415/https://quarter--mile.com/vanity-activities&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Is Everything a Religion?</title>
     <id>https://lzon.ca/posts/curio/15</id>
@@ -379,6 +404,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260315045923/https://slatestarcodex.com/2015/03/25/is-everything-a-religion/&quot;&gt;https://web.archive.org/web/20260315045923/https://slatestarcodex.com/2015/03/25/is-everything-a-religion/&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>No Graphics API</title>
     <id>https://lzon.ca/posts/curio/14</id>
@@ -393,6 +419,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20251218124041/https://www.sebastianaaltonen.com/blog/no-graphics-api&quot;&gt;https://web.archive.org/web/20251218124041/https://www.sebastianaaltonen.com/blog/no-graphics-api&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>The history of Xerox</title>
     <id>https://lzon.ca/posts/curio/13</id>
@@ -406,6 +433,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20251215073423/https://www.abortretry.fail/p/the-history-of-xerox&quot;&gt;https://web.archive.org/web/20251215073423/https://www.abortretry.fail/p/the-history-of-xerox&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Fix your timestep</title>
     <id>https://lzon.ca/posts/curio/12</id>
@@ -419,6 +447,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20250930044329/https://gafferongames.com/post/fix_your_timestep/&quot;&gt;https://web.archive.org/web/20250930044329/https://gafferongames.com/post/fix_your_timestep/&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>The Copenhagen Trap</title>
     <id>https://lzon.ca/posts/curio/11</id>
@@ -432,6 +461,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20251212191744/https://aliveness.kunnas.com/articles/copenhagen-trap&quot;&gt;https://web.archive.org/web/20251212191744/https://aliveness.kunnas.com/articles/copenhagen-trap&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>A History of Laptop Displays</title>
     <id>https://lzon.ca/posts/curio/10</id>
@@ -445,6 +475,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260218000851/https://www.dosdays.co.uk/topics/laptop_displays.php&quot;&gt;https://web.archive.org/web/20260218000851/https://www.dosdays.co.uk/topics/laptop_displays.php&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Flash of unstyled content (FOUC)</title>
     <id>https://lzon.ca/posts/curio/9</id>
@@ -458,6 +489,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260516233346/https://en.wikipedia.org/wiki/Flash_of_unstyled_content&quot;&gt;https://web.archive.org/web/20260516233346/https://en.wikipedia.org/wiki/Flash_of_unstyled_content&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Let me pay for Firefox</title>
     <id>https://lzon.ca/posts/curio/8</id>
@@ -473,6 +505,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260219121230/https://discourse.mozilla.org/t/let-me-pay-for-firefox/141297&quot;&gt;https://web.archive.org/web/20260219121230/https://discourse.mozilla.org/t/let-me-pay-for-firefox/141297&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Writing Toy Software Is A Joy</title>
     <id>https://lzon.ca/posts/curio/7</id>
@@ -487,6 +520,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260311040624/https://blog.jsbarretto.com/post/software-is-joy&quot;&gt;https://web.archive.org/web/20260311040624/https://blog.jsbarretto.com/post/software-is-joy&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>The Intelligence Curse</title>
     <id>https://lzon.ca/posts/curio/6</id>
@@ -502,6 +536,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260116021436/https://intelligence-curse.ai/&quot;&gt;https://web.archive.org/web/20260116021436/https://intelligence-curse.ai/&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Build Your Own Text Editor</title>
     <id>https://lzon.ca/posts/curio/5</id>
@@ -515,6 +550,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260421124214/https://viewsourcecode.org/snaptoken/kilo/index.html&quot;&gt;https://web.archive.org/web/20260421124214/https://viewsourcecode.org/snaptoken/kilo/index.html&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Windows NT vs. Unix - A design comparison</title>
     <id>https://lzon.ca/posts/curio/4</id>
@@ -528,6 +564,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260220164156/https://blogsystem5.substack.com/p/windows-nt-vs-unix-design&quot;&gt;https://web.archive.org/web/20260220164156/https://blogsystem5.substack.com/p/windows-nt-vs-unix-design&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Basic Hacks for Kobo E-Readers</title>
     <id>https://lzon.ca/posts/curio/3</id>
@@ -542,6 +579,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260508151936/https://www.linux-magazine.com/Online/Features/Basic-Hacks-for-Kobo-E-Readers&quot;&gt;https://web.archive.org/web/20260508151936/https://www.linux-magazine.com/Online/Features/Basic-Hacks-for-Kobo-E-Readers&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Ship Software That Does Nothing</title>
     <id>https://lzon.ca/posts/curio/2</id>
@@ -555,6 +593,7 @@ also published as a book.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260129061230/https://kerrick.blog/articles/2025/ship-software-that-does-nothing/&quot;&gt;https://web.archive.org/web/20260129061230/https://kerrick.blog/articles/2025/ship-software-that-does-nothing/&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>How to build your resume with an SSG</title>
     <id>https://lzon.ca/posts/curio/1</id>

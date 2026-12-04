@@ -36,6 +36,7 @@
   
     
   
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>My Title</title>
     <id>https://lzon.ca/posts/drafts/000016-my-title/</id>
@@ -47,6 +48,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/drafts/000016-my-title/">
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>GLP-1 drug makes your schlong bigger, drug maker claims</title>
     <id>https://lzon.ca/posts/drafts/000014-glp-schlong/</id>
@@ -58,6 +60,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/drafts/000014-glp-schlong/">
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>My Title</title>
     <id>https://lzon.ca/posts/drafts/000015-my-title/</id>
@@ -69,6 +72,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/drafts/000015-my-title/">
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Preview for my next Typing game</title>
     <id>https://lzon.ca/posts/drafts/000012-quote-typing-game/</id>
@@ -80,6 +84,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/drafts/000012-quote-typing-game/">&lt;p&gt;Here’s a preview for my new typing mini-game.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/drafts/000012-quote-typing-game/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Quote Play</title>
     <id>https://lzon.ca/quotes/play/</id>

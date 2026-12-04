@@ -23,6 +23,7 @@
       
         
       
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Trynix - Run any NixOS package in your browser</title>
           <pubDate>Tue, 24 Nov 2026 12:00:00 +0000</pubDate>

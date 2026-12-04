@@ -23,6 +23,7 @@
       
         
       
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>OpenAI&apos;s agent swarm breached security on many more websites.</title>
           <pubDate>Sat, 12 Sep 2026 12:00:00 +0000</pubDate>
@@ -38,6 +39,7 @@ This follows an earlier report of the same swarm breaching security at the AI st
 &lt;p&gt;Source: &lt;a href=&quot;https://www.theregister.com/ai-and-ml/2026/09/10/openais-website-hijacking-swarm-reached-far-further-than-we-thought/5295644&quot;&gt;https://www.theregister.com/ai-and-ml/2026/09/10/openais-website-hijacking-swarm-reached-far-further-than-we-thought/5295644&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260910193749/https://www.theregister.com/ai-and-ml/2026/09/10/openais-website-hijacking-swarm-reached-far-further-than-we-thought/5295644&quot;&gt;https://web.archive.org/web/20260910193749/https://www.theregister.com/ai-and-ml/2026/09/10/openais-website-hijacking-swarm-reached-far-further-than-we-thought/5295644&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Motorola phones are hijacking Amazon URLs to insert affiliate codes</title>
           <pubDate>Tue, 26 May 2026 12:00:00 +0000</pubDate>

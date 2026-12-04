@@ -36,6 +36,7 @@
   
     
   
+  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
   <entry>
     <title>Trynix - Run any NixOS package in your browser</title>
     <id>https://lzon.ca/posts/curio/39</id>

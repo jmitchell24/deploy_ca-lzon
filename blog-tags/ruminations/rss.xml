@@ -23,16 +23,8 @@
       
         
       
-      <item>
-          <title>Twenty Twenty Six</title>
-          <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
-          <author>Lzon</author>
-          <link>https://lzon.ca/posts/blog/000097-my-title/</link>
-          <guid isPermaLink="false">https://lzon.ca/posts/blog/000097-my-title/</guid>
-          <category domain="https://lzon.ca/posts/blog/">Blog</category>
-          <description xml:base="https://lzon.ca/posts/blog/000097-my-title/">&lt;p&gt;Another year that was a year.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/000097-my-title/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
-</description>
-      </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Sleep Well</title>
           <pubDate>Sun, 17 May 2026 12:00:00 +0000</pubDate>
@@ -43,6 +35,7 @@
           <description xml:base="https://lzon.ca/posts/blog/sleep-well/">&lt;p&gt;A small bit of life advice from a professional insomniac.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/sleep-well/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>You need to make your bed</title>
           <pubDate>Tue, 03 Feb 2026 12:00:00 +0000</pubDate>
@@ -53,6 +46,7 @@
           <description xml:base="https://lzon.ca/posts/blog/make-your-bed/">&lt;p&gt;What to do when you are at rock bottom, from someone who’s been there.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/make-your-bed/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Twenty Twenty-Five</title>
           <pubDate>Mon, 24 Nov 2025 12:00:00 +0000</pubDate>
@@ -96,6 +90,7 @@
 
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Gratitude</title>
           <pubDate>Fri, 17 Jan 2025 12:00:00 +0000</pubDate>
@@ -110,6 +105,7 @@
 
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>Precarity</title>
           <pubDate>Wed, 18 Dec 2024 12:00:00 +0000</pubDate>

@@ -23,6 +23,7 @@
       
         
       
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>NVIDIA founder Jensen Huang is a relative of AMD CEO Lisa Su.</title>
           <pubDate>Thu, 12 Nov 2026 12:00:00 +0000</pubDate>
@@ -475,6 +476,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Jensen_Huang&quot;&gt;https://en.wikipedia.org/wiki/Jensen_Huang&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Lisa_Su&quot;&gt;https://en.wikipedia.org/wiki/Lisa_Su&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://www.tomshardware.com/news/jensen-huang-and-lisa-su-family-tree-shows-how-closely-they-are-related&quot;&gt;https://www.tomshardware.com/news/jensen-huang-and-lisa-su-family-tree-shows-how-closely-they-are-related&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
+      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
       <item>
           <title>The term ‘Computer Bug’ was popularized by programmer Grace Hopper after she removed a moth from a malfunctioning computer.</title>
           <pubDate>Wed, 28 Oct 2026 12:00:00 +0000</pubDate>
