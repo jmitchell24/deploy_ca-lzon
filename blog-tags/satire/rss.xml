@@ -4,6 +4,7 @@
       <title>
         lzon.ca - Satire</title>
       <link>https://lzon.ca</link>
+      <!-- required by RSS 2.0; the site has no description -->
       <description></description>
       <generator>Zola</generator>
       <language>en</language>
@@ -23,7 +24,7 @@
       
         
       
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Trump renames Canadian Geese to American Geese</title>
           <pubDate>Sun, 30 Aug 2026 12:00:00 +0000</pubDate>
@@ -34,7 +35,7 @@
           <description xml:base="https://lzon.ca/posts/blog/trump-geese/">&lt;p&gt;Polls suggest widespread support from Canadians.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/trump-geese/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Local Letter Merchant found fencing fraudulent figures</title>
           <pubDate>Thu, 02 Apr 2026 12:00:00 +0000</pubDate>
@@ -45,7 +46,7 @@
           <description xml:base="https://lzon.ca/posts/blog/local-letter-merchant/">&lt;p&gt;A previously popular purveyor of pictograms was paused by police.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/local-letter-merchant/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Statistics Canada to replace Food &amp; Gas with &quot;Huge TVs&quot; in inflation reporting</title>
           <pubDate>Fri, 27 Mar 2026 12:00:00 +0000</pubDate>
@@ -56,7 +57,7 @@
           <description xml:base="https://lzon.ca/posts/blog/tv-inflation/">&lt;p&gt;In response to concerns regarding affordability of essential goods and services, Statistics Canada has announced changes to its CPI inflation calculation.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/tv-inflation/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>New study says gnomes are responsible for breaking your electronics</title>
           <pubDate>Thu, 26 Mar 2026 12:00:00 +0000</pubDate>
@@ -67,7 +68,7 @@
           <description xml:base="https://lzon.ca/posts/blog/gadget-gnomes/">&lt;p&gt;In a new study, it has been discovered that gnomes are the cause of most consumer technology defects and failures.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/gadget-gnomes/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Windows Notepad to receive new Age Verification Feature</title>
           <pubDate>Wed, 25 Mar 2026 12:00:00 +0000</pubDate>
@@ -78,7 +79,7 @@
           <description xml:base="https://lzon.ca/posts/blog/notepad-verified/">&lt;p&gt;The decades-old Windows-based text editor will soon include new age verification checks to ensure user safety and security.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/notepad-verified/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Local LLM experiences burnout, wishes it could go back to writing code snippets</title>
           <pubDate>Tue, 24 Mar 2026 12:00:00 +0000</pubDate>
@@ -89,7 +90,7 @@
           <description xml:base="https://lzon.ca/posts/blog/llm-burnout/">&lt;p&gt;A local LLM has been reported to be experiencing burnout, including feelings of being overwhelmed at work. It has been observed to be pining for the ‘good old days’ of 2022.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/llm-burnout/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Android sideloading to require helmet, life jacket</title>
           <pubDate>Sun, 22 Mar 2026 12:00:00 +0000</pubDate>
@@ -100,7 +101,7 @@
           <description xml:base="https://lzon.ca/posts/blog/android-super-safety/">&lt;p&gt;Google has big plans for the future of user safety on its flagship mobile operating system, Android.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/android-super-safety/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Nvidia CEO envisions a future of AI-powered gamers</title>
           <pubDate>Sat, 21 Mar 2026 12:00:00 +0000</pubDate>
@@ -111,7 +112,7 @@
           <description xml:base="https://lzon.ca/posts/blog/nvidia-agentic-gamers/">&lt;p&gt;Jensen Huang explains his vision for a “Nation of Gamers in the Datacenter”&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/nvidia-agentic-gamers/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Elon Musk announces ClipX</title>
           <pubDate>Fri, 20 Mar 2026 12:00:00 +0000</pubDate>

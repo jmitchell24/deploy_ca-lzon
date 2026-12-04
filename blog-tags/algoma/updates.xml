@@ -15,7 +15,6 @@
   
   
   
-  
 
   
     <!-- updates.xml: newest change first. Each page keyed "<updated, else date>|<path>"
@@ -27,17 +26,21 @@
       
       
       
-    
-      
-      
-      
       
     
       
       
       
       
+      
     
+      
+      
+      
+      
+      
+    
+      
       
       
       
@@ -63,7 +66,7 @@
   
     
   
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Algoma docs and website</title>
     <id>https://lzon.ca/posts/blog/algoma-docs/</id>
@@ -75,7 +78,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/algoma-docs/">&lt;p&gt;A small update for my latest project.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/algoma-docs/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Introducing Algoma Mako</title>
     <id>https://lzon.ca/posts/blog/mako-intro/</id>
@@ -87,7 +90,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/mako-intro/">&lt;p&gt;This is the Mako Runtime, a part of the Algoma Project.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/mako-intro/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>The Algoma Programming Language</title>
     <id>https://lzon.ca/posts/blog/algoma-intro/</id>
@@ -99,7 +102,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/algoma-intro/">&lt;p&gt;Here’s the big project that I’ve been working on for the past few months.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/algoma-intro/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Anonymous Functions</title>
     <id>https://lzon.ca/posts/blog/anonymous-functions/</id>

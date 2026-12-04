@@ -15,7 +15,6 @@
   
   
   
-  
 
   
     <!-- quotes and numbered post types sort by filename, since dates alone aren't unique -->
@@ -36,7 +35,7 @@
   
     
   
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>NVIDIA CEO Jensen Huang Reinstated</title>
     <id>https://lzon.ca/posts/news/36</id>
@@ -54,7 +53,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://www.reuters.com/technology/nvidia-reinstates-jensen-huang-ceo-2026-11-23/&quot;&gt;https://www.reuters.com/technology/nvidia-reinstates-jensen-huang-ceo-2026-11-23/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://www.reuters.com/business/nvidia-board-forms-committee-national-security-export-control-oversight-2026-11-17/&quot;&gt;https://www.reuters.com/business/nvidia-board-forms-committee-national-security-export-control-oversight-2026-11-17/&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Jensen Huang resigns as CEO of NVIDIA</title>
     <id>https://lzon.ca/posts/news/34</id>
@@ -72,7 +71,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://variety.com/2026/biz/news/nvidia-ceo-jensen-huang-resigns-affairs-alleged-chinese-spy-1236945653/?utm_id=97758_v0_s00_e0_tv4&quot;&gt;https://variety.com/2026/biz/news/nvidia-ceo-jensen-huang-resigns-affairs-alleged-chinese-spy-1236945653/?utm_id=97758_v0_s00_e0_tv4&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://event.technologyreview.com/emtech-digital-2023/speaker/725329/kimberly-powell&quot;&gt;https://event.technologyreview.com/emtech-digital-2023/speaker/725329/kimberly-powell&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://www.nytimes.com/2026/11/06/us/politics/chinese-spy-agency-nvidia-jensen-huang.html&quot;&gt;https://www.nytimes.com/2026/11/06/us/politics/chinese-spy-agency-nvidia-jensen-huang.html&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Jensen_Huang_spying_scandal&quot;&gt;https://en.wikipedia.org/wiki/Jensen_Huang_spying_scandal&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Tesla Cybertruck to be discontinued in 2027</title>
     <id>https://lzon.ca/posts/news/33</id>
@@ -94,7 +93,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://x.com/elonmusk/status/2118591788701421573&quot;&gt;https://x.com/elonmusk/status/2118591788701421573&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://globalnews.ca/news/12139757/tesla-cybertruck-wind-down-production/&quot;&gt;https://globalnews.ca/news/12139757/tesla-cybertruck-wind-down-production/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Tesla_Cybertruck&quot;&gt;https://en.wikipedia.org/wiki/Tesla_Cybertruck&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Waymo to expand Robo-taxi service into Canada</title>
     <id>https://lzon.ca/posts/news/28</id>
@@ -110,7 +109,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://techcrunch.com/2026/10/16/waymos-robotaxis-are-headed-to-canada/&quot;&gt;https://techcrunch.com/2026/10/16/waymos-robotaxis-are-headed-to-canada/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20261017110344/https://techcrunch.com/2026/10/16/waymos-robotaxis-are-headed-to-canada/&quot;&gt;https://web.archive.org/web/20261017110344/https://techcrunch.com/2026/10/16/waymos-robotaxis-are-headed-to-canada/&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Meta to build cloud compute business to recoup its massive AI investment</title>
     <id>https://lzon.ca/posts/news/23</id>
@@ -127,7 +126,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://www.fool.com/investing/2026/07/03/meta-is-reportedly-building-a-cloud-business-to-ri/&quot;&gt;https://www.fool.com/investing/2026/07/03/meta-is-reportedly-building-a-cloud-business-to-ri/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260703184337/https://www.fool.com/investing/2026/07/03/meta-is-reportedly-building-a-cloud-business-to-ri/&quot;&gt;https://web.archive.org/web/20260703184337/https://www.fool.com/investing/2026/07/03/meta-is-reportedly-building-a-cloud-business-to-ri/&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Elon Musk becomes world&apos;s first trillionaire</title>
     <id>https://lzon.ca/posts/news/19</id>
@@ -143,7 +142,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://apnews.com/article/musk-spacex-tesla-ipo-trillionaire-billionaire-worth-rockets-7723f82b6063a9a17c194e25982cd66d&quot;&gt;https://apnews.com/article/musk-spacex-tesla-ipo-trillionaire-billionaire-worth-rockets-7723f82b6063a9a17c194e25982cd66d&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260612124718/https://apnews.com/article/musk-spacex-tesla-ipo-trillionaire-billionaire-worth-rockets-7723f82b6063a9a17c194e25982cd66d&quot;&gt;https://web.archive.org/web/20260612124718/https://apnews.com/article/musk-spacex-tesla-ipo-trillionaire-billionaire-worth-rockets-7723f82b6063a9a17c194e25982cd66d&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Corsair to source DRAM chips from Chinese fab</title>
     <id>https://lzon.ca/posts/news/15</id>
@@ -158,7 +157,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://www.tomshardware.com/pc-components/ddr5/chinese-memory-maker-cxmt-enters-the-mainstream-consumer-memory-with-corsair-vengeance-ddr5-kit-chinese-made-dram-emerges-as-an-antidote-for-crushing-shortages&quot;&gt;https://www.tomshardware.com/pc-components/ddr5/chinese-memory-maker-cxmt-enters-the-mainstream-consumer-memory-with-corsair-vengeance-ddr5-kit-chinese-made-dram-emerges-as-an-antidote-for-crushing-shortages&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260523052449/https://www.tomshardware.com/pc-components/ddr5/chinese-memory-maker-cxmt-enters-the-mainstream-consumer-memory-with-corsair-vengeance-ddr5-kit-chinese-made-dram-emerges-as-an-antidote-for-crushing-shortages&quot;&gt;https://web.archive.org/web/20260523052449/https://www.tomshardware.com/pc-components/ddr5/chinese-memory-maker-cxmt-enters-the-mainstream-consumer-memory-with-corsair-vengeance-ddr5-kit-chinese-made-dram-emerges-as-an-antidote-for-crushing-shortages&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Starbucks scraps AI inventory tool across North America</title>
     <id>https://lzon.ca/posts/news/12</id>
@@ -178,7 +177,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://www.reuters.com/business/starbucks-scraps-ai-inventory-tool-across-north-america-2026-05-21/&quot;&gt;https://www.reuters.com/business/starbucks-scraps-ai-inventory-tool-across-north-america-2026-05-21/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260522025326/https://www.reuters.com/business/starbucks-scraps-ai-inventory-tool-across-north-america-2026-05-21/&quot;&gt;https://web.archive.org/web/20260522025326/https://www.reuters.com/business/starbucks-scraps-ai-inventory-tool-across-north-america-2026-05-21/&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Cisco posts record revenue, then cuts 4,000 jobs</title>
     <id>https://lzon.ca/posts/news/8</id>

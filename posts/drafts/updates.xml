@@ -15,7 +15,6 @@
   
   
   
-  
 
   
     <!-- updates.xml: newest change first. Each page keyed "<updated, else date>|<path>"
@@ -27,22 +26,27 @@
       
       
       
-    
-      
-      
-      
       
     
       
       
       
       
+      
+    
+      
+      
+      
+      
+      
     
       
       
       
       
+      
     
+      
       
       
       
@@ -68,7 +72,7 @@
   
     
   
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>My Title</title>
     <id>https://lzon.ca/posts/drafts/000016-my-title/</id>
@@ -80,7 +84,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/drafts/000016-my-title/">
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>My Title</title>
     <id>https://lzon.ca/posts/drafts/000015-my-title/</id>
@@ -92,7 +96,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/drafts/000015-my-title/">
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>GLP-1 drug makes your schlong bigger, drug maker claims</title>
     <id>https://lzon.ca/posts/drafts/000014-glp-schlong/</id>
@@ -104,7 +108,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/drafts/000014-glp-schlong/">
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Quote Play</title>
     <id>https://lzon.ca/quotes/play/</id>
@@ -3338,7 +3342,7 @@ SOFTWARE.
 
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Preview for my next Typing game</title>
     <id>https://lzon.ca/posts/drafts/000012-quote-typing-game/</id>

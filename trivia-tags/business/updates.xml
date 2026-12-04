@@ -15,7 +15,6 @@
   
   
   
-  
 
   
     <!-- updates.xml: newest change first. Each page keyed "<updated, else date>|<path>"
@@ -27,7 +26,9 @@
       
       
       
+      
     
+      
       
       
       
@@ -53,7 +54,7 @@
   
     
   
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>The government of Japan briefly restricted exports of the PlayStation 2 fearing its military applications.</title>
     <id>https://lzon.ca/posts/trivia/13</id>
@@ -76,7 +77,16 @@
 &lt;style&gt;
     #fog-stage {
         position: fixed;
-        inset: 0;
+        top: 0;
+        left: 0;
+        right: 0;
+        /* The large viewport (as if the mobile browser&apos;s toolbar were hidden), not
+           inset: 0. With inset the stage follows the visible area, which grows when
+           the toolbar slides away mid-scroll: the canvas resized and re-rendered with
+           a visible snap (Firefox Android). At lvh it never changes size; while the
+           toolbar shows, its bottom just sits under it. */
+        height: 100vh;
+        height: 100lvh;
         z-index: -1;
         pointer-events: none;
         /* Starts hidden; the script fades it in after the first frame. */
@@ -1109,7 +1119,7 @@ l300 2 25 26 26 25 3 378 c5 468 -5 601 -48 689 -51 103 -150 174 -269 194
 &lt;p&gt;Source: &lt;a href=&quot;https://www.gamedeveloper.com/game-platforms/loosened-controls&quot;&gt;https://www.gamedeveloper.com/game-platforms/loosened-controls&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://www.theregister.com/on-prem/2000/04/18/playstation-2-export-limit-lifted/766498&quot;&gt;https://www.theregister.com/on-prem/2000/04/18/playstation-2-export-limit-lifted/766498&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/PlayStation_2&quot;&gt;https://en.wikipedia.org/wiki/PlayStation_2&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>NVIDIA founder Jensen Huang is a relative of AMD CEO Lisa Su.</title>
     <id>https://lzon.ca/posts/trivia/10</id>

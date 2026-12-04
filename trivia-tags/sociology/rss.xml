@@ -4,6 +4,7 @@
       <title>
         lzon.ca - Sociology</title>
       <link>https://lzon.ca</link>
+      <!-- required by RSS 2.0; the site has no description -->
       <description></description>
       <generator>Zola</generator>
       <language>en</language>
@@ -23,7 +24,7 @@
       
         
       
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>The Pygmalion Effect is a psychological phenomemon in which placing high expectations on someone leads
 to their better performance.</title>
@@ -43,7 +44,7 @@ Conversely, children who were expected to perform poorly by their teachers had l
 &lt;p&gt;Source: &lt;a href=&quot;https://example.org&quot;&gt;https://example.org&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Pygmalion_effect&quot;&gt;https://en.wikipedia.org/wiki/Pygmalion_effect&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Pygmalion_(mythology)&quot;&gt;https://en.wikipedia.org/wiki/Pygmalion_(mythology)&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>The Batman effect describes a spontaneous event that triggers prosocial behavior.</title>
           <pubDate>Wed, 21 Oct 2026 12:00:00 +0000</pubDate>

@@ -7,7 +7,16 @@
 <style>
     #fog-stage {
         position: fixed;
-        inset: 0;
+        top: 0;
+        left: 0;
+        right: 0;
+        /* The large viewport (as if the mobile browser's toolbar were hidden), not
+           inset: 0. With inset the stage follows the visible area, which grows when
+           the toolbar slides away mid-scroll: the canvas resized and re-rendered with
+           a visible snap (Firefox Android). At lvh it never changes size; while the
+           toolbar shows, its bottom just sits under it. */
+        height: 100vh;
+        height: 100lvh;
         z-index: -1;
         pointer-events: none;
         /* Starts hidden; the script fades it in after the first frame. */

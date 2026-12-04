@@ -15,7 +15,6 @@
   
   
   
-  
 
   
     <!-- quotes and numbered post types sort by filename, since dates alone aren't unique -->
@@ -36,7 +35,7 @@
   
     
   
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Waymo to expand Robo-taxi service into Canada</title>
     <id>https://lzon.ca/posts/news/28</id>
@@ -52,7 +51,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://techcrunch.com/2026/10/16/waymos-robotaxis-are-headed-to-canada/&quot;&gt;https://techcrunch.com/2026/10/16/waymos-robotaxis-are-headed-to-canada/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20261017110344/https://techcrunch.com/2026/10/16/waymos-robotaxis-are-headed-to-canada/&quot;&gt;https://web.archive.org/web/20261017110344/https://techcrunch.com/2026/10/16/waymos-robotaxis-are-headed-to-canada/&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Trump renames Lake Ontario as &apos;Lake America&apos;</title>
     <id>https://lzon.ca/posts/news/25</id>
@@ -69,7 +68,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://www.cbc.ca/news/world/trump-lake-ontario-america-9.7322947&quot;&gt;https://www.cbc.ca/news/world/trump-lake-ontario-america-9.7322947&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260827174105/https://www.cbc.ca/news/world/trump-lake-ontario-america-9.7322947&quot;&gt;https://web.archive.org/web/20260827174105/https://www.cbc.ca/news/world/trump-lake-ontario-america-9.7322947&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>First Chinese-made EVs arrive in Canada under deal Carney struck with Xi</title>
     <id>https://lzon.ca/posts/news/16</id>

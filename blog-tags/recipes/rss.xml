@@ -4,6 +4,7 @@
       <title>
         lzon.ca - Recipes</title>
       <link>https://lzon.ca</link>
+      <!-- required by RSS 2.0; the site has no description -->
       <description></description>
       <generator>Zola</generator>
       <language>en</language>
@@ -23,7 +24,7 @@
       
         
       
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Chicken Fajita Loaf</title>
           <pubDate>Thu, 12 Mar 2026 12:00:00 +0000</pubDate>
@@ -34,7 +35,7 @@
           <description xml:base="https://lzon.ca/posts/blog/chicken-fajita-loaf/">&lt;p&gt;A new tex-mex recipe that I’ve come up with.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/chicken-fajita-loaf/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Swiss Chalet Dipping Sauce</title>
           <pubDate>Mon, 09 Feb 2026 12:00:00 +0000</pubDate>
@@ -45,7 +46,7 @@
           <description xml:base="https://lzon.ca/posts/blog/swiss-chalet-sauce/">&lt;p&gt;A copycat recipe for Swiss Chalet Chicken Sauce.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/swiss-chalet-sauce/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Antojitos</title>
           <pubDate>Wed, 28 Jan 2026 12:00:00 +0000</pubDate>
@@ -56,7 +57,7 @@
           <description xml:base="https://lzon.ca/posts/blog/antojitos/">&lt;p&gt;An easy and tasty tex-mex appetizer.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/antojitos/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Pollo Sabrosa</title>
           <pubDate>Sun, 18 May 2025 12:00:00 +0000</pubDate>
@@ -67,7 +68,7 @@
           <description xml:base="https://lzon.ca/posts/blog/pollo-sabrosa/">&lt;p&gt;A new recipe. Made just with ingredients I had lying around.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/pollo-sabrosa/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Barb&apos;s Beef Stroganoff</title>
           <pubDate>Sat, 19 Apr 2025 12:00:00 +0000</pubDate>
@@ -78,7 +79,7 @@
           <description xml:base="https://lzon.ca/posts/blog/barbs-beef-stroganoff/">&lt;p&gt;The classic European dish.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/barbs-beef-stroganoff/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Barb&apos;s Bodacious Banana Bread</title>
           <pubDate>Wed, 26 Mar 2025 12:00:00 +0000</pubDate>
@@ -114,7 +115,7 @@
 
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Jollof Meat Filling</title>
           <pubDate>Wed, 19 Mar 2025 12:00:00 +0000</pubDate>
@@ -143,7 +144,7 @@
 
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Baked Lemon Pepper Pork</title>
           <pubDate>Mon, 17 Mar 2025 12:00:00 +0000</pubDate>
@@ -174,7 +175,7 @@
 
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Jollof Seasoning</title>
           <pubDate>Mon, 17 Mar 2025 12:00:00 +0000</pubDate>
@@ -201,7 +202,7 @@
 
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Baked Jollof Rice</title>
           <pubDate>Sun, 22 Sep 2024 12:00:00 +0000</pubDate>
@@ -258,7 +259,7 @@ I found from &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; h
 
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Baked Cajun Pork</title>
           <pubDate>Sun, 08 Sep 2024 12:00:00 +0000</pubDate>
@@ -269,7 +270,7 @@ I found from &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; h
           <description xml:base="https://lzon.ca/posts/blog/baked-cajun-pork/">&lt;p&gt;A simple and flavorful weeknight recipe with a bit if spiciness.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/baked-cajun-pork/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Baked Curry Pork</title>
           <pubDate>Sun, 08 Sep 2024 12:00:00 +0000</pubDate>
@@ -280,7 +281,7 @@ I found from &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; h
           <description xml:base="https://lzon.ca/posts/blog/baked-curry-pork/">&lt;p&gt;A good weeknight meal with India-style flavor. It can be made from scratch in less than 2 hours.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/baked-curry-pork/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Creamy Garlic Pasta</title>
           <pubDate>Sun, 18 Aug 2024 12:00:00 +0000</pubDate>
@@ -318,7 +319,7 @@ it isn’t particularly nutritious.&lt;/p&gt;
 
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Baked Beans &amp; Rice</title>
           <pubDate>Sat, 17 Aug 2024 12:00:00 +0000</pubDate>
@@ -329,7 +330,7 @@ it isn’t particularly nutritious.&lt;/p&gt;
           <description xml:base="https://lzon.ca/posts/blog/baked-beans-and-rice/">&lt;p&gt;Simple, quick, filling, tasty. A great addition to any weeknight meal.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/baked-beans-and-rice/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Black Bean Burgers</title>
           <pubDate>Sat, 17 Aug 2024 12:00:00 +0000</pubDate>
@@ -340,7 +341,7 @@ it isn’t particularly nutritious.&lt;/p&gt;
           <description xml:base="https://lzon.ca/posts/blog/black-bean-burgers/">&lt;p&gt;A good meat-free burger recipe. Flavorful and filling.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/black-bean-burgers/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Cajun Seasoning</title>
           <pubDate>Sat, 17 Aug 2024 12:00:00 +0000</pubDate>
@@ -351,7 +352,7 @@ it isn’t particularly nutritious.&lt;/p&gt;
           <description xml:base="https://lzon.ca/posts/blog/cajun-seasoning/">&lt;p&gt;My favorite spice mix.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cajun-seasoning/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Gingerbread</title>
           <pubDate>Sat, 17 Aug 2024 12:00:00 +0000</pubDate>
@@ -362,7 +363,7 @@ it isn’t particularly nutritious.&lt;/p&gt;
           <description xml:base="https://lzon.ca/posts/blog/ginger-bread/">&lt;p&gt;Just a good and easy-to-follow Gingerbread recipe, in case you need one.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/ginger-bread/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Ginger Pork Stir Fry</title>
           <pubDate>Sat, 17 Aug 2024 12:00:00 +0000</pubDate>
@@ -405,7 +406,7 @@ it isn’t particularly nutritious.&lt;/p&gt;
 
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Peanut Hummus</title>
           <pubDate>Sat, 17 Aug 2024 12:00:00 +0000</pubDate>
@@ -431,7 +432,7 @@ me how I know 😉).&lt;/p&gt;
 
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Zucchini Pizza Casserole</title>
           <pubDate>Sat, 17 Aug 2024 12:00:00 +0000</pubDate>

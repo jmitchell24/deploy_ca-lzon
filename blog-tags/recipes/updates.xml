@@ -15,7 +15,6 @@
   
   
   
-  
 
   
     <!-- updates.xml: newest change first. Each page keyed "<updated, else date>|<path>"
@@ -27,17 +26,9 @@
       
       
       
-    
-      
-      
-      
       
     
       
-      
-      
-      
-    
       
       
       
@@ -47,17 +38,9 @@
       
       
       
-    
-      
-      
-      
       
     
       
-      
-      
-      
-    
       
       
       
@@ -67,17 +50,9 @@
       
       
       
-    
-      
-      
-      
       
     
       
-      
-      
-      
-    
       
       
       
@@ -87,17 +62,9 @@
       
       
       
-    
-      
-      
-      
       
     
       
-      
-      
-      
-    
       
       
       
@@ -107,17 +74,69 @@
       
       
       
-    
-      
-      
-      
       
     
       
       
       
       
+      
     
+      
+      
+      
+      
+      
+    
+      
+      
+      
+      
+      
+    
+      
+      
+      
+      
+      
+    
+      
+      
+      
+      
+      
+    
+      
+      
+      
+      
+      
+    
+      
+      
+      
+      
+      
+    
+      
+      
+      
+      
+      
+    
+      
+      
+      
+      
+      
+    
+      
+      
+      
+      
+      
+    
+      
       
       
       
@@ -143,7 +162,7 @@
   
     
   
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Swiss Chalet Dipping Sauce</title>
     <id>https://lzon.ca/posts/blog/swiss-chalet-sauce/</id>
@@ -155,7 +174,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/swiss-chalet-sauce/">&lt;p&gt;A copycat recipe for Swiss Chalet Chicken Sauce.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/swiss-chalet-sauce/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Baked Lemon Pepper Pork</title>
     <id>https://lzon.ca/posts/blog/baked-lemon-pepper-pork/</id>
@@ -187,7 +206,7 @@
 
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Baked Curry Pork</title>
     <id>https://lzon.ca/posts/blog/baked-curry-pork/</id>
@@ -199,7 +218,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/baked-curry-pork/">&lt;p&gt;A good weeknight meal with India-style flavor. It can be made from scratch in less than 2 hours.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/baked-curry-pork/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Cajun Seasoning</title>
     <id>https://lzon.ca/posts/blog/cajun-seasoning/</id>
@@ -211,7 +230,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/cajun-seasoning/">&lt;p&gt;My favorite spice mix.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/cajun-seasoning/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Zucchini Pizza Casserole</title>
     <id>https://lzon.ca/posts/blog/zucchini-pizza-caserole/</id>
@@ -245,7 +264,7 @@
 
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Gingerbread</title>
     <id>https://lzon.ca/posts/blog/ginger-bread/</id>
@@ -257,7 +276,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/ginger-bread/">&lt;p&gt;Just a good and easy-to-follow Gingerbread recipe, in case you need one.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/ginger-bread/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Pollo Sabrosa</title>
     <id>https://lzon.ca/posts/blog/pollo-sabrosa/</id>
@@ -269,7 +288,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/pollo-sabrosa/">&lt;p&gt;A new recipe. Made just with ingredients I had lying around.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/pollo-sabrosa/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Barb&apos;s Beef Stroganoff</title>
     <id>https://lzon.ca/posts/blog/barbs-beef-stroganoff/</id>
@@ -281,7 +300,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/barbs-beef-stroganoff/">&lt;p&gt;The classic European dish.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/barbs-beef-stroganoff/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Baked Cajun Pork</title>
     <id>https://lzon.ca/posts/blog/baked-cajun-pork/</id>
@@ -293,7 +312,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/baked-cajun-pork/">&lt;p&gt;A simple and flavorful weeknight recipe with a bit if spiciness.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/baked-cajun-pork/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Baked Beans &amp; Rice</title>
     <id>https://lzon.ca/posts/blog/baked-beans-and-rice/</id>
@@ -305,7 +324,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/baked-beans-and-rice/">&lt;p&gt;Simple, quick, filling, tasty. A great addition to any weeknight meal.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/baked-beans-and-rice/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Chicken Fajita Loaf</title>
     <id>https://lzon.ca/posts/blog/chicken-fajita-loaf/</id>
@@ -317,7 +336,7 @@
     <content type="html" xml:base="https://lzon.ca/posts/blog/chicken-fajita-loaf/">&lt;p&gt;A new tex-mex recipe that I’ve come up with.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/chicken-fajita-loaf/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Creamy Garlic Pasta</title>
     <id>https://lzon.ca/posts/blog/creamy-garlic-pasta/</id>
@@ -356,7 +375,7 @@ it isn’t particularly nutritious.&lt;/p&gt;
 
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Antojitos</title>
     <id>https://lzon.ca/posts/blog/antojitos/</id>
@@ -368,7 +387,7 @@ it isn’t particularly nutritious.&lt;/p&gt;
     <content type="html" xml:base="https://lzon.ca/posts/blog/antojitos/">&lt;p&gt;An easy and tasty tex-mex appetizer.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/antojitos/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Barb&apos;s Bodacious Banana Bread</title>
     <id>https://lzon.ca/posts/blog/barbs-banana-bread/</id>
@@ -405,7 +424,7 @@ it isn’t particularly nutritious.&lt;/p&gt;
 
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Peanut Hummus</title>
     <id>https://lzon.ca/posts/blog/peanut-hummus/</id>
@@ -432,7 +451,7 @@ me how I know 😉).&lt;/p&gt;
 
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Jollof Meat Filling</title>
     <id>https://lzon.ca/posts/blog/jollof-meat-filling/</id>
@@ -462,7 +481,7 @@ me how I know 😉).&lt;/p&gt;
 
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Jollof Seasoning</title>
     <id>https://lzon.ca/posts/blog/jollof-seasoning/</id>
@@ -490,7 +509,7 @@ me how I know 😉).&lt;/p&gt;
 
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Baked Jollof Rice</title>
     <id>https://lzon.ca/posts/blog/jollof-baked-rice/</id>
@@ -548,7 +567,7 @@ I found from &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; h
 
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Ginger Pork Stir Fry</title>
     <id>https://lzon.ca/posts/blog/ginger-pork-stir-fry/</id>
@@ -592,7 +611,7 @@ I found from &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; h
 
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Black Bean Burgers</title>
     <id>https://lzon.ca/posts/blog/black-bean-burgers/</id>

@@ -15,7 +15,6 @@
   
   
   
-  
 
   
     <!-- updates.xml: newest change first. Each page keyed "<updated, else date>|<path>"
@@ -27,12 +26,15 @@
       
       
       
-    
-      
-      
-      
       
     
+      
+      
+      
+      
+      
+    
+      
       
       
       
@@ -58,7 +60,7 @@
   
     
   
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Among all species Humans are one of the best at long-distance endurance running.</title>
     <id>https://lzon.ca/posts/trivia/6</id>
@@ -598,7 +600,7 @@ succumb to exhaustion, overheating or injury.&lt;/p&gt;
 &lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Endurance_running_hypothesis&quot;&gt;https://en.wikipedia.org/wiki/Endurance_running_hypothesis&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Persistence_hunting&quot;&gt;https://en.wikipedia.org/wiki/Persistence_hunting&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://www.ucdavis.edu/blog/humans-are-born-run&quot;&gt;https://www.ucdavis.edu/blog/humans-are-born-run&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>The Pygmalion Effect is a psychological phenomemon in which placing high expectations on someone leads
 to their better performance.</title>
@@ -619,7 +621,7 @@ Conversely, children who were expected to perform poorly by their teachers had l
 &lt;p&gt;Source: &lt;a href=&quot;https://example.org&quot;&gt;https://example.org&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Pygmalion_effect&quot;&gt;https://en.wikipedia.org/wiki/Pygmalion_effect&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Pygmalion_(mythology)&quot;&gt;https://en.wikipedia.org/wiki/Pygmalion_(mythology)&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>People can be Ambiverted, meaning they are equal parts Introverted and Extroverted.</title>
     <id>https://lzon.ca/posts/trivia/4</id>

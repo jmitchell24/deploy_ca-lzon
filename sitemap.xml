@@ -31,6 +31,12 @@
         <loc>https://lzon.ca/blog-tags/guides/page/1/</loc>
     </url>
     <url>
+        <loc>https://lzon.ca/blog-tags/journal/</loc>
+    </url>
+    <url>
+        <loc>https://lzon.ca/blog-tags/journal/page/1/</loc>
+    </url>
+    <url>
         <loc>https://lzon.ca/blog-tags/marginalia/</loc>
     </url>
     <url>
@@ -47,12 +53,6 @@
     </url>
     <url>
         <loc>https://lzon.ca/blog-tags/recipes/page/2/</loc>
-    </url>
-    <url>
-        <loc>https://lzon.ca/blog-tags/ruminations/</loc>
-    </url>
-    <url>
-        <loc>https://lzon.ca/blog-tags/ruminations/page/1/</loc>
     </url>
     <url>
         <loc>https://lzon.ca/blog-tags/satire/</loc>
@@ -1017,6 +1017,10 @@
         <lastmod>2026-12-03</lastmod>
     </url>
     <url>
+        <loc>https://lzon.ca/posts/trivia/000014/</loc>
+        <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
         <loc>https://lzon.ca/posts/trivia/00009/</loc>
         <lastmod>2026-11-01</lastmod>
     </url>
@@ -1201,6 +1205,10 @@
     <url>
         <loc>https://lzon.ca/quotes/000245/</loc>
         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+        <loc>https://lzon.ca/quotes/000246/</loc>
+        <lastmod>2026-12-04</lastmod>
     </url>
     <url>
         <loc>https://lzon.ca/quotes/play/</loc>

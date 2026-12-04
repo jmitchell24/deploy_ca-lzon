@@ -4,6 +4,7 @@
       <title>
         lzon.ca - Games</title>
       <link>https://lzon.ca</link>
+      <!-- required by RSS 2.0; the site has no description -->
       <description></description>
       <generator>Zola</generator>
       <language>en</language>
@@ -23,7 +24,7 @@
       
         
       
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>My next mini-game</title>
           <pubDate>Sat, 28 Nov 2026 12:00:00 +0000</pubDate>

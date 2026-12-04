@@ -97,100 +97,100 @@ check ops[0](10) == 11 "10a: lambda in array, element 0"
 check ops[1](10) == 9  "10b: lambda in array, element 1"
 
 
-print "all lambda checks passed"' data-code-lang=algoma><pre class="giallo z-code"><code data-lang=Algoma><span class=giallo-l><span aria-hidden=true class=giallo-ln> 1</span><span class=z-comment>//</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln> 2</span><span class=z-comment>// Lambda Test </span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln> 3</span><span class=z-comment>//</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln> 4</span><span class=z-comment>// Demo / regression test for `fn` lambda expressions (bundle B:</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln> 5</span><span class=z-comment>// `fn` keyword + `->` arrow, with bare-param and zero-param shortcuts,</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln> 6</span><span class=z-comment>// expression-or-block body).</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln> 7</span><span class=z-comment>//</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln> 8</span><span class=z-comment>// Grammar:</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln> 9</span><span class=z-comment>//   lambda := "fn" params "->" body</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>10</span><span class=z-comment>//   params := ø | IDENTIFIER | "(" (IDENTIFIER ("," IDENTIFIER)*)? ")"</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>11</span><span class=z-comment>//   body   := expression            // implicit return</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>12</span><span class=z-comment>//           | "{" block "}"         // explicit return; nil if none</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>13</span><span class=z-comment>//</span></span>
+print "all lambda checks passed"' data-code-lang=algoma><pre class="giallo z-code"><code data-lang=plain><span class=giallo-l><span aria-hidden=true class=giallo-ln> 1</span><span>//</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln> 2</span><span>// Lambda Test </span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln> 3</span><span>//</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln> 4</span><span>// Demo / regression test for `fn` lambda expressions (bundle B:</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln> 5</span><span>// `fn` keyword + `->` arrow, with bare-param and zero-param shortcuts,</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln> 6</span><span>// expression-or-block body).</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln> 7</span><span>//</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln> 8</span><span>// Grammar:</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln> 9</span><span>//   lambda := "fn" params "->" body</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>10</span><span>//   params := ø | IDENTIFIER | "(" (IDENTIFIER ("," IDENTIFIER)*)? ")"</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>11</span><span>//   body   := expression            // implicit return</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>12</span><span>//           | "{" block "}"         // explicit return; nil if none</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>13</span><span>//</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>14</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>15</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>16</span><span class=z-comment>// ---------------------------------------------------------------------</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>17</span><span class=z-comment>// 1. bare single parameter, expression body</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>18</span><span class=z-comment>// ---------------------------------------------------------------------</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>19</span><span class=z-keyword>var</span><span> aaa </span><span class=z-keyword>=</span><span class=z-keyword> fn</span><span> x </span><span class=z-keyword>-></span><span> x </span><span class=z-keyword>+</span><span class=z-constant> 1</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>20</span><span class=z-support>check</span><span class=z-variable> aaa</span><span>(</span><span class=z-constant>41</span><span>)</span><span class=z-keyword> ==</span><span class=z-constant> 42</span><span class="z-punctuation z-definition z-string"> "</span><span class=z-string>1: bare param, expression body</span><span class="z-punctuation z-definition z-string">"</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>16</span><span>// ---------------------------------------------------------------------</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>17</span><span>// 1. bare single parameter, expression body</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>18</span><span>// ---------------------------------------------------------------------</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>19</span><span>var aaa = fn x -> x + 1</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>20</span><span>check aaa(41) == 42 "1: bare param, expression body"</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>21</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>22</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>23</span><span class=z-comment>// ---------------------------------------------------------------------</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>24</span><span class=z-comment>// 2. parenthesized parameter list, expression body</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>25</span><span class=z-comment>// ---------------------------------------------------------------------</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>26</span><span class=z-keyword>var</span><span> add </span><span class=z-keyword>=</span><span class=z-keyword> fn</span><span> (</span><span>a</span><span>,</span><span> b</span><span>)</span><span class=z-keyword> -></span><span> a </span><span class=z-keyword>+</span><span> b</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>27</span><span class=z-support>check</span><span class=z-variable> add</span><span>(</span><span class=z-constant>20</span><span>,</span><span class=z-constant> 22</span><span>)</span><span class=z-keyword> ==</span><span class=z-constant> 42</span><span class="z-punctuation z-definition z-string"> "</span><span class=z-string>2: paren params, expression body</span><span class="z-punctuation z-definition z-string">"</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>23</span><span>// ---------------------------------------------------------------------</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>24</span><span>// 2. parenthesized parameter list, expression body</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>25</span><span>// ---------------------------------------------------------------------</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>26</span><span>var add = fn (a, b) -> a + b</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>27</span><span>check add(20, 22) == 42 "2: paren params, expression body"</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>28</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>29</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>30</span><span class=z-comment>// ---------------------------------------------------------------------</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>31</span><span class=z-comment>// 3. empty parameter list  ->  fn ()</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>32</span><span class=z-comment>// ---------------------------------------------------------------------</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>33</span><span class=z-keyword>var</span><span> seven </span><span class=z-keyword>=</span><span class=z-keyword> fn</span><span> (</span><span>)</span><span class=z-keyword> -></span><span class=z-constant> 7</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>34</span><span class=z-support>check</span><span class=z-variable> seven</span><span>(</span><span>)</span><span class=z-keyword> ==</span><span class=z-constant> 7</span><span class="z-punctuation z-definition z-string"> "</span><span class=z-string>3: empty () param list</span><span class="z-punctuation z-definition z-string">"</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>30</span><span>// ---------------------------------------------------------------------</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>31</span><span>// 3. empty parameter list  ->  fn ()</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>32</span><span>// ---------------------------------------------------------------------</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>33</span><span>var seven = fn () -> 7</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>34</span><span>check seven() == 7 "3: empty () param list"</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>35</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>36</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>37</span><span class=z-comment>// ---------------------------------------------------------------------</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>38</span><span class=z-comment>// 4. zero-parameter shortcut  ->  fn -></span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>39</span><span class=z-comment>// ---------------------------------------------------------------------</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>40</span><span class=z-keyword>var</span><span> eight </span><span class=z-keyword>=</span><span class=z-keyword> fn</span><span class=z-keyword> -></span><span class=z-constant> 8</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>41</span><span class=z-support>check</span><span class=z-variable> eight</span><span>(</span><span>)</span><span class=z-keyword> ==</span><span class=z-constant> 8</span><span class="z-punctuation z-definition z-string"> "</span><span class=z-string>4: zero-param shortcut</span><span class="z-punctuation z-definition z-string">"</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>37</span><span>// ---------------------------------------------------------------------</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>38</span><span>// 4. zero-parameter shortcut  ->  fn -></span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>39</span><span>// ---------------------------------------------------------------------</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>40</span><span>var eight = fn -> 8</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>41</span><span>check eight() == 8 "4: zero-param shortcut"</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>42</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>43</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>44</span><span class=z-comment>// ---------------------------------------------------------------------</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>45</span><span class=z-comment>// 5. block body with explicit return</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>46</span><span class=z-comment>// ---------------------------------------------------------------------</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>47</span><span class=z-keyword>var</span><span> square </span><span class=z-keyword>=</span><span class=z-keyword> fn</span><span> (</span><span>x</span><span>)</span><span class=z-keyword> -></span><span> {</span><span class=z-keyword> return</span><span> x </span><span class=z-keyword>*</span><span> x </span><span>}</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>48</span><span class=z-support>check</span><span class=z-variable> square</span><span>(</span><span class=z-constant>9</span><span>)</span><span class=z-keyword> ==</span><span class=z-constant> 81</span><span class="z-punctuation z-definition z-string"> "</span><span class=z-string>5: block body, explicit return</span><span class="z-punctuation z-definition z-string">"</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>44</span><span>// ---------------------------------------------------------------------</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>45</span><span>// 5. block body with explicit return</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>46</span><span>// ---------------------------------------------------------------------</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>47</span><span>var square = fn (x) -> { return x * x }</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>48</span><span>check square(9) == 81 "5: block body, explicit return"</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>49</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>50</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>51</span><span class=z-comment>// ---------------------------------------------------------------------</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>52</span><span class=z-comment>// 6. currying  ->  outer body IS the inner lambda</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>53</span><span class=z-comment>// ---------------------------------------------------------------------</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>54</span><span class=z-keyword>var</span><span> adder </span><span class=z-keyword>=</span><span class=z-keyword> fn</span><span> x </span><span class=z-keyword>-></span><span class=z-keyword> fn</span><span> y </span><span class=z-keyword>-></span><span> x </span><span class=z-keyword>+</span><span> y</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>55</span><span class=z-support>check</span><span class=z-variable> adder</span><span>(</span><span class=z-constant>30</span><span>)</span><span>(</span><span class=z-constant>12</span><span>)</span><span class=z-keyword> ==</span><span class=z-constant> 42</span><span class="z-punctuation z-definition z-string"> "</span><span class=z-string>6: currying, nested expression bodies</span><span class="z-punctuation z-definition z-string">"</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>51</span><span>// ---------------------------------------------------------------------</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>52</span><span>// 6. currying  ->  outer body IS the inner lambda</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>53</span><span>// ---------------------------------------------------------------------</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>54</span><span>var adder = fn x -> fn y -> x + y</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>55</span><span>check adder(30)(12) == 42 "6: currying, nested expression bodies"</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>56</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>57</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>58</span><span class=z-comment>// ---------------------------------------------------------------------</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>59</span><span class=z-comment>// 7. higher-order: lambda passed as an argument</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>60</span><span class=z-comment>// ---------------------------------------------------------------------</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>61</span><span class=z-keyword>fun</span><span class="z-entity z-name"> apply</span><span>(</span><span>f</span><span>,</span><span> n</span><span>)</span><span> {</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>62</span><span class=z-keyword>    return</span><span class=z-variable> f</span><span>(</span><span>n</span><span>)</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>58</span><span>// ---------------------------------------------------------------------</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>59</span><span>// 7. higher-order: lambda passed as an argument</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>60</span><span>// ---------------------------------------------------------------------</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>61</span><span>fun apply(f, n) {</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>62</span><span>    return f(n)</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>63</span><span>}</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>64</span><span class=z-support>check</span><span class=z-variable> apply</span><span>(</span><span class=z-keyword>fn</span><span> v </span><span class=z-keyword>-></span><span> v </span><span class=z-keyword>*</span><span class=z-constant> 2</span><span>,</span><span class=z-constant> 21</span><span>)</span><span class=z-keyword> ==</span><span class=z-constant> 42</span><span class="z-punctuation z-definition z-string"> "</span><span class=z-string>7: lambda passed as argument</span><span class="z-punctuation z-definition z-string">"</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>64</span><span>check apply(fn v -> v * 2, 21) == 42 "7: lambda passed as argument"</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>65</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>66</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>67</span><span class=z-comment>// ---------------------------------------------------------------------</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>68</span><span class=z-comment>// 8. closure: lambda captures an enclosing local</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>69</span><span class=z-comment>// ---------------------------------------------------------------------</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>70</span><span class=z-keyword>fun</span><span class="z-entity z-name"> makeCounter</span><span>(</span><span>)</span><span> {</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>71</span><span class=z-keyword>    var</span><span> count </span><span class=z-keyword>=</span><span class=z-constant> 0</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>72</span><span class=z-keyword>    return</span><span class=z-keyword> fn</span><span class=z-keyword> -></span><span> {</span><span> count </span><span class=z-keyword>=</span><span> count </span><span class=z-keyword>+</span><span class=z-constant> 1</span><span>;</span><span class=z-keyword> return</span><span> count </span><span>}</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>67</span><span>// ---------------------------------------------------------------------</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>68</span><span>// 8. closure: lambda captures an enclosing local</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>69</span><span>// ---------------------------------------------------------------------</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>70</span><span>fun makeCounter() {</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>71</span><span>    var count = 0</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>72</span><span>    return fn -> { count = count + 1; return count }</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>73</span><span>}</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>74</span><span class=z-keyword>var</span><span> next </span><span class=z-keyword>=</span><span class=z-variable> makeCounter</span><span>(</span><span>)</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>75</span><span class=z-support>check</span><span class=z-variable> next</span><span>(</span><span>)</span><span class=z-keyword> ==</span><span class=z-constant> 1</span><span class="z-punctuation z-definition z-string"> "</span><span class=z-string>8a: closure first call</span><span class="z-punctuation z-definition z-string">"</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>76</span><span class=z-support>check</span><span class=z-variable> next</span><span>(</span><span>)</span><span class=z-keyword> ==</span><span class=z-constant> 2</span><span class="z-punctuation z-definition z-string"> "</span><span class=z-string>8b: closure retains captured state</span><span class="z-punctuation z-definition z-string">"</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>77</span><span class=z-support>check</span><span class=z-variable> next</span><span>(</span><span>)</span><span class=z-keyword> ==</span><span class=z-constant> 3</span><span class="z-punctuation z-definition z-string"> "</span><span class=z-string>8c: closure keeps counting</span><span class="z-punctuation z-definition z-string">"</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>74</span><span>var next = makeCounter()</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>75</span><span>check next() == 1 "8a: closure first call"</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>76</span><span>check next() == 2 "8b: closure retains captured state"</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>77</span><span>check next() == 3 "8c: closure keeps counting"</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>78</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>79</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>80</span><span class=z-comment>// ---------------------------------------------------------------------</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>81</span><span class=z-comment>// 9. immediately-invoked lambda</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>82</span><span class=z-comment>// ---------------------------------------------------------------------</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>83</span><span class=z-support>check</span><span> (</span><span class=z-keyword>fn</span><span> x </span><span class=z-keyword>-></span><span> x </span><span class=z-keyword>+</span><span class=z-constant> 5</span><span>)</span><span>(</span><span class=z-constant>37</span><span>)</span><span class=z-keyword> ==</span><span class=z-constant> 42</span><span class="z-punctuation z-definition z-string"> "</span><span class=z-string>9: immediately-invoked lambda</span><span class="z-punctuation z-definition z-string">"</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>80</span><span>// ---------------------------------------------------------------------</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>81</span><span>// 9. immediately-invoked lambda</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>82</span><span>// ---------------------------------------------------------------------</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>83</span><span>check (fn x -> x + 5)(37) == 42 "9: immediately-invoked lambda"</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>84</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>85</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>86</span><span class=z-comment>// ---------------------------------------------------------------------</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>87</span><span class=z-comment>// 10. lambdas inside an array literal; each body stops at ',' / ']'</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>88</span><span class=z-comment>// ---------------------------------------------------------------------</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>89</span><span class=z-keyword>var</span><span> ops </span><span class=z-keyword>=</span><span> [</span><span class=z-keyword>fn</span><span> x </span><span class=z-keyword>-></span><span> x </span><span class=z-keyword>+</span><span class=z-constant> 1</span><span>,</span><span class=z-keyword> fn</span><span> x </span><span class=z-keyword>-></span><span> x </span><span class=z-keyword>-</span><span class=z-constant> 1</span><span>]</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>90</span><span class=z-support>check</span><span> ops</span><span>[</span><span class=z-constant>0</span><span>]</span><span>(</span><span class=z-constant>10</span><span>)</span><span class=z-keyword> ==</span><span class=z-constant> 11</span><span class="z-punctuation z-definition z-string"> "</span><span class=z-string>10a: lambda in array, element 0</span><span class="z-punctuation z-definition z-string">"</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>91</span><span class=z-support>check</span><span> ops</span><span>[</span><span class=z-constant>1</span><span>]</span><span>(</span><span class=z-constant>10</span><span>)</span><span class=z-keyword> ==</span><span class=z-constant> 9</span><span class="z-punctuation z-definition z-string">  "</span><span class=z-string>10b: lambda in array, element 1</span><span class="z-punctuation z-definition z-string">"</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>86</span><span>// ---------------------------------------------------------------------</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>87</span><span>// 10. lambdas inside an array literal; each body stops at ',' / ']'</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>88</span><span>// ---------------------------------------------------------------------</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>89</span><span>var ops = [fn x -> x + 1, fn x -> x - 1]</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>90</span><span>check ops[0](10) == 11 "10a: lambda in array, element 0"</span></span>
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>91</span><span>check ops[1](10) == 9  "10b: lambda in array, element 1"</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>92</span></span>
 <span class=giallo-l><span aria-hidden=true class=giallo-ln>93</span></span>
-<span class=giallo-l><span aria-hidden=true class=giallo-ln>94</span><span class=z-support>print</span><span class="z-punctuation z-definition z-string"> "</span><span class=z-string>all lambda checks passed</span><span class="z-punctuation z-definition z-string">"</span></span></code></pre></div><h3 id=implementation>Implementation</h3><p>It was a shockingly easy feature to implement. I managed to get a quick-and-dirty implementation up and running in under an hour.<p>First I added the new tokens that I’d need, <code>fn</code> and <code>-></code><div class="code-frame animate-on-hover" data-code-text="#define AG_TOKENS(T) \
+<span class=giallo-l><span aria-hidden=true class=giallo-ln>94</span><span>print "all lambda checks passed"</span></span></code></pre></div><h3 id=implementation>Implementation</h3><p>It was a shockingly easy feature to implement. I managed to get a quick-and-dirty implementation up and running in under an hour.<p>First I added the new tokens that I’d need, <code>fn</code> and <code>-></code><div class="code-frame animate-on-hover" data-code-text="#define AG_TOKENS(T) \
     T(FN) \
     T(MINUS_GREATER) 
 // ..." data-code-lang=cpp><pre class="giallo z-code"><code data-lang=cpp><span class=giallo-l><span aria-hidden=true class=giallo-ln>1</span><span class=z-keyword>#</span><span class=z-keyword>define</span><span class="z-entity z-name"> AG_TOKENS</span><span>(</span><span class=z-variable>T</span><span>)</span><span class=z-constant> \</span></span>

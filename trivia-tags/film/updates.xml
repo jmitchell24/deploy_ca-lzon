@@ -15,7 +15,6 @@
   
   
   
-  
 
   
     <!-- updates.xml: newest change first. Each page keyed "<updated, else date>|<path>"
@@ -23,6 +22,7 @@
          the keys sorted, then the pages looked up again in that order -->
     
     
+      
       
       
       
@@ -48,7 +48,7 @@
   
     
   
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>A 3D scan of Nicolas Cage’s skull was used in the 2007 film Ghost Rider.</title>
     <id>https://lzon.ca/posts/trivia/2</id>

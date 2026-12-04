@@ -15,7 +15,6 @@
   
   
   
-  
 
   
     <!-- quotes and numbered post types sort by filename, since dates alone aren't unique -->
@@ -36,7 +35,7 @@
   
     
   
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>OpenAI&apos;s agent swarm breached security on many more websites.</title>
     <id>https://lzon.ca/posts/news/26</id>
@@ -53,7 +52,7 @@ This follows an earlier report of the same swarm breaching security at the AI st
 &lt;p&gt;Source: &lt;a href=&quot;https://www.theregister.com/ai-and-ml/2026/09/10/openais-website-hijacking-swarm-reached-far-further-than-we-thought/5295644&quot;&gt;https://www.theregister.com/ai-and-ml/2026/09/10/openais-website-hijacking-swarm-reached-far-further-than-we-thought/5295644&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260910193749/https://www.theregister.com/ai-and-ml/2026/09/10/openais-website-hijacking-swarm-reached-far-further-than-we-thought/5295644&quot;&gt;https://web.archive.org/web/20260910193749/https://www.theregister.com/ai-and-ml/2026/09/10/openais-website-hijacking-swarm-reached-far-further-than-we-thought/5295644&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Motorola phones are hijacking Amazon URLs to insert affiliate codes</title>
     <id>https://lzon.ca/posts/news/14</id>

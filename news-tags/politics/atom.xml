@@ -15,7 +15,6 @@
   
   
   
-  
 
   
     <!-- quotes and numbered post types sort by filename, since dates alone aren't unique -->
@@ -36,7 +35,7 @@
   
     
   
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Trump renames Lake Ontario as &apos;Lake America&apos;</title>
     <id>https://lzon.ca/posts/news/25</id>
@@ -53,7 +52,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://www.cbc.ca/news/world/trump-lake-ontario-america-9.7322947&quot;&gt;https://www.cbc.ca/news/world/trump-lake-ontario-america-9.7322947&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260827174105/https://www.cbc.ca/news/world/trump-lake-ontario-america-9.7322947&quot;&gt;https://web.archive.org/web/20260827174105/https://www.cbc.ca/news/world/trump-lake-ontario-america-9.7322947&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Fully autonomous drones have killed human soldiers for the first time</title>
     <id>https://lzon.ca/posts/news/18</id>
@@ -71,7 +70,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://www.newscientist.com/article/2529849-fully-autonomous-drones-have-killed-human-soldiers-for-the-first-time/&quot;&gt;https://www.newscientist.com/article/2529849-fully-autonomous-drones-have-killed-human-soldiers-for-the-first-time/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260610143126/https://www.newscientist.com/article/2529849-fully-autonomous-drones-have-killed-human-soldiers-for-the-first-time/&quot;&gt;https://web.archive.org/web/20260610143126/https://www.newscientist.com/article/2529849-fully-autonomous-drones-have-killed-human-soldiers-for-the-first-time/&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Rockstar Games employees have formed a union</title>
     <id>https://lzon.ca/posts/news/17</id>
@@ -89,7 +88,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://www.eurogamer.net/were-determined-to-win-justice-for-the-31-fired-workers-rockstar-games-workers-publicly-launch-union-as-legal-battle-with-the-gta-6-maker-rages-on&quot;&gt;https://www.eurogamer.net/were-determined-to-win-justice-for-the-31-fired-workers-rockstar-games-workers-publicly-launch-union-as-legal-battle-with-the-gta-6-maker-rages-on&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260530024600/https://www.eurogamer.net/were-determined-to-win-justice-for-the-31-fired-workers-rockstar-games-workers-publicly-launch-union-as-legal-battle-with-the-gta-6-maker-rages-on&quot;&gt;https://web.archive.org/web/20260530024600/https://www.eurogamer.net/were-determined-to-win-justice-for-the-31-fired-workers-rockstar-games-workers-publicly-launch-union-as-legal-battle-with-the-gta-6-maker-rages-on&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>First Chinese-made EVs arrive in Canada under deal Carney struck with Xi</title>
     <id>https://lzon.ca/posts/news/16</id>
@@ -105,7 +104,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://financialpost.com/commodities/energy/electric-vehicles/first-chinese-made-evs-arrive-canada&quot;&gt;https://financialpost.com/commodities/energy/electric-vehicles/first-chinese-made-evs-arrive-canada&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260530193713/https://financialpost.com/commodities/energy/electric-vehicles/first-chinese-made-evs-arrive-canada&quot;&gt;https://web.archive.org/web/20260530193713/https://financialpost.com/commodities/energy/electric-vehicles/first-chinese-made-evs-arrive-canada&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Operating System Age Verification Pushed by Canadian Porn Company</title>
     <id>https://lzon.ca/posts/news/10</id>

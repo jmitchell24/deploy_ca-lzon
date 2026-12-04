@@ -15,7 +15,6 @@
   
   
   
-  
 
   
     <!-- quotes and numbered post types sort by filename, since dates alone aren't unique -->
@@ -36,7 +35,7 @@
   
     
   
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>If all of human history was just a single 24-hour day, farming and agriculture would have only been
 invented in the last 6 minutes before midnight.</title>
@@ -2249,7 +2248,7 @@ It ended on July 19 with Spain as winner.&lt;/p&gt;
 
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>The term ‘Computer Bug’ was popularized by programmer Grace Hopper after she removed a moth from a malfunctioning computer.</title>
     <id>https://lzon.ca/posts/trivia/8</id>
@@ -2270,7 +2269,7 @@ a tool that helps to identify bad codes is called a &lt;em&gt;‘debugger’&lt;
 &lt;p&gt;Source: &lt;a href=&quot;https://www.vassar.edu/grace-hopper/achievements&quot;&gt;https://www.vassar.edu/grace-hopper/achievements&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Grace_Hopper&quot;&gt;https://en.wikipedia.org/wiki/Grace_Hopper&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Harvard_Mark_II&quot;&gt;https://en.wikipedia.org/wiki/Harvard_Mark_II&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
-  <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>Phineas Gage was a 19th century American man who survived an iron rod piercing his skull.</title>
     <id>https://lzon.ca/posts/trivia/7</id>

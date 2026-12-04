@@ -4,6 +4,7 @@
       <title>
         lzon.ca - Science</title>
       <link>https://lzon.ca</link>
+      <!-- required by RSS 2.0; the site has no description -->
       <description></description>
       <generator>Zola</generator>
       <language>en</language>
@@ -23,7 +24,7 @@
       
         
       
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Space probe reaches farthest ever distance from Earth</title>
           <pubDate>Sun, 22 Nov 2026 12:00:00 +0000</pubDate>
@@ -39,7 +40,7 @@ to a single ‘light day’ meaning the distance that light can travel in 24 hou
 &lt;p&gt;Source: &lt;a href=&quot;https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/&quot;&gt;https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Study demonstrates potential anti-aging effect in GLP-1 drugs</title>
           <pubDate>Mon, 19 Oct 2026 12:00:00 +0000</pubDate>
@@ -53,7 +54,7 @@ to a single ‘light day’ meaning the distance that light can travel in 24 hou
 &lt;p&gt;Source: &lt;a href=&quot;https://www.universityofcalifornia.edu/news/new-study-shows-popular-glp-1-weight-loss-drug-may-slow-biological-aging&quot;&gt;https://www.universityofcalifornia.edu/news/new-study-shows-popular-glp-1-weight-loss-drug-may-slow-biological-aging&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://web.archive.org/web/20260920023410/https://www.universityofcalifornia.edu/news/new-study-shows-popular-glp-1-weight-loss-drug-may-slow-biological-aging&quot;&gt;https://web.archive.org/web/20260920023410/https://www.universityofcalifornia.edu/news/new-study-shows-popular-glp-1-weight-loss-drug-may-slow-biological-aging&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Earth reaches its Amphelion for 2026</title>
           <pubDate>Mon, 06 Jul 2026 12:00:00 +0000</pubDate>

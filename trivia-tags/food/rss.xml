@@ -4,6 +4,7 @@
       <title>
         lzon.ca - Food</title>
       <link>https://lzon.ca</link>
+      <!-- required by RSS 2.0; the site has no description -->
       <description></description>
       <generator>Zola</generator>
       <language>en</language>
@@ -23,7 +24,7 @@
       
         
       
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>George Renninger, the 19th century confectioner is regarded as the original creator of Candy Corn.</title>
           <pubDate>Sat, 31 Oct 2026 12:00:00 +0000</pubDate>
@@ -39,7 +40,7 @@
 &lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Candy_corn&quot;&gt;https://en.wikipedia.org/wiki/Candy_corn&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://alwaysatreat.com/candy-moments/halloween-central/everything-candy-corn/&quot;&gt;https://alwaysatreat.com/candy-moments/halloween-central/everything-candy-corn/&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://www.thederrick.com/opinion/greene-column-like-it-or-not-candy-corn-withstands-the-test-of-time/article_8d728b97-3ac0-4845-a4ab-17282341bf04.html&quot;&gt;https://www.thederrick.com/opinion/greene-column-like-it-or-not-candy-corn-withstands-the-test-of-time/article_8d728b97-3ac0-4845-a4ab-17282341bf04.html&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
-      <!-- posts with extra.unlisted = true stay out of every feed (and off the home page) -->
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>The Costco hotdog combo has not had a price increase in over four decades.</title>
           <pubDate>Fri, 23 Oct 2026 12:00:00 +0000</pubDate>
