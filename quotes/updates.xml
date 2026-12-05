@@ -1498,6 +1498,12 @@
       
       
     
+      
+      
+      
+      
+      
+    
     
     <!-- the entries loop walks the keys and looks each page up as it goes: collecting the
          pages into a list first (concat in a loop) copied the whole list each time,
@@ -1506,7 +1512,7 @@
   
 
   <!-- the feed's own updated time: its newest change (updates.xml), else its newest post -->
-  <updated>2026-12-04T12:00:00Z</updated>
+  <updated>2026-12-05T12:00:00Z</updated>
   
 
   <!-- Entries. Quotes (their own section feed) list one quote each. Posts go through
@@ -1518,6 +1524,17 @@
   
     
   
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
+  <entry>
+    <title>247. lzon.ca&#x2F;quotes</title>
+    <id>https://lzon.ca/quotes/#247</id>
+    <link rel="alternate" href="https://lzon.ca/quotes/000247/"/>
+    <published>2026-12-05T12:00:00Z</published>
+    <updated>2026-12-05T12:00:00Z</updated>
+    <author><name>Lzon</name></author>
+    <category term="quote"/>
+    <summary type="html">Everyone complains of his lack of memory, but nobody of his want of judgment.&lt;br/&gt;- La Rochefoucauld (Maxims)</summary>
+  </entry>
   <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>246. lzon.ca&#x2F;quotes</title>
