@@ -9,7 +9,7 @@
       <generator>Zola</generator>
       <language>en</language>
       <atom:link href="https://lzon.ca/blog-tags/satire/rss.xml" rel="self" type="application/rss+xml"/>
-      <lastBuildDate>Mon, 30 Nov 2026 12:00:00 +0000</lastBuildDate>
+      <lastBuildDate>Sat, 05 Dec 2026 12:00:00 +0000</lastBuildDate>
       <!-- Items. Quotes (their own section feed) list one quote each. Posts go through
            macros/feed.html, so this feed, atom.xml and pages.json agree: each item is titled
            as the site titles the post, carries its type as a <category>, and in the merged
@@ -24,6 +24,17 @@
       
         
       
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
+      <item>
+          <title>NVIDIA announces new Jensen Huang with upgraded memory</title>
+          <pubDate>Sat, 05 Dec 2026 12:00:00 +0000</pubDate>
+          <author>Lzon</author>
+          <link>https://lzon.ca/posts/blog/000098-my-title/</link>
+          <guid isPermaLink="false">https://lzon.ca/posts/blog/000098-my-title/</guid>
+          <category domain="https://lzon.ca/posts/blog/">Blog</category>
+          <description xml:base="https://lzon.ca/posts/blog/000098-my-title/">&lt;p&gt;AI and Leather Apparel stocks rally following NVIDIA announcement.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/000098-my-title/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
+</description>
+      </item>
       <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>Trump renames Canadian Geese to American Geese</title>

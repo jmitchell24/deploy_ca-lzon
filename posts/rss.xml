@@ -25,6 +25,17 @@
         
       
       <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
+      <item>
+          <title>[ Blog ] NVIDIA announces new Jensen Huang with upgraded memory</title>
+          <pubDate>Sat, 05 Dec 2026 12:00:00 +0000</pubDate>
+          <author>Lzon</author>
+          <link>https://lzon.ca/posts/blog/000098-my-title/</link>
+          <guid isPermaLink="false">https://lzon.ca/posts/blog/000098-my-title/</guid>
+          <category domain="https://lzon.ca/posts/blog/">Blog</category>
+          <description xml:base="https://lzon.ca/posts/blog/000098-my-title/">&lt;p&gt;AI and Leather Apparel stocks rally following NVIDIA announcement.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/000098-my-title/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
+</description>
+      </item>
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>[ Trivia ] The PlayStation 2 startup animation changed based on the games you had played.</title>
