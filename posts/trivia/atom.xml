@@ -26,7 +26,7 @@
   
 
   <!-- the feed's own updated time: its newest change (updates.xml), else its newest post -->
-  <updated>2026-12-04T12:00:00Z</updated>
+  <updated>2026-12-05T12:00:00Z</updated>
 
   <!-- Entries. Quotes (their own section feed) list one quote each. Posts go through
        macros/feed.html, so this feed, rss.xml and pages.json agree: each entry is titled as
@@ -44,7 +44,7 @@
     <link rel="alternate" href="https://lzon.ca/posts/trivia/000014/"/>
     <category term="trivia" label="Trivia" scheme="https://lzon.ca/posts/trivia/"/>
     <published>2026-12-04T12:00:00Z</published>
-    <updated>2026-12-04T12:00:00Z</updated>
+    <updated>2026-12-05T12:00:00Z</updated>
     <author><name>Lzon</name></author>
     <content type="html" xml:base="https://lzon.ca/posts/trivia/000014/">
 &lt;hr /&gt;
@@ -983,7 +983,7 @@
     <link rel="alternate" href="https://lzon.ca/posts/trivia/000013/"/>
     <category term="trivia" label="Trivia" scheme="https://lzon.ca/posts/trivia/"/>
     <published>2026-12-03T12:00:00Z</published>
-    <updated>2026-12-03T12:00:00Z</updated>
+    <updated>2026-12-05T12:00:00Z</updated>
     <author><name>Lzon</name></author>
     <content type="html" xml:base="https://lzon.ca/posts/trivia/000013/">
 &lt;hr /&gt;
@@ -2048,10 +2048,930 @@ l300 2 25 26 26 25 3 378 c5 468 -5 601 -48 689 -51 103 -150 174 -269 194
     <link rel="alternate" href="https://lzon.ca/posts/trivia/000012/"/>
     <category term="trivia" label="Trivia" scheme="https://lzon.ca/posts/trivia/"/>
     <published>2026-12-02T12:00:00Z</published>
-    <updated>2026-12-04T12:00:00Z</updated>
+    <updated>2026-12-05T12:00:00Z</updated>
     <author><name>Lzon</name></author>
     <content type="html" xml:base="https://lzon.ca/posts/trivia/000012/">
+&lt;hr /&gt;
 
+  
+
+&lt;!--
+    Page background: looking straight down into a glowing blue fog, with sparse
+    solid pillars rising out of it toward the viewer, the whole view turning
+    slowly. After the PlayStation 2 start-up
+    screen. Every setting is in the TUNE object at the top of the script.
+--&gt;
+&lt;style&gt;
+    #fog-stage {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        /* The large viewport (as if the mobile browser&apos;s toolbar were hidden), not
+           inset: 0. With inset the stage follows the visible area, which grows when
+           the toolbar slides away mid-scroll: the canvas resized and re-rendered with
+           a visible snap (Firefox Android). At lvh it never changes size; while the
+           toolbar shows, its bottom just sits under it. */
+        height: 100vh;
+        height: 100lvh;
+        z-index: -1;
+        pointer-events: none;
+        /* Starts hidden; the script fades it in after the first frame. */
+        opacity: 0;
+    }
+
+    #fog-stage canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+&lt;/style&gt;
+
+&lt;div id=&quot;fog-stage&quot; aria-hidden=&quot;true&quot;&gt;&lt;canvas&gt;&lt;/canvas&gt;&lt;/div&gt;
+
+&lt;script&gt;
+(() =&gt; {
+    &quot;use strict&quot;;
+
+    /* ================================================================== */
+    /*  TUNABLES                                                           */
+    /* ================================================================== */
+
+    const TUNE = {
+        /** Overall animation speed: 2 = twice as fast, 0.5 = half. */
+        speed: 1,
+
+        camera: {
+            /** Height above the floor, in grid cells. Pillars must stay below it. */
+            height: 22,
+            /** Vertical field of view, degrees. Lower = flatter, less stretched pillars. */
+            fov: 46,
+            /** Seconds per full turn about the vertical axis. Negative turns the other way. */
+            turnSeconds: 240,
+            /** Forward drift across the field, cells per second. */
+            drift: 0.12,
+            /** Side-to-side sway: how far (cells) and how fast (radians per second). */
+            swayAmount: 5,
+            swaySpeed: 0.03,
+        },
+
+        pillars: {
+            /** Share of grid cells holding a pillar, 0..1. */
+            density: 0.08,
+            /** Tallest pillar, in grid cells (keep well under camera.height). */
+            maxHeight: 11,
+            /** Pillar width as a share of its cell, 0..1. */
+            width: 0.9,
+            /** Height of pillars right under the camera, as a share of maxHeight.
+                Low leaves an open well to look down into the cloud. */
+            centerHeight: 0.25,
+            /** Distance (cells) from the camera over which pillars grow from
+                centerHeight to full height. */
+            wellInner: 2,
+            wellOuter: 9,
+            /** Each pillar rises and sinks at its own rate, picked between these
+                (radians per second). */
+            riseSpeedMin: 0.08,
+            riseSpeedMax: 0.22,
+            /** Cells per side of the grid is grid * 2 + 1. Raise if edges look empty. */
+            grid: 22,
+        },
+
+        lighting: {
+            /** Direction the light comes from (x, y, z; z points at the viewer). */
+            direction: [-0.45, 0.35, 0.82],
+            /** Brightness of faces turned away from the light, 0..1. */
+            ambient: 0.38,
+            /** How dark the sides get at their feet, 0..1 (1 = no darkening). */
+            footShade: 0.75,
+            /** Brightening along each pillar top&apos;s edge, 0..1. */
+            edgeGlow: 0.12,
+        },
+
+        fog: {
+            /** Height of the fog layer as a share of maxHeight. Below it, pillars are buried. */
+            level: 0.3,
+            /** How tightly the cloud is squeezed into the centre. Higher = smaller cloud. */
+            tightness: 11,
+            /** How lumpy the cloud&apos;s edge is, 0..2. */
+            edgeNoise: 0.9,
+            /** Cloud brightness, 0..1. */
+            glow: 0.85,
+            /** How much the violet mist streaks in the cloud show, 0..1. */
+            mist: 0.45,
+            /** Pulls everything toward the base colour, 0..1, so text stays readable. */
+            dim: 0.2,
+            /** How fast the cloud churns, relative to speed. */
+            churn: 1,
+        },
+
+        /** Gaussian blur on the pillar layer: the standard deviation, in
+            pixels. 0 = off. */
+        pillarBlur: 1.7,
+
+        /** Coloured wisps: glowing points trailing a fading tail, each flying a
+            random curve that stays inside the view, then fading out and
+            starting a new one. */
+        wisps: {
+            /** One wisp per colour. Any CSS colour works. */
+            colors: [&quot;#ff2f45&quot;, &quot;#35ff6a&quot;, &quot;#6f6bff&quot;, &quot;#ff3df2&quot;],
+            /** Seconds one flight takes, picked between these. Longer = slower. */
+            /** Speed multiplier: 2 = twice as fast, 0.5 = half. Scales the
+                flight times and rests below. */
+            speed: 0.2,
+            lifeMin: 7,
+            lifeMax: 14,
+            /** Pause before a wisp starts its next flight, up to this many seconds. */
+            restMax: 3,
+            /** Share of the screen (from the centre) the curves stay inside, 0..1. */
+            extent: 0.85,
+            /** Tail length, as a share of the whole flight path. */
+            tail: 0.3,
+            /** Tail thickness at the head, and the head&apos;s glow size (CSS pixels). */
+            width: 11.6,
+            headSize: 30,
+            /** Overall brightness, 0..1+. */
+            brightness: 0.3,
+        },
+
+        /** Colours for each site theme. Any CSS colour works. */
+        colors: {
+            dark: {
+                base: &quot;oklch(6% 0.02 268)&quot;,    // the black surround
+                glow: &quot;oklch(38% 0.17 266)&quot;,   // the heart of the cloud
+                wisp: &quot;oklch(36% 0.15 292)&quot;,   // drifting violet wisps
+                pillar: &quot;oklch(80% 0.04 262)&quot;, // lit pillar faces
+            },
+            light: {
+                base: &quot;oklch(93% 0.02 268)&quot;,
+                glow: &quot;oklch(82% 0.07 266)&quot;,
+                wisp: &quot;oklch(85% 0.06 292)&quot;,
+                pillar: &quot;oklch(64% 0.05 264)&quot;,
+            },
+        },
+
+        /** Largest device pixel ratio drawn at; the fog is soft, so more is wasted work. */
+        maxDpr: 1.25,
+        /** Frame rate cap. The motion is slow, so 30 looks the same as 60 for
+            half the work. */
+        maxFps: 30,
+        /** Scene time (seconds) of the single frame shown with reduced motion on. */
+        stillTime: 40,
+        /** Seconds the effect takes to fade in over the site background when
+            the page opens. 0 = appear at once. */
+        introSeconds: 1,
+    };
+
+    /* ================================================================== */
+
+    const stage = document.getElementById(&quot;fog-stage&quot;);
+    // Lift the stage out of the post body to &lt;body&gt;, so no stacking context in
+    // the content (like page-posts-showcase.html&apos;s backdrop) can trap it in
+    // front of the page.
+    document.body.appendChild(stage);
+    const canvas = stage.querySelector(&quot;canvas&quot;);
+    const gl = canvas.getContext(&quot;webgl2&quot;, { antialias: false, alpha: false });
+    if (!gl) { stage.remove(); return; }
+
+    const reduceMotion = window.matchMedia(&quot;(prefers-reduced-motion: reduce)&quot;);
+
+    /**
+     * Formats a number as a GLSL float literal (always with a decimal point).
+     * @param {number} x
+     * @returns {string}
+     */
+    const f = (x) =&gt; (Number.isInteger(x) ? x.toFixed(1) : String(x));
+
+    const P = TUNE.pillars, L = TUNE.lighting, F = TUNE.fog;
+
+    /** Noise helpers shared by every shader. */
+    const NOISE = `
+    float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+    }
+    float noise(vec2 p) {
+        vec2 i = floor(p), f = fract(p);
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x),
+                   mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
+    }
+    float fbm(vec2 p) {
+        float v = 0.0, a = 0.5;
+        for (int i = 0; i &lt; 5; i++) { v += a * noise(p); p = p * 2.03 + 17.0; a *= 0.5; }
+        return v;
+    }`;
+
+    /**
+     * The fog&apos;s own light at a screen position: a glowing cloud squeezed into
+     * the middle of the view (straight down), with an uneven edge falling off
+     * to black and slow wisps that turn with the camera. Pillars sink into
+     * this same colour.
+     */
+    const FOG = `
+    uniform vec2 uRes;
+    uniform float uTime;
+    uniform float uAngle;
+    uniform vec3 uFogBase;
+    uniform vec3 uFogGlow;
+    uniform vec3 uFogWisp;
+    vec3 fogAt(vec2 frag) {
+        vec2 p = (frag - 0.5 * uRes) / uRes.y;
+        float c = cos(uAngle), s = sin(uAngle);
+        vec2 q = mat2(c, -s, s, c) * p;          // wisps turn with the view
+        float t = uTime * ${f(F.churn)};
+        float r = length(p);
+        float w = fbm(q * 2.4 + vec2(t * 0.02, -t * 0.015));
+        float cloud = fbm(q * 3.2 + w * 1.6 + vec2(0.0, t * 0.01));
+        float rr = r * (1.0 + (0.5 - w) * ${f(F.edgeNoise)});
+        float heart = exp(-rr * rr * ${f(F.tightness)});
+        float g = heart * (0.5 + 0.8 * cloud);
+        float wisp = smoothstep(0.5, 0.85, cloud) * exp(-rr * rr * ${f(F.tightness * 0.55)});
+        vec3 col = mix(uFogBase, uFogGlow, clamp(g * ${f(F.glow)}, 0.0, 1.0));
+        return mix(col, uFogWisp, wisp * ${f(F.mist * F.glow)});
+    }
+    vec3 dim(vec3 c) {
+        return mix(c, uFogBase, ${f(F.dim)});
+    }`;
+
+    const FULLSCREEN_VERT = `#version 300 es
+    void main() {
+        vec2 p = vec2((gl_VertexID &lt;&lt; 1) &amp; 2, gl_VertexID &amp; 2);
+        gl_Position = vec4(p * 2.0 - 1.0, 1.0, 1.0);
+    }`;
+
+    const PILLAR_VERT = `#version 300 es
+    precision highp float;
+    layout(location = 0) in vec3 aPos;     // unit box: x,y in [-0.5,0.5], z in [0,1]
+    layout(location = 1) in vec3 aNormal;
+    uniform mat4 uViewProj;
+    uniform vec2 uCenter;                  // grid cell under the camera
+    uniform vec3 uCam;
+    uniform float uTime;
+    out vec3 vWorld;
+    out vec3 vNormal;
+    out vec3 vLocal;
+    ${NOISE}
+
+    /**
+     * A pillar&apos;s height at time t. Each rises and sinks on its own slow clock;
+     * near the camera they stay low, leaving a well to look down into the
+     * cloud, and farther out they reach up toward the camera.
+     */
+    float heightAt(vec2 cell, float t, vec2 cam) {
+        float r = length(cell - cam);
+        float rate = mix(${f(P.riseSpeedMin)}, ${f(P.riseSpeedMax)}, hash(cell + 7.0));
+        float own = 0.5 + 0.5 * sin(t * rate + hash(cell) * 6.2832);
+        float swell = noise(cell * 0.15 + t * 0.02);
+        float reach = mix(${f(P.centerHeight)}, 1.0, smoothstep(${f(P.wellInner)}, ${f(P.wellOuter)}, r));
+        return ${f(P.maxHeight)} * reach * clamp(own * 0.7 + swell * 0.45, 0.05, 1.0);
+    }
+
+    void main() {
+        const int side = ${P.grid * 2 + 1};
+        vec2 cell = vec2(gl_InstanceID % side, gl_InstanceID / side) - ${f(P.grid)} + uCenter;
+
+        // Most cells are empty: collapse them off screen so nothing is drawn.
+        if (hash(cell + 3.17) &gt; ${f(P.density)}) {
+            gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+            return;
+        }
+
+        vec3 world = vec3(cell + aPos.xy * ${f(P.width)}, aPos.z * heightAt(cell, uTime, uCam.xy));
+        vWorld = world;
+        vNormal = aNormal;
+        vLocal = aPos;
+        gl_Position = uViewProj * vec4(world, 1.0);
+    }`;
+
+    const PILLAR_FRAG = `#version 300 es
+    precision highp float;
+    in vec3 vWorld;
+    in vec3 vNormal;
+    in vec3 vLocal;
+    uniform vec3 uPillar;
+    ${NOISE}
+    ${FOG}
+    out vec4 outColor;
+    void main() {
+        vec3 fog = fogAt(gl_FragCoord.xy);
+
+        // Flat, solid shading: tops face the viewer and are brightest, each
+        // side a fixed shade by how it faces the light, so the faces turn
+        // lighter and darker as the view rotates.
+        vec3 L = normalize(vec3(${L.direction.map(f).join(&quot;, &quot;)}));
+        float lit = ${f(L.ambient)} + ${f(1 - L.ambient)} * max(dot(vNormal, L), 0.0);
+        lit *= vNormal.z &gt; 0.5 ? 1.0 : mix(${f(L.footShade)}, 1.0, vLocal.z);
+        vec3 col = uPillar * lit;
+        float edge = vNormal.z &gt; 0.5 ? smoothstep(0.46, 0.5, max(abs(vLocal.x), abs(vLocal.y))) : 0.0;
+        col = mix(col, vec3(1.0), edge * ${f(L.edgeGlow)});
+
+        // Fog layer: everything below its ragged top is buried, so pillars
+        // read as peeking up out of it.
+        float level = ${f(P.maxHeight * F.level)};
+        float stir = fbm(vWorld.xy * 0.25 + vec2(uTime * 0.03, -uTime * 0.02)) - 0.5;
+        float clear = smoothstep(level * 0.4, level * 1.6, vWorld.z + stir * level);
+        outColor = vec4(dim(mix(fog, col, clear)), 1.0);
+    }`;
+
+    /**
+     * Composite pass: the fog, drawn at full resolution, with the pillar layer
+     * laid over it. The layer is transparent where there&apos;s no pillar, and its
+     * colours are premultiplied, so the blurred edges blend cleanly into the
+     * fog.
+     */
+    /** Taps each side of centre in the blur: three standard deviations covers it. */
+    const BLUR_RADIUS = Math.ceil(TUNE.pillarBlur * 3);
+
+    /**
+     * One direction of a separable Gaussian blur, run horizontally then
+     * vertically over the pillar layer. The layer is premultiplied, so
+     * blurring all four channels together keeps the edges clean.
+     */
+    const BLUR_FRAG = `#version 300 es
+    precision highp float;
+    uniform sampler2D uSrc;
+    uniform vec2 uDir;                     // (1, 0) or (0, 1)
+    out vec4 outColor;
+    void main() {
+        vec2 texel = 1.0 / vec2(textureSize(uSrc, 0));
+        vec2 uv = gl_FragCoord.xy * texel;
+        vec2 step = uDir * texel;
+        vec4 sum = texture(uSrc, uv);
+        float total = 1.0;
+        for (int i = 1; i &lt;= ${Math.max(1, BLUR_RADIUS)}; i++) {
+            float w = exp(-float(i * i) / ${f(2 * Math.max(TUNE.pillarBlur, 0.01) ** 2)});
+            sum += w * (texture(uSrc, uv + step * float(i)) + texture(uSrc, uv - step * float(i)));
+            total += 2.0 * w;
+        }
+        outColor = sum / total;
+    }`;
+
+    const COMPOSITE_FRAG = `#version 300 es
+    precision highp float;
+    uniform sampler2D uPillars;
+    ${NOISE}
+    ${FOG}
+    out vec4 outColor;
+    void main() {
+        vec4 pillar = texture(uPillars, gl_FragCoord.xy / uRes);
+        vec3 fog = dim(fogAt(gl_FragCoord.xy));
+        outColor = vec4(fog * (1.0 - pillar.a) + pillar.rgb, 1.0);
+    }`;
+
+    /**
+     * Compiles and links a shader program, throwing with the driver&apos;s log on failure.
+     * @param {string} vs vertex shader source
+     * @param {string} fs fragment shader source
+     * @returns {WebGLProgram}
+     */
+    function program(vs, fs) {
+        const p = gl.createProgram();
+        for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+            const s = gl.createShader(type);
+            gl.shaderSource(s, src);
+            gl.compileShader(s);
+            if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+            gl.attachShader(p, s);
+        }
+        gl.linkProgram(p);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+        return p;
+    }
+
+    /**
+     * Looks up every active uniform of a program by name.
+     * @param {WebGLProgram} p
+     * @returns {Record&lt;string, WebGLUniformLocation&gt;}
+     */
+    function uniforms(p) {
+        const out = {};
+        const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+        for (let i = 0; i &lt; n; i++) {
+            const name = gl.getActiveUniform(p, i).name;
+            out[name] = gl.getUniformLocation(p, name);
+        }
+        return out;
+    }
+
+    /**
+     * Builds the five visible faces of a unit pillar (no floor), interleaved
+     * as position xyz + normal xyz per vertex.
+     * @returns {Float32Array}
+     */
+    function pillarMesh() {
+        const faces = [
+            // normal, then the four corners counter-clockwise from outside
+            [[0, 0, 1], [[-.5, -.5, 1], [.5, -.5, 1], [.5, .5, 1], [-.5, .5, 1]]],
+            [[1, 0, 0], [[.5, -.5, 0], [.5, .5, 0], [.5, .5, 1], [.5, -.5, 1]]],
+            [[-1, 0, 0], [[-.5, .5, 0], [-.5, -.5, 0], [-.5, -.5, 1], [-.5, .5, 1]]],
+            [[0, 1, 0], [[.5, .5, 0], [-.5, .5, 0], [-.5, .5, 1], [.5, .5, 1]]],
+            [[0, -1, 0], [[-.5, -.5, 0], [.5, -.5, 0], [.5, -.5, 1], [-.5, -.5, 1]]],
+        ];
+        const out = [];
+        for (const [n, q] of faces) {
+            for (const i of [0, 1, 2, 0, 2, 3]) out.push(...q[i], ...n);
+        }
+        return new Float32Array(out);
+    }
+
+    const composite = program(FULLSCREEN_VERT, COMPOSITE_FRAG);
+    const blurProg = program(FULLSCREEN_VERT, BLUR_FRAG);
+    const blurU = uniforms(blurProg);
+
+    /**
+     * Wisp sprites, drawn last, straight onto the canvas. Vertices come in
+     * pixels with a kind flag: 0 for the tail ribbon (u runs -1..1 across it,
+     * for a soft edge) and 1 for the head (uv runs -1..1 over a square, for a
+     * round glow). Colours are premultiplied.
+     */
+    const WISP_VERT = `#version 300 es
+    layout(location = 0) in vec2 aPos;
+    layout(location = 1) in vec2 aUv;
+    layout(location = 2) in float aKind;
+    layout(location = 3) in vec4 aColor;
+    uniform vec2 uRes;
+    out vec2 vUv;
+    out float vKind;
+    out vec4 vColor;
+    void main() {
+        vUv = aUv;
+        vKind = aKind;
+        vColor = aColor;
+        gl_Position = vec4(aPos / uRes * 2.0 - 1.0, 0.0, 1.0);
+    }`;
+
+    const WISP_FRAG = `#version 300 es
+    precision highp float;
+    in vec2 vUv;
+    in float vKind;
+    in vec4 vColor;
+    out vec4 outColor;
+    void main() {
+        if (vKind &lt; 0.5) {
+            // Tail: brightest along its centre line, soft at the edges.
+            float a = 1.0 - abs(vUv.x);
+            outColor = vColor * a * a;
+        } else {
+            // Head: a white-hot core inside a coloured halo.
+            float r2 = dot(vUv, vUv);
+            float core = exp(-r2 * 60.0);
+            float halo = exp(-r2 * 7.0) * 0.55;
+            vec3 rgb = mix(vColor.rgb, vec3(vColor.a), core * 0.7);
+            outColor = vec4(rgb, vColor.a) * (core + halo);
+        }
+    }`;
+
+    const wispProg = program(WISP_VERT, WISP_FRAG);
+    const wispU = uniforms(wispProg);
+    /** Floats per wisp vertex: x, y, u, v, kind, r, g, b, a. */
+    const WISP_STRIDE = 9;
+    /** Points along each tail. */
+    const TAIL_POINTS = 48;
+    const wispVao = gl.createVertexArray();
+    const wispBuf = gl.createBuffer();
+    gl.bindVertexArray(wispVao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, wispBuf);
+    for (const [loc, size, off] of [[0, 2, 0], [1, 2, 2], [2, 1, 4], [3, 4, 5]]) {
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, size, gl.FLOAT, false, WISP_STRIDE * 4, off * 4);
+    }
+    gl.bindVertexArray(null);
+    const wispData = new Float32Array(
+        TUNE.wisps.colors.length * (TAIL_POINTS * 6 + 6) * WISP_STRIDE);
+
+    /**
+     * A wisp&apos;s current flight: a cubic Bezier in view units (y from -1 to 1
+     * spans the screen height, x is scaled by the aspect ratio), plus when it
+     * started, how long it lasts, and how long it rests before the next.
+     * @typedef {{pts: number[][], born: number, life: number, rest: number, color: number}} Wisp
+     */
+
+    /** @type {Wisp[]} */
+    const wisps = [];
+
+    /**
+     * Starts a wisp on a new random flight. All four control points lie inside
+     * the view, and a Bezier curve never leaves the hull of its control
+     * points, so the whole flight stays on screen.
+     * @param {Wisp} w
+     * @param {number} born scene time the flight starts
+     */
+    function launch(w, born) {
+        const W = TUNE.wisps;
+        const pt = () =&gt; [(Math.random() * 2 - 1) * W.extent, (Math.random() * 2 - 1) * W.extent];
+        w.pts = [pt(), pt(), pt(), pt()];
+        w.life = W.lifeMin + Math.random() * (W.lifeMax - W.lifeMin);
+        w.rest = Math.random() * W.restMax;
+        w.born = born;
+    }
+
+    TUNE.wisps.colors.forEach((_, i) =&gt; {
+        const w = { pts: [], born: 0, life: 1, rest: 0, color: i };
+        // Start each one part way through a flight, so they don&apos;t all appear at once.
+        launch(w, TUNE.stillTime * TUNE.wisps.speed - Math.random() * TUNE.wisps.lifeMax);
+        wisps.push(w);
+    });
+
+    /**
+     * Point on a wisp&apos;s curve at parameter s (0..1), in view units.
+     * @param {number[][]} p the four control points
+     * @param {number} s
+     * @returns {number[]} [x, y]
+     */
+    function bezier(p, s) {
+        const m = 1 - s;
+        const a = m * m * m, b = 3 * m * m * s, c = 3 * m * s * s, d = s * s * s;
+        return [a * p[0][0] + b * p[1][0] + c * p[2][0] + d * p[3][0],
+            a * p[0][1] + b * p[1][1] + c * p[2][1] + d * p[3][1]];
+    }
+
+    /**
+     * Builds every wisp&apos;s tail ribbon and head sprite for time t and draws
+     * them onto the canvas: added as light over the dark theme, laid over the
+     * light one.
+     * @param {number} t scene time in seconds
+     */
+    function drawWisps(t) {
+        // Wisps run on their own clock, scaled by their speed setting.
+        const tw = t * TUNE.wisps.speed;
+        const W = TUNE.wisps;
+        const dpr = Math.min(window.devicePixelRatio || 1, TUNE.maxDpr);
+        const cw = canvas.width, ch = canvas.height;
+        const half = ch / 2, aspect = cw / ch;
+        const toPx = (v) =&gt; [cw / 2 + v[0] * half * aspect, ch / 2 + v[1] * half];
+        let n = 0;
+        const put = (x, y, u, v, kind, c, a) =&gt; {
+            wispData.set([x, y, u, v, kind, c[0] * a, c[1] * a, c[2] * a, a], n);
+            n += WISP_STRIDE;
+        };
+
+        for (const w of wisps) {
+            // Past the end of this flight (and its rest): start the next one.
+            if (tw &gt; w.born + w.life + w.rest) launch(w, tw);
+            const s = (tw - w.born) / w.life;
+            if (s &lt;= 0 || s &gt;= 1) continue;
+            // Fade in over the first 10% of the flight, out over the last 20%.
+            const env = Math.min(1, s / 0.1, (1 - s) / 0.2) * W.brightness;
+            const c = colors.wisps[w.color];
+
+            // Tail: points back along the curve from the head, thinning and
+            // fading toward the end. It never reaches back past the start.
+            const pts = [];
+            for (let i = 0; i &lt; TAIL_POINTS; i++) {
+                const si = s - W.tail * (i / (TAIL_POINTS - 1));
+                if (si &lt; 0) break;
+                pts.push(toPx(bezier(w.pts, si)));
+            }
+            for (let i = 0; i + 1 &lt; pts.length; i++) {
+                const seg = [];
+                for (const j of [i, i + 1]) {
+                    const a = pts[Math.max(0, j - 1)], b = pts[Math.min(pts.length - 1, j + 1)];
+                    let nx = -(b[1] - a[1]), ny = b[0] - a[0];
+                    const len = Math.hypot(nx, ny) || 1;
+                    nx /= len; ny /= len;
+                    const k = j / (TAIL_POINTS - 1);
+                    // +1px so the soft edge has room to fade.
+                    const hw = (W.width * Math.pow(1 - k, 0.7) + 1) * dpr;
+                    const alpha = env * Math.pow(1 - k, 1.6);
+                    seg.push([pts[j][0] + nx * hw, pts[j][1] + ny * hw, pts[j][0] - nx * hw, pts[j][1] - ny * hw, alpha]);
+                }
+                const [p, q] = seg;
+                put(p[0], p[1], -1, 0, 0, c, p[4]); put(p[2], p[3], 1, 0, 0, c, p[4]); put(q[0], q[1], -1, 0, 0, c, q[4]);
+                put(p[2], p[3], 1, 0, 0, c, p[4]); put(q[2], q[3], 1, 0, 0, c, q[4]); put(q[0], q[1], -1, 0, 0, c, q[4]);
+            }
+
+            // Head: a glowing square sprite centred on the leading point.
+            const [hx, hy] = pts[0];
+            const r = W.headSize * dpr;
+            put(hx - r, hy - r, -1, -1, 1, c, env); put(hx + r, hy - r, 1, -1, 1, c, env); put(hx + r, hy + r, 1, 1, 1, c, env);
+            put(hx - r, hy - r, -1, -1, 1, c, env); put(hx + r, hy + r, 1, 1, 1, c, env); put(hx - r, hy + r, -1, 1, 1, c, env);
+        }
+        if (!n) return;
+
+        gl.useProgram(wispProg);
+        gl.uniform2f(wispU.uRes, cw, ch);
+        gl.bindVertexArray(wispVao);
+        gl.bindBuffer(gl.ARRAY_BUFFER, wispBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, wispData.subarray(0, n), gl.DYNAMIC_DRAW);
+        gl.enable(gl.BLEND);
+        const dark = document.body.dataset.darkMode !== &quot;off&quot;;
+        gl.blendFunc(gl.ONE, dark ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
+        gl.drawArrays(gl.TRIANGLES, 0, n / WISP_STRIDE);
+        gl.disable(gl.BLEND);
+    }
+    const compositeU = uniforms(composite);
+    const pillars = program(PILLAR_VERT, PILLAR_FRAG);
+    const pillarU = uniforms(pillars);
+
+    const emptyVao = gl.createVertexArray();
+    const mesh = pillarMesh();
+    const pillarVao = gl.createVertexArray();
+    gl.bindVertexArray(pillarVao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, mesh, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+    gl.enableVertexAttribArray(1);
+    gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+    gl.bindVertexArray(null);
+    const vertCount = mesh.length / 6;
+    const instances = (P.grid * 2 + 1) ** 2;
+
+    gl.enable(gl.CULL_FACE);
+
+    /**
+     * The pillar layer: a full-resolution colour texture (cleared to
+     * transparent each frame) with its own depth buffer.
+     */
+    const layer = {
+        fb: gl.createFramebuffer(),
+        tex: gl.createTexture(),
+        depth: gl.createRenderbuffer(),
+        // Holds the horizontal blur pass before the vertical pass writes back.
+        tmpFb: gl.createFramebuffer(),
+        tmpTex: gl.createTexture(),
+        w: 0, h: 0,
+    };
+
+    /**
+     * (Re)allocates the pillar layer at w x h.
+     * @param {number} w
+     * @param {number} h
+     */
+    function sizeLayer(w, h) {
+        layer.w = w; layer.h = h;
+        for (const [tex, fb] of [[layer.tex, layer.fb], [layer.tmpTex, layer.tmpFb]]) {
+            gl.bindTexture(gl.TEXTURE_2D, tex);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+            gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+            gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+        }
+        gl.bindRenderbuffer(gl.RENDERBUFFER, layer.depth);
+        gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, layer.fb);
+        gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, layer.depth);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    }
+
+    /** Scratch 2D context used to turn any CSS colour (oklch included) into sRGB. */
+    const probe = Object.assign(document.createElement(&quot;canvas&quot;), { width: 1, height: 1 })
+        .getContext(&quot;2d&quot;, { willReadFrequently: true });
+
+    /**
+     * Resolves a CSS colour string to 0..1 sRGB via the 2D canvas.
+     * @param {string} css any colour the browser understands
+     * @returns {number[]} [r, g, b]
+     */
+    function rgb(css) {
+        probe.clearRect(0, 0, 1, 1);
+        probe.fillStyle = &quot;#000&quot;;
+        probe.fillStyle = css;
+        probe.fillRect(0, 0, 1, 1);
+        const d = probe.getImageData(0, 0, 1, 1).data;
+        return [d[0] / 255, d[1] / 255, d[2] / 255];
+    }
+
+    /** The current theme&apos;s colours, as 0..1 RGB. */
+    let colors;
+
+    /** Picks the colour set for the site&apos;s current theme. */
+    function readColors() {
+        const set = document.body.dataset.darkMode === &quot;off&quot; ? TUNE.colors.light : TUNE.colors.dark;
+        colors = Object.fromEntries(Object.entries(set).map(([k, v]) =&gt; [k, rgb(v)]));
+        colors.wisps = TUNE.wisps.colors.map(rgb);
+    }
+
+    /**
+     * Column-major perspective projection.
+     * @param {number} fovy vertical field of view, radians
+     * @param {number} aspect width / height
+     * @param {number} near
+     * @param {number} far
+     * @returns {Float32Array}
+     */
+    function perspective(fovy, aspect, near, far) {
+        const f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
+        return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1,
+            0, 0, 2 * far * near * nf, 0]);
+    }
+
+    /**
+     * Column-major look-at view matrix.
+     * @param {number[]} eye
+     * @param {number[]} target
+     * @param {number[]} up
+     * @returns {Float32Array}
+     */
+    function lookAt(eye, target, up) {
+        const sub = (a, b) =&gt; [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+        const norm = (a) =&gt; { const l = Math.hypot(...a); return a.map((x) =&gt; x / l); };
+        const cross = (a, b) =&gt; [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+        const dot = (a, b) =&gt; a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+        const z = norm(sub(eye, target)), x = norm(cross(up, z)), y = cross(z, x);
+        return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0,
+            -dot(x, eye), -dot(y, eye), -dot(z, eye), 1]);
+    }
+
+    /**
+     * Multiplies two column-major 4x4 matrices (a * b).
+     * @param {Float32Array} a
+     * @param {Float32Array} b
+     * @returns {Float32Array}
+     */
+    function mul(a, b) {
+        const o = new Float32Array(16);
+        for (let c = 0; c &lt; 4; c++) {
+            for (let r = 0; r &lt; 4; r++) {
+                let s = 0;
+                for (let k = 0; k &lt; 4; k++) s += a[k * 4 + r] * b[c * 4 + k];
+                o[c * 4 + r] = s;
+            }
+        }
+        return o;
+    }
+
+    /** Matches the canvas&apos;s backing store to its displayed size. */
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, TUNE.maxDpr);
+        const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+        if (canvas.width !== w || canvas.height !== h) {
+            canvas.width = w;
+            canvas.height = h;
+        }
+    }
+
+    /**
+     * Sets the fog uniforms both programs share.
+     * @param {Record&lt;string, WebGLUniformLocation&gt;} uu the bound program&apos;s uniforms
+     * @param {number} w width of the target being drawn, pixels
+     * @param {number} h height of the target being drawn, pixels
+     * @param {number} t scene time in seconds
+     * @param {number} angle current view rotation, radians
+     */
+    function setFog(uu, w, h, t, angle) {
+        gl.uniform2f(uu.uRes, w, h);
+        gl.uniform1f(uu.uTime, t);
+        gl.uniform1f(uu.uAngle, angle);
+        gl.uniform3fv(uu.uFogBase, colors.base);
+        gl.uniform3fv(uu.uFogGlow, colors.glow);
+        gl.uniform3fv(uu.uFogWisp, colors.wisp);
+    }
+
+    /**
+     * The camera at time t: straight down from above, turning about the
+     * pillars&apos; axis while drifting slowly across the field.
+     * @param {number} t scene time in seconds
+     * @returns {{eye: number[], angle: number, vp: Float32Array}}
+     */
+    function cameraAt(t) {
+        const C = TUNE.camera;
+        const angle = (t / C.turnSeconds) * Math.PI * 2;
+        const cx = Math.sin(t * C.swaySpeed) * C.swayAmount, cy = t * C.drift;
+        const eye = [cx, cy, C.height];
+        const vp = mul(perspective(C.fov * Math.PI / 180, canvas.width / canvas.height, 0.3, C.height * 3),
+            lookAt(eye, [cx, cy, 0], [Math.sin(angle), Math.cos(angle), 0]));
+        return { eye, angle, vp };
+    }
+
+    /**
+     * Draws one frame: the pillars onto their own layer, a Gaussian blur over
+     * that layer, then the fog with the layer laid over it.
+     * @param {number} t seconds of scene time
+     */
+    function draw(t) {
+        resize();
+        const lw = canvas.width, lh = canvas.height;
+        if (layer.w !== lw || layer.h !== lh) sizeLayer(lw, lh);
+        const cam = cameraAt(t);
+
+        gl.bindFramebuffer(gl.FRAMEBUFFER, layer.fb);
+        gl.viewport(0, 0, lw, lh);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.enable(gl.DEPTH_TEST);
+        gl.useProgram(pillars);
+        setFog(pillarU, lw, lh, t, cam.angle);
+        gl.uniformMatrix4fv(pillarU.uViewProj, false, cam.vp);
+        gl.uniform2f(pillarU.uCenter, Math.round(cam.eye[0]), Math.round(cam.eye[1]));
+        gl.uniform3fv(pillarU.uCam, cam.eye);
+        gl.uniform3fv(pillarU.uPillar, colors.pillar);
+        gl.bindVertexArray(pillarVao);
+        gl.drawArraysInstanced(gl.TRIANGLES, 0, vertCount, instances);
+
+        // Gaussian blur on the layer: horizontal into tmp, vertical back.
+        gl.disable(gl.DEPTH_TEST);
+        if (TUNE.pillarBlur &gt; 0) {
+            gl.useProgram(blurProg);
+            gl.uniform1i(blurU.uSrc, 0);
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindVertexArray(emptyVao);
+            for (const [src, dst, dir] of [[layer.tex, layer.tmpFb, [1, 0]], [layer.tmpTex, layer.fb, [0, 1]]]) {
+                gl.bindFramebuffer(gl.FRAMEBUFFER, dst);
+                gl.bindTexture(gl.TEXTURE_2D, src);
+                gl.uniform2fv(blurU.uDir, dir);
+                gl.drawArrays(gl.TRIANGLES, 0, 3);
+            }
+        }
+
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.disable(gl.DEPTH_TEST);
+        gl.useProgram(composite);
+        setFog(compositeU, canvas.width, canvas.height, t, cam.angle);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, layer.tex);
+        gl.uniform1i(compositeU.uPillars, 0);
+        gl.bindVertexArray(emptyVao);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+        drawWisps(t);
+    }
+
+    const start = performance.now();
+    /** Shortest gap between drawn frames, ms. */
+    const frameGap = 1000 / TUNE.maxFps;
+    let frame = 0;
+    let lastDrawn = -Infinity;
+
+    /**
+     * Animation loop, capped at TUNE.maxFps: display refreshes that come too
+     * soon after the last drawn frame are skipped. Draws a single still frame
+     * when reduced motion is on.
+     * @param {number} now rAF timestamp, ms
+     */
+    function tick(now) {
+        frame = 0;
+        if (reduceMotion.matches) { draw(TUNE.stillTime); reveal(); return; }
+        // A couple of ms of slack, so a 60 Hz display reliably draws every
+        // second refresh instead of drifting onto every third.
+        if (now - lastDrawn &gt;= frameGap - 2) {
+            lastDrawn = now;
+            draw(TUNE.stillTime + ((now - start) / 1000) * TUNE.speed);
+            reveal();
+        }
+        frame = requestAnimationFrame(tick);
+    }
+
+    let revealed = false;
+
+    /**
+     * Intro: once the first frame is on the canvas, fades the whole effect in
+     * over the site background (the stage starts fully transparent). With
+     * reduced motion on it just appears.
+     */
+    function reveal() {
+        if (revealed) return;
+        revealed = true;
+        const secs = reduceMotion.matches ? 0 : TUNE.introSeconds;
+        stage.style.transition = secs &gt; 0 ? `opacity ${secs}s ease-in-out` : &quot;none&quot;;
+        // Next frame, so the transition starts from the transparent state.
+        requestAnimationFrame(() =&gt; { stage.style.opacity = &quot;1&quot;; });
+    }
+
+    /** Schedules a frame, restarting the loop if it isn&apos;t running. */
+    function kick() {
+        if (!frame) frame = requestAnimationFrame(tick);
+    }
+
+    readColors();
+    kick();
+    window.addEventListener(&quot;resize&quot;, kick);
+    reduceMotion.addEventListener(&quot;change&quot;, kick);
+    // The site&apos;s theme toggle flips data-dark-mode on &lt;body&gt;.
+    new MutationObserver(() =&gt; { readColors(); kick(); })
+        .observe(document.body, { attributes: true, attributeFilter: [&quot;data-dark-mode&quot;] });
+})();
+&lt;/script&gt;
+
+  
+
+&lt;!--
+    The Dualshock 2 outline, floated right like figure_right (same layout
+    classes, as the PlayStation logo was) but bare: no frame, caption or link.
+    Inline SVG on a transparent background; outline and labels use --ds2-ink.
+--&gt;
+&lt;style&gt;
+    .ds2 {
+        /* Outline and label colour. Defaults to the site&apos;s text colour, so it
+           follows the light and dark themes; any CSS colour works. */
+        --ds2-ink: var(--color-lighter);
+
+        color: var(--ds2-ink);
+        margin-bottom: 1rem;
+    }
+
+    .ds2 .ds2-art {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+&lt;/style&gt;
+&lt;div class=&quot;ds2 mx-auto float-md-right w-100 w-md-40 w-sm-75&quot;&gt;&lt;svg class=&quot;ds2-art&quot; role=&quot;img&quot; aria-label=&quot;Outline of a Dualshock 2 controller&quot; viewBox=&quot;0 0 336 207&quot; version=&quot;1.1&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; xmlns:xlink=&quot;http://www.w3.org/1999/xlink&quot; xml:space=&quot;preserve&quot; xmlns:serif=&quot;http://www.serif.com/&quot; style=&quot;fill:currentColor;fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;&quot;&gt;&lt;g&gt;&lt;g id=&quot;Shoulders&quot;&gt;&lt;path id=&quot;RightShoulder&quot; d=&quot;M242.136,11.215C243.574,6.538 247.408,4.596 254.781,4.655L267.537,4.655C275.298,4.584 279.431,6.823 281.464,11.463C277.234,9.776 270.604,8.955 261.518,8.804C253.841,8.677 247.162,9.468 242.136,11.215Z&quot; style=&quot;fill:none;fill-rule:nonzero;stroke:currentColor;stroke-width:1.76px;&quot;/&gt;&lt;path id=&quot;LeftShoulder&quot; d=&quot;M92.952,11.215C91.515,6.538 87.68,4.596 80.307,4.655L67.551,4.655C59.791,4.584 55.657,6.823 53.624,11.463C57.854,9.776 64.484,8.955 73.57,8.804C81.247,8.677 87.926,9.468 92.952,11.215Z&quot; style=&quot;fill:none;fill-rule:nonzero;stroke:currentColor;stroke-width:1.76px;&quot;/&gt;&lt;/g&gt;&lt;g id=&quot;Structures&quot;&gt;&lt;g&gt;&lt;path d=&quot;M238.222,149.632L269.886,188.375C280.835,202.323 298.802,204.403 311.376,197.615C323.389,191.131 331.784,175.677 328.169,157.145L312.32,73.658&quot; style=&quot;fill:none;fill-rule:nonzero;stroke:currentColor;stroke-width:1.75px;&quot;/&gt;&lt;path d=&quot;M96.88,149.632L65.215,188.375C54.267,202.323 36.299,204.403 23.725,197.615C11.713,191.131 3.318,175.677 6.933,157.145L22.781,73.658&quot; style=&quot;fill:none;fill-rule:nonzero;stroke:currentColor;stroke-width:1.75px;&quot;/&gt;&lt;/g&gt;&lt;g&gt;&lt;path d=&quot;M231.891,37.915C232.925,25.109 234.425,17.015 236.493,14.676C240.121,10.572 250.106,8.55 261.925,8.806C276.265,9.116 283.632,11.06 285.884,14.699C287.547,17.056 288.725,23.774 289.341,35.545&quot; style=&quot;fill:none;fill-rule:nonzero;stroke:currentColor;stroke-width:1.76px;&quot;/&gt;&lt;path d=&quot;M103.173,37.915C102.139,25.109 100.639,17.015 98.57,14.676C94.942,10.572 84.958,8.55 73.138,8.806C58.798,9.116 51.432,11.06 49.179,14.699C47.517,17.056 46.339,23.774 45.722,35.545&quot; style=&quot;fill:none;fill-rule:nonzero;stroke:currentColor;stroke-width:1.76px;&quot;/&gt;&lt;/g&gt;&lt;g&gt;&lt;path d=&quot;M121.391,90.076C122.382,86.146 122.908,82.033 122.908,77.798C122.908,50.119 100.436,27.648 72.758,27.648C45.079,27.648 22.608,50.119 22.608,77.798C22.608,105.476 45.079,127.948 72.758,127.948C77.134,127.948 81.38,127.386 85.429,126.33C86.567,144.123 101.379,158.222 119.458,158.222C138.278,158.222 153.558,142.942 153.558,124.122C153.558,105.951 139.314,91.081 121.391,90.076Z&quot; style=&quot;fill:none;stroke:currentColor;stroke-width:1.8px;stroke-miterlimit:1.5;&quot;/&gt;&lt;path d=&quot;M213.65,90.076C212.659,86.146 212.133,82.033 212.133,77.798C212.133,50.119 234.604,27.648 262.283,27.648C289.961,27.648 312.433,50.119 312.433,77.798C312.433,105.476 289.961,127.948 262.283,127.948C257.907,127.948 253.661,127.386 249.612,126.33C248.473,144.123 233.662,158.222 215.583,158.222C196.763,158.222 181.483,142.942 181.483,124.122C181.483,105.951 195.727,91.081 213.65,90.076Z&quot; style=&quot;fill:none;stroke:currentColor;stroke-width:1.8px;stroke-miterlimit:1.5;&quot;/&gt;&lt;/g&gt;&lt;g&gt;&lt;path d=&quot;M153.336,128.57L181.746,128.57&quot; style=&quot;fill:none;fill-rule:nonzero;stroke:currentColor;stroke-width:1.76px;&quot;/&gt;&lt;path d=&quot;M151.374,136.299L183.708,136.299&quot; style=&quot;fill:none;fill-rule:nonzero;stroke:currentColor;stroke-width:1.76px;&quot;/&gt;&lt;path d=&quot;M232.073,35.719L102.998,35.719&quot; style=&quot;fill:none;fill-rule:nonzero;stroke:currentColor;stroke-width:1.76px;&quot;/&gt;&lt;path d=&quot;M230.536,38.822L104.536,38.822&quot; style=&quot;fill:none;fill-rule:nonzero;stroke:currentColor;stroke-width:1.73px;&quot;/&gt;&lt;/g&gt;&lt;/g&gt;&lt;g id=&quot;Sticks&quot;&gt;&lt;circle id=&quot;RightStick&quot; cx=&quot;215.583&quot; cy=&quot;124.122&quot; r=&quot;22.7&quot; style=&quot;fill:none;stroke:currentColor;stroke-width:1.8px;stroke-miterlimit:1.5;&quot;/&gt;&lt;circle id=&quot;LeftStick&quot; cx=&quot;119.483&quot; cy=&quot;124.122&quot; r=&quot;22.7&quot; style=&quot;fill:none;stroke:currentColor;stroke-width:1.8px;stroke-miterlimit:1.5;&quot;/&gt;&lt;/g&gt;&lt;g id=&quot;Buttons&quot;&gt;&lt;circle id=&quot;SquareButton&quot; cx=&quot;237.083&quot; cy=&quot;77.822&quot; r=&quot;10.75&quot; style=&quot;fill:none;stroke:currentColor;stroke-width:1.8px;stroke-miterlimit:1.5;&quot;/&gt;&lt;circle id=&quot;CircleButton&quot; cx=&quot;287.483&quot; cy=&quot;77.822&quot; r=&quot;10.75&quot; style=&quot;fill:none;stroke:currentColor;stroke-width:1.8px;stroke-miterlimit:1.5;&quot;/&gt;&lt;circle id=&quot;CrossButton&quot; cx=&quot;262.283&quot; cy=&quot;103.022&quot; r=&quot;10.75&quot; style=&quot;fill:none;stroke:currentColor;stroke-width:1.8px;stroke-miterlimit:1.5;&quot;/&gt;&lt;circle id=&quot;TriangleButton&quot; cx=&quot;262.283&quot; cy=&quot;52.622&quot; r=&quot;10.75&quot; style=&quot;fill:none;stroke:currentColor;stroke-width:1.8px;stroke-miterlimit:1.5;&quot;/&gt;&lt;/g&gt;&lt;g id=&quot;Arrows&quot;&gt;&lt;path id=&quot;RightArrow&quot; d=&quot;M79.006,79.251C78.994,79.238 78.415,78.706 78.418,77.815C78.422,76.927 79.006,76.396 79.006,76.396L85.633,69.692C85.645,69.681 85.905,69.405 86.278,69.251C86.703,69.075 87.076,69.089 87.076,69.089L97.117,69.089C97.117,69.089 97.829,69.026 98.494,69.626C99.163,70.229 99.146,71.08 99.146,71.08L99.146,84.528C99.146,84.546 99.199,85.315 98.551,85.963C97.928,86.586 97.155,86.557 97.155,86.557L87.079,86.557C87.061,86.557 86.693,86.568 86.28,86.393C85.89,86.228 85.636,85.954 85.636,85.954L79.006,79.251Z&quot; style=&quot;fill:none;fill-rule:nonzero;stroke:currentColor;stroke-width:1.76px;&quot;/&gt;&lt;path id=&quot;LeftArrow&quot; d=&quot;M66.56,76.393C66.572,76.406 67.151,76.938 67.147,77.829C67.144,78.717 66.56,79.248 66.56,79.248L59.933,85.952C59.921,85.963 59.661,86.239 59.288,86.393C58.863,86.569 58.49,86.556 58.49,86.556L48.449,86.556C48.449,86.556 47.737,86.618 47.072,86.018C46.403,85.415 46.42,84.564 46.42,84.564L46.42,71.116C46.42,71.099 46.366,70.329 47.014,69.681C47.638,69.058 48.411,69.087 48.411,69.087L58.487,69.087C58.505,69.087 58.873,69.076 59.286,69.251C59.676,69.416 59.93,69.691 59.93,69.691L66.56,76.393Z&quot; style=&quot;fill:none;fill-rule:nonzero;stroke:currentColor;stroke-width:1.76px;&quot;/&gt;&lt;path id=&quot;DownArrow&quot; d=&quot;M71.346,84.016C71.358,84.003 71.891,83.424 72.782,83.428C73.67,83.432 74.201,84.016 74.201,84.016L80.905,90.643C80.916,90.654 81.192,90.914 81.346,91.287C81.522,91.712 81.508,92.086 81.508,92.086L81.508,102.126C81.508,102.126 81.571,102.838 80.971,103.503C80.368,104.173 79.516,104.156 79.516,104.156L66.069,104.156C66.051,104.156 65.282,104.209 64.634,103.561C64.011,102.938 64.04,102.164 64.04,102.164L64.04,92.088C64.04,92.07 64.029,91.702 64.204,91.289C64.369,90.899 64.643,90.645 64.643,90.645L71.346,84.016Z&quot; style=&quot;fill:none;fill-rule:nonzero;stroke:currentColor;stroke-width:1.76px;&quot;/&gt;&lt;path id=&quot;UpArrow&quot; d=&quot;M71.346,71.599C71.358,71.611 71.891,72.19 72.782,72.187C73.67,72.183 74.201,71.599 74.201,71.599L80.905,64.972C80.916,64.96 81.192,64.7 81.346,64.327C81.522,63.903 81.508,63.529 81.508,63.529L81.508,53.488C81.508,53.488 81.571,52.776 80.971,52.111C80.368,51.442 79.516,51.459 79.516,51.459L66.069,51.459C66.051,51.459 65.282,51.406 64.634,52.054C64.011,52.677 64.04,53.45 64.04,53.45L64.04,63.526C64.04,63.544 64.029,63.912 64.204,64.325C64.369,64.715 64.643,64.969 64.643,64.969L71.346,71.599Z&quot; style=&quot;fill:none;fill-rule:nonzero;stroke:currentColor;stroke-width:1.76px;&quot;/&gt;&lt;/g&gt;&lt;g id=&quot;Controls&quot;&gt;&lt;rect id=&quot;AnalogLed&quot; x=&quot;163.289&quot; y=&quot;119.036&quot; width=&quot;8.505&quot; height=&quot;2.126&quot; style=&quot;fill:none;&quot;/&gt;&lt;rect id=&quot;AnalogLedLight&quot; x=&quot;163.291&quot; y=&quot;119.049&quot; width=&quot;8.5&quot; height=&quot;2.1&quot; style=&quot;fill:none;&quot;/&gt;&lt;path d=&quot;M173.093,119.036C173.093,118.318 172.511,117.736 171.793,117.736L163.289,117.736C162.571,117.736 161.989,118.318 161.989,119.036L161.989,121.162C161.989,121.88 162.571,122.462 163.289,122.462L171.793,122.462C172.511,122.462 173.093,121.88 173.093,121.162L173.093,119.036ZM171.793,119.036L163.289,119.036L163.289,121.162L171.793,121.162L171.793,119.036Z&quot;/&gt;&lt;rect id=&quot;AnalogButton&quot; x=&quot;161.141&quot; y=&quot;104.129&quot; width=&quot;12.8&quot; height=&quot;7.4&quot; style=&quot;fill:none;stroke:currentColor;stroke-width:1.8px;&quot;/&gt;&lt;rect id=&quot;SelectButton&quot; x=&quot;131.826&quot; y=&quot;74.101&quot; width=&quot;12.757&quot; height=&quot;7.442&quot; style=&quot;fill:none;stroke:currentColor;stroke-width:1.8px;&quot;/&gt;&lt;path id=&quot;StartButton&quot; d=&quot;M204.319,77.822L189.436,73.57L189.436,82.074L204.319,77.822Z&quot; style=&quot;fill:none;fill-rule:nonzero;stroke:currentColor;stroke-width:1.8px;&quot;/&gt;&lt;/g&gt;&lt;g id=&quot;Detail&quot;&gt;&lt;path id=&quot;ButtonDetail&quot; d=&quot;M248.749,91.26L248.749,113.044C248.771,114.163 249.159,115.103 249.869,115.764C250.646,116.489 251.552,116.877 252.594,116.89L271.97,116.89C273.157,116.844 274.136,116.421 274.869,115.579C275.526,114.825 275.82,113.961 275.816,113.044L275.816,91.26L297.6,91.26C298.625,91.246 299.542,90.922 300.3,90.183C301.069,89.432 301.437,88.419 301.447,87.414L301.447,68.038C301.426,67.029 301.133,66.165 300.367,65.371C299.649,64.626 298.671,64.225 297.6,64.193L275.816,64.193L275.816,42.4C275.823,41.452 275.478,40.458 274.639,39.622C273.933,38.917 273.012,38.614 271.97,38.554L252.594,38.554C251.599,38.562 250.666,38.884 249.897,39.643C249.12,40.408 248.735,41.434 248.749,42.4L248.749,64.184L226.965,64.184C225.942,64.212 225.119,64.457 224.252,65.313C223.393,66.162 223.145,67.045 223.119,68.03L223.119,87.406C223.118,88.391 223.481,89.336 224.161,90.047C224.95,90.874 225.946,91.259 226.965,91.252C226.965,91.26 248.749,91.26 248.749,91.26Z&quot; style=&quot;fill:none;fill-rule:nonzero;stroke:currentColor;stroke-width:1.28px;&quot;/&gt;&lt;path id=&quot;ArrowDetail&quot; d=&quot;M59.113,91.26L59.113,113.044C59.135,114.163 59.523,115.103 60.233,115.764C61.011,116.489 61.916,116.877 62.959,116.89L82.334,116.89C83.521,116.844 84.5,116.421 85.233,115.579C85.89,114.825 86.185,113.961 86.18,113.044L86.18,91.26L107.964,91.26C108.989,91.246 109.906,90.922 110.664,90.183C111.433,89.432 111.801,88.419 111.811,87.414L111.811,68.038C111.791,67.029 111.498,66.165 110.731,65.371C110.013,64.626 109.035,64.225 107.964,64.193L86.18,64.193L86.18,42.4C86.187,41.452 85.843,40.458 85.004,39.622C84.297,38.917 83.376,38.614 82.334,38.554L62.959,38.554C61.963,38.562 61.031,38.884 60.261,39.643C59.484,40.408 59.099,41.434 59.113,42.4L59.113,64.184L37.329,64.184C36.306,64.212 35.483,64.457 34.617,65.313C33.757,66.162 33.509,67.045 33.483,68.03L33.483,87.406C33.482,88.391 33.846,89.336 34.525,90.047C35.315,90.874 36.31,91.259 37.329,91.252C37.329,91.26 59.113,91.26 59.113,91.26Z&quot; style=&quot;fill:none;fill-rule:nonzero;stroke:currentColor;stroke-width:1.28px;&quot;/&gt;&lt;path id=&quot;RightDetail&quot; d=&quot;M108.683,77.905L102.683,72.822L102.683,82.822L108.683,77.905Z&quot; style=&quot;fill:none;fill-rule:nonzero;stroke:currentColor;stroke-width:1.3px;&quot;/&gt;&lt;path id=&quot;LeftDetail&quot; d=&quot;M36.883,77.739L42.883,82.822L42.883,72.822L36.883,77.739Z&quot; style=&quot;fill:none;fill-rule:nonzero;stroke:currentColor;stroke-width:1.3px;&quot;/&gt;&lt;path id=&quot;DownDetail&quot; d=&quot;M72.861,113.722L67.778,107.722L77.778,107.722L72.861,113.722Z&quot; style=&quot;fill:none;fill-rule:nonzero;stroke:currentColor;stroke-width:1.3px;&quot;/&gt;&lt;path id=&quot;UpDetail&quot; d=&quot;M72.861,41.922L67.778,47.922L77.778,47.922L72.861,41.922Z&quot; style=&quot;fill:none;fill-rule:nonzero;stroke:currentColor;stroke-width:1.3px;&quot;/&gt;&lt;circle id=&quot;CircleDetail&quot; cx=&quot;287.483&quot; cy=&quot;77.822&quot; r=&quot;7.5&quot; style=&quot;fill:none;stroke:rgb(203,85,110);stroke-width:1.3px;stroke-miterlimit:1.5;&quot;/&gt;&lt;path id=&quot;TriangleDetail&quot; d=&quot;M262.283,44.622L269.211,56.622L255.355,56.622L262.283,44.622Z&quot; style=&quot;fill:none;stroke:rgb(93,160,137);stroke-width:1.3px;stroke-miterlimit:1.5;&quot;/&gt;&lt;path id=&quot;SquareDetail&quot; d=&quot;M242.74,72.165L242.74,83.479L231.426,83.479L231.426,72.165L242.74,72.165Z&quot; style=&quot;fill:none;stroke:rgb(182,127,176);stroke-width:1.3px;stroke-miterlimit:1.5;&quot;/&gt;&lt;g id=&quot;CrossDetail&quot;&gt;&lt;path id=&quot;CrossLine2&quot; d=&quot;M267.94,108.679L256.626,97.365&quot; style=&quot;fill:none;stroke:rgb(102,128,188);stroke-width:1.3px;stroke-linecap:butt;stroke-miterlimit:1.5;&quot;/&gt;&lt;path id=&quot;CrossLine1&quot; d=&quot;M256.626,108.679L267.94,97.365&quot; style=&quot;fill:none;stroke:rgb(102,128,188);stroke-width:1.3px;stroke-linecap:butt;stroke-miterlimit:1.5;&quot;/&gt;&lt;/g&gt;&lt;path d=&quot;M154.772,101.431L156.482,97.566L157.116,97.566L158.938,101.431L158.267,101.431L157.748,100.261L155.887,100.261L155.398,101.431L154.772,101.431ZM156.057,99.844L157.566,99.844L157.101,98.773C156.959,98.448 156.854,98.181 156.785,97.972C156.729,98.22 156.649,98.466 156.545,98.71L156.057,99.844Z&quot; style=&quot;fill-rule:nonzero;&quot;/&gt;&lt;path d=&quot;M159.403,101.431L159.403,97.566L160.007,97.566L162.345,100.601L162.345,97.566L162.909,97.566L162.909,101.431L162.305,101.431L159.967,98.394L159.967,101.431L159.403,101.431Z&quot; style=&quot;fill-rule:nonzero;&quot;/&gt;&lt;path d=&quot;M163.41,101.431L165.12,97.566L165.754,97.566L167.576,101.431L166.905,101.431L166.386,100.261L164.525,100.261L164.036,101.431L163.41,101.431ZM164.695,99.844L166.204,99.844L165.739,98.773C165.597,98.448 165.492,98.181 165.423,97.972C165.367,98.22 165.287,98.466 165.183,98.71L164.695,99.844Z&quot; style=&quot;fill-rule:nonzero;&quot;/&gt;&lt;path d=&quot;M168.022,101.431L168.022,97.566L168.611,97.566L168.611,100.975L170.803,100.975L170.803,101.431L168.022,101.431Z&quot; style=&quot;fill-rule:nonzero;&quot;/&gt;&lt;path d=&quot;M171.326,99.549C171.326,98.907 171.524,98.405 171.921,98.042C172.318,97.679 172.83,97.497 173.457,97.497C173.868,97.497 174.238,97.582 174.568,97.753C174.898,97.923 175.15,98.161 175.323,98.466C175.496,98.771 175.582,99.117 175.582,99.504C175.582,99.896 175.491,100.246 175.309,100.556C175.127,100.865 174.869,101.099 174.535,101.259C174.201,101.418 173.841,101.497 173.454,101.497C173.035,101.497 172.661,101.409 172.331,101.233C172.001,101.058 171.751,100.818 171.581,100.514C171.411,100.21 171.326,99.888 171.326,99.549ZM171.933,99.556C171.933,100.022 172.077,100.389 172.366,100.657C172.654,100.925 173.016,101.059 173.451,101.059C173.894,101.059 174.259,100.924 174.546,100.653C174.832,100.383 174.975,99.999 174.975,99.501C174.975,99.186 174.914,98.912 174.791,98.677C174.669,98.442 174.49,98.261 174.254,98.131C174.018,98.002 173.754,97.937 173.46,97.937C173.043,97.937 172.684,98.062 172.384,98.311C172.083,98.559 171.933,98.975 171.933,99.556Z&quot; style=&quot;fill-rule:nonzero;&quot;/&gt;&lt;path d=&quot;M178.424,99.915L178.424,99.462L180.31,99.459L180.31,100.893C180.02,101.094 179.722,101.244 179.414,101.346C179.106,101.447 178.791,101.497 178.467,101.497C178.03,101.497 177.632,101.416 177.275,101.253C176.918,101.091 176.648,100.856 176.466,100.548C176.284,100.24 176.193,99.897 176.193,99.517C176.193,99.141 176.283,98.79 176.464,98.464C176.646,98.137 176.906,97.895 177.246,97.737C177.586,97.579 177.978,97.5 178.421,97.5C178.743,97.5 179.034,97.545 179.294,97.636C179.554,97.726 179.758,97.852 179.906,98.014C180.054,98.176 180.166,98.387 180.243,98.647L179.712,98.773C179.645,98.576 179.562,98.422 179.463,98.309C179.363,98.197 179.222,98.107 179.038,98.039C178.853,97.971 178.649,97.937 178.424,97.937C178.155,97.937 177.922,97.973 177.726,98.044C177.53,98.115 177.371,98.209 177.251,98.325C177.13,98.441 177.037,98.569 176.97,98.707C176.857,98.947 176.8,99.206 176.8,99.485C176.8,99.83 176.868,100.118 177.005,100.35C177.142,100.582 177.34,100.754 177.601,100.867C177.863,100.979 178.14,101.036 178.433,101.036C178.688,101.036 178.937,100.993 179.18,100.908C179.423,100.823 179.607,100.732 179.733,100.635L179.733,99.915L178.424,99.915Z&quot; style=&quot;fill-rule:nonzero;&quot;/&gt;&lt;path d=&quot;M126.304,86.919L126.86,86.877C126.886,87.07 126.947,87.229 127.044,87.353C127.14,87.477 127.289,87.577 127.492,87.654C127.694,87.73 127.922,87.768 128.175,87.768C128.4,87.768 128.599,87.739 128.771,87.681C128.943,87.623 129.071,87.544 129.155,87.443C129.239,87.341 129.281,87.231 129.281,87.112C129.281,86.99 129.241,86.884 129.16,86.794C129.079,86.703 128.945,86.627 128.759,86.565C128.639,86.525 128.375,86.462 127.966,86.377C127.556,86.291 127.27,86.211 127.106,86.135C126.893,86.039 126.735,85.918 126.63,85.775C126.526,85.632 126.474,85.471 126.474,85.294C126.474,85.098 126.538,84.916 126.665,84.746C126.793,84.576 126.979,84.447 127.224,84.36C127.469,84.272 127.742,84.228 128.042,84.228C128.372,84.228 128.663,84.274 128.915,84.366C129.167,84.458 129.361,84.594 129.497,84.774C129.633,84.953 129.705,85.156 129.716,85.383L129.15,85.42C129.12,85.176 129.017,84.991 128.842,84.866C128.667,84.741 128.408,84.679 128.066,84.679C127.709,84.679 127.45,84.736 127.287,84.849C127.124,84.962 127.042,85.099 127.042,85.259C127.042,85.398 127.1,85.513 127.215,85.602C127.329,85.692 127.625,85.784 128.104,85.878C128.583,85.972 128.911,86.054 129.09,86.125C129.349,86.228 129.54,86.36 129.664,86.519C129.788,86.678 129.849,86.862 129.849,87.069C129.849,87.275 129.781,87.469 129.646,87.651C129.51,87.833 129.315,87.975 129.061,88.076C128.807,88.177 128.521,88.228 128.203,88.228C127.8,88.228 127.462,88.177 127.189,88.075C126.917,87.973 126.703,87.819 126.548,87.614C126.393,87.409 126.312,87.177 126.304,86.919Z&quot; style=&quot;fill-rule:nonzero;&quot;/&gt;&lt;path d=&quot;M130.667,88.162L130.667,84.294L133.887,84.294L133.887,84.75L131.256,84.75L131.256,85.935L133.72,85.935L133.72,86.389L131.256,86.389L131.256,87.705L133.99,87.705L133.99,88.162L130.667,88.162Z&quot; style=&quot;fill-rule:nonzero;&quot;/&gt;&lt;path d=&quot;M134.78,88.162L134.78,84.294L135.37,84.294L135.37,87.705L137.563,87.705L137.563,88.162L134.78,88.162Z&quot; style=&quot;fill-rule:nonzero;&quot;/&gt;&lt;path d=&quot;M138.277,88.162L138.277,84.294L141.498,84.294L141.498,84.75L138.867,84.75L138.867,85.935L141.331,85.935L141.331,86.389L138.867,86.389L138.867,87.705L141.601,87.705L141.601,88.162L138.277,88.162Z&quot; style=&quot;fill-rule:nonzero;&quot;/&gt;&lt;path d=&quot;M145.593,86.805L146.183,86.935C146.059,87.355 145.837,87.676 145.516,87.896C145.195,88.117 144.802,88.228 144.338,88.228C143.858,88.228 143.468,88.143 143.167,87.973C142.866,87.803 142.638,87.557 142.481,87.236C142.324,86.914 142.245,86.568 142.245,86.199C142.245,85.796 142.334,85.444 142.511,85.144C142.688,84.845 142.94,84.617 143.267,84.461C143.595,84.305 143.955,84.228 144.348,84.228C144.793,84.228 145.168,84.326 145.472,84.523C145.775,84.72 145.987,84.997 146.107,85.354L145.526,85.473C145.423,85.192 145.273,84.987 145.077,84.858C144.88,84.73 144.633,84.666 144.335,84.666C143.993,84.666 143.707,84.737 143.477,84.879C143.247,85.022 143.086,85.213 142.993,85.453C142.899,85.693 142.853,85.941 142.853,86.196C142.853,86.525 142.908,86.812 143.018,87.057C143.129,87.303 143.3,87.486 143.533,87.608C143.766,87.729 144.018,87.79 144.29,87.79C144.62,87.79 144.899,87.707 145.128,87.542C145.357,87.376 145.512,87.131 145.593,86.805Z&quot; style=&quot;fill-rule:nonzero;&quot;/&gt;&lt;path d=&quot;M148.042,88.162L148.042,84.75L146.575,84.75L146.575,84.294L150.105,84.294L150.105,84.75L148.631,84.75L148.631,88.162L148.042,88.162Z&quot; style=&quot;fill-rule:nonzero;&quot;/&gt;&lt;path d=&quot;M187.169,86.919L187.725,86.877C187.751,87.07 187.812,87.229 187.908,87.353C188.005,87.477 188.154,87.577 188.357,87.654C188.559,87.73 188.787,87.768 189.04,87.768C189.265,87.768 189.463,87.739 189.636,87.681C189.808,87.623 189.936,87.544 190.02,87.443C190.104,87.341 190.146,87.231 190.146,87.112C190.146,86.99 190.106,86.884 190.025,86.794C189.944,86.703 189.81,86.627 189.623,86.565C189.504,86.525 189.24,86.462 188.831,86.377C188.421,86.291 188.135,86.211 187.971,86.135C187.758,86.039 187.6,85.918 187.495,85.775C187.391,85.632 187.339,85.471 187.339,85.294C187.339,85.098 187.403,84.916 187.53,84.746C187.658,84.576 187.844,84.447 188.089,84.36C188.334,84.272 188.607,84.228 188.906,84.228C189.237,84.228 189.528,84.274 189.78,84.366C190.032,84.458 190.226,84.594 190.362,84.774C190.497,84.953 190.57,85.156 190.581,85.383L190.015,85.42C189.985,85.176 189.882,84.991 189.707,84.866C189.532,84.741 189.273,84.679 188.931,84.679C188.574,84.679 188.315,84.736 188.151,84.849C187.988,84.962 187.907,85.099 187.907,85.259C187.907,85.398 187.965,85.513 188.08,85.602C188.194,85.692 188.49,85.784 188.969,85.878C189.448,85.972 189.776,86.054 189.955,86.125C190.214,86.228 190.405,86.36 190.529,86.519C190.652,86.678 190.714,86.862 190.714,87.069C190.714,87.275 190.646,87.469 190.511,87.651C190.375,87.833 190.18,87.975 189.926,88.076C189.672,88.177 189.385,88.228 189.067,88.228C188.664,88.228 188.327,88.177 188.054,88.075C187.782,87.973 187.568,87.819 187.413,87.614C187.258,87.409 187.177,87.177 187.169,86.919Z&quot; style=&quot;fill-rule:nonzero;&quot;/&gt;&lt;path d=&quot;M192.653,88.162L192.653,84.75L191.185,84.75L191.185,84.294L194.716,84.294L194.716,84.75L193.242,84.75L193.242,88.162L192.653,88.162Z&quot; style=&quot;fill-rule:nonzero;&quot;/&gt;&lt;path d=&quot;M194.369,88.162L196.08,84.294L196.715,84.294L198.538,88.162L197.866,88.162L197.347,86.99L195.484,86.99L194.995,88.162L194.369,88.162ZM195.654,86.573L197.164,86.573L196.699,85.502C196.558,85.177 196.452,84.909 196.383,84.7C196.327,84.948 196.247,85.194 196.143,85.439L195.654,86.573Z&quot; style=&quot;fill-rule:nonzero;&quot;/&gt;&lt;path d=&quot;M199.018,88.162L199.018,84.294L200.992,84.294C201.389,84.294 201.691,84.328 201.898,84.398C202.104,84.467 202.269,84.59 202.393,84.766C202.517,84.942 202.578,85.136 202.578,85.349C202.578,85.623 202.476,85.855 202.271,86.043C202.067,86.231 201.751,86.351 201.324,86.402C201.48,86.467 201.598,86.531 201.679,86.594C201.851,86.732 202.014,86.903 202.168,87.109L202.943,88.162L202.202,88.162L201.612,87.357C201.44,87.125 201.298,86.947 201.187,86.824C201.075,86.701 200.976,86.615 200.888,86.565C200.799,86.516 200.71,86.482 200.619,86.462C200.552,86.45 200.442,86.444 200.291,86.444L199.607,86.444L199.607,88.162L199.018,88.162ZM199.607,86.001L200.874,86.001C201.143,86.001 201.354,85.977 201.506,85.928C201.658,85.88 201.773,85.802 201.852,85.696C201.931,85.59 201.971,85.474 201.971,85.349C201.971,85.166 201.894,85.016 201.741,84.898C201.588,84.78 201.347,84.721 201.017,84.721L199.607,84.721L199.607,86.001Z&quot; style=&quot;fill-rule:nonzero;&quot;/&gt;&lt;path d=&quot;M204.523,88.162L204.523,84.75L203.055,84.75L203.055,84.294L206.586,84.294L206.586,84.75L205.112,84.75L205.112,88.162L204.523,88.162Z&quot; style=&quot;fill-rule:nonzero;&quot;/&gt;&lt;/g&gt;&lt;/g&gt;&lt;/svg&gt;
+&lt;/div&gt;
 &lt;p&gt;The 8 face buttons, and left/right bumpers on the PlayStation 2 game controller were able to sense how hard they were being pressed. When the player pressed one of these buttons the game would see a ‘pressure’ signal between 1 and 256 instead of a digital ‘pressed’ or ’not ‘pressed’ signal. The intent was to enable developers to make their games more interactive.&lt;/p&gt;
 &lt;p&gt;A significant number of games supported the feature. It was commonly used for acceleration and braking in driving games such as Gran Tursimo. Other games which made use of the feature included:&lt;/p&gt;
 &lt;ul&gt;
