@@ -392,13 +392,17 @@
         }
         if (elQotd) {
           let updateQuote = function(quote, isNewToday2, animate = false) {
-            elLabelText.classList.toggle("text-tertiary", isNewToday2);
-            if (isNewToday2) {
-              elLabelText.innerHTML = "Today";
-            } else {
-              const scheduleDate = new Date(todayDate);
-              scheduleDate.setDate(scheduleDate.getDate() + todayQuoteIdx);
-              elLabelText.innerHTML = getDateString(scheduleDate);
+            if (elPlay)
+              elPlay.href = `/quotes/play/?quote=${quote.id}`;
+            if (elLabelText) {
+              elLabelText.classList.toggle("text-tertiary", isNewToday2);
+              if (isNewToday2) {
+                elLabelText.innerHTML = "Today";
+              } else {
+                const scheduleDate = new Date(todayDate);
+                scheduleDate.setDate(scheduleDate.getDate() + todayQuoteIdx);
+                elLabelText.innerHTML = getDateString(scheduleDate);
+              }
             }
             if (animate) {
               const gen = ++animGen;
@@ -424,8 +428,9 @@
             }
           };
           const elContent = elQotd.querySelector("#qotd-content");
-          const elLabel = elQotd.querySelector("#qotd-label");
-          const elLabelText = elLabel?.querySelector("#qotd-label-text");
+          const isPlay = elQotd.dataset.mode === "play";
+          const elPlay = elQotd.querySelector("#qotd-play");
+          const elLabelText = elQotd.querySelector("#qotd-label-text");
           let todayQuoteIdx = 0;
           let isNewToday = false;
           const todayDate = new Date;
@@ -439,9 +444,14 @@
           }
           updateQuote(getSequenceQuote(todayQuoteIdx), isNewToday, true);
           todayQuoteIdx = 0;
-          elQotd.addEventListener("click", () => {
+          elQotd.addEventListener("click", (e) => {
             if (window.getSelection()?.toString())
               return;
+            if (isPlay) {
+              if (elPlay && !e.target.closest("a"))
+                window.location.href = elPlay.href;
+              return;
+            }
             updateQuote(getSequenceQuote(++todayQuoteIdx), false, true);
           });
         }
