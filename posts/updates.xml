@@ -4026,13 +4026,13 @@ l300 2 25 26 26 25 3 378 c5 468 -5 601 -48 689 -51 103 -150 174 -269 194
   <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
     <title>[ Blog ] NVIDIA announces new Jensen Huang with upgraded memory</title>
-    <id>https://lzon.ca/posts/blog/000098-my-title/</id>
-    <link rel="alternate" href="https://lzon.ca/posts/blog/000098-my-title/"/>
+    <id>https://lzon.ca/posts/blog/000098-jensen-upgrade/</id>
+    <link rel="alternate" href="https://lzon.ca/posts/blog/000098-jensen-upgrade/"/>
     <category term="blog" label="Blog" scheme="https://lzon.ca/posts/blog/"/>
     <published>2026-12-05T12:00:00Z</published>
     <updated>2026-12-05T12:00:00Z</updated>
     <author><name>Lzon</name></author>
-    <content type="html" xml:base="https://lzon.ca/posts/blog/000098-my-title/">&lt;p&gt;AI and Leather Apparel stocks rally following NVIDIA announcement.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/000098-my-title/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
+    <content type="html" xml:base="https://lzon.ca/posts/blog/000098-jensen-upgrade/">&lt;p&gt;AI and Leather Apparel stocks rally following NVIDIA announcement.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/000098-jensen-upgrade/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
   <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
