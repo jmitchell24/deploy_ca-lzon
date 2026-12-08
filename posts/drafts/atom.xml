@@ -24,7 +24,7 @@
   
 
   <!-- the feed's own updated time: its newest change (updates.xml), else its newest post -->
-  <updated>2026-12-01T12:00:00Z</updated>
+  <updated>2026-12-07T12:00:00Z</updated>
 
   <!-- Entries. Quotes (their own section feed) list one quote each. Posts go through
        macros/feed.html, so this feed, rss.xml and pages.json agree: each entry is titled as
@@ -37,14 +37,38 @@
   
   <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
-    <title>My Title</title>
-    <id>https://lzon.ca/posts/drafts/000016-my-title/</id>
-    <link rel="alternate" href="https://lzon.ca/posts/drafts/000016-my-title/"/>
+    <title>ps3 psx</title>
+    <id>https://lzon.ca/posts/drafts/000021-ps3-psx/</id>
+    <link rel="alternate" href="https://lzon.ca/posts/drafts/000021-ps3-psx/"/>
     <category term="drafts" label="Drafts" scheme="https://lzon.ca/posts/drafts/"/>
-    <published>2026-12-01T12:00:00Z</published>
-    <updated>2026-12-01T12:00:00Z</updated>
+    <published>2026-12-07T12:00:00Z</published>
+    <updated>2026-12-07T12:00:00Z</updated>
     <author><name>Lzon</name></author>
-    <content type="html" xml:base="https://lzon.ca/posts/drafts/000016-my-title/">
+    <content type="html" xml:base="https://lzon.ca/posts/drafts/000021-ps3-psx/">&lt;p&gt;The PlayStation 3 user interface was first used on a obscure Sony console called PSX&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/drafts/000021-ps3-psx/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
+  <entry>
+    <title>ps3 super computer</title>
+    <id>https://lzon.ca/posts/drafts/000022-ps3-super-computer/</id>
+    <link rel="alternate" href="https://lzon.ca/posts/drafts/000022-ps3-super-computer/"/>
+    <category term="drafts" label="Drafts" scheme="https://lzon.ca/posts/drafts/"/>
+    <published>2026-12-07T12:00:00Z</published>
+    <updated>2026-12-07T12:00:00Z</updated>
+    <author><name>Lzon</name></author>
+    <content type="html" xml:base="https://lzon.ca/posts/drafts/000022-ps3-super-computer/">&lt;p&gt;The American military built a super computer using over 1700 PlayStation 3 consoles&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/drafts/000022-ps3-super-computer/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
+  <entry>
+    <title>ps3 cheap bluray</title>
+    <id>https://lzon.ca/posts/drafts/000023-ps3-cheap-bluray/</id>
+    <link rel="alternate" href="https://lzon.ca/posts/drafts/000023-ps3-cheap-bluray/"/>
+    <category term="drafts" label="Drafts" scheme="https://lzon.ca/posts/drafts/"/>
+    <published>2026-12-07T12:00:00Z</published>
+    <updated>2026-12-07T12:00:00Z</updated>
+    <author><name>Lzon</name></author>
+    <content type="html" xml:base="https://lzon.ca/posts/drafts/000023-ps3-cheap-bluray/">&lt;p&gt;At launch the PlayStation 3 was the cheapest BluRay player available on the market&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/drafts/000023-ps3-cheap-bluray/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
   <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
@@ -57,18 +81,6 @@
     <updated>2026-11-30T12:00:00Z</updated>
     <author><name>Lzon</name></author>
     <content type="html" xml:base="https://lzon.ca/posts/drafts/000014-glp-schlong/">
-</content>
-  </entry>
-  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
-  <entry>
-    <title>My Title</title>
-    <id>https://lzon.ca/posts/drafts/000015-my-title/</id>
-    <link rel="alternate" href="https://lzon.ca/posts/drafts/000015-my-title/"/>
-    <category term="drafts" label="Drafts" scheme="https://lzon.ca/posts/drafts/"/>
-    <published>2026-11-30T12:00:00Z</published>
-    <updated>2026-11-30T12:00:00Z</updated>
-    <author><name>Lzon</name></author>
-    <content type="html" xml:base="https://lzon.ca/posts/drafts/000015-my-title/">
 </content>
   </entry>
   <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
@@ -231,6 +243,9 @@
         25%  { color: var(--color-primary); opacity: 1; }
         100% { color: var(--color-lighter); opacity: 1; }
     }
+    /* light theme: a darker red, which the error puffs take too (fluid.html errorColor) */
+    body[data-dark-mode=&quot;off&quot;] #qt { --qt-error: #9b1c1c; }
+
     #qt .qt-bad { color: var(--qt-error); opacity: 1; }
     /* a wrong space has nothing to colour, so it gets an underline */
     #qt .qt-bad.qt-space { text-decoration: underline; }
@@ -1786,6 +1801,10 @@ SOFTWARE.
         uniform sampler2D uDithering;
         uniform vec2 ditherScale;
         uniform vec2 texelSize;
+        // (added) light theme: rgb is the muted text colour, w 1 to paint the smoke in
+        // uTint (neutral smoke) and uErrTint (coloured smoke: the error puffs)
+        uniform vec4 uTint;
+        uniform vec3 uErrTint;
 
         vec3 linearToGamma (vec3 color) {
             color = max(color, vec3(0));
@@ -1837,7 +1856,13 @@ SOFTWARE.
         #endif
 
             float a = max(c.r, max(c.g, c.b));
-            gl_FragColor = vec4(c, a);
+            // (added) light theme (uTint.w 1): typed puffs are neutral grey dye, painted here
+            // in the muted text colour at the dye&apos;s strength (a dark dye would be near
+            // invisible, as alpha is the brightest channel); coloured smoke (the red error
+            // puffs) in uErrTint, the game&apos;s error text colour. Saturation picks between them.
+            float sat = a &gt; 0.0 ? (a - min(c.r, min(c.g, c.b))) / a : 0.0;
+            vec3 inked = mix(uTint.rgb, uErrTint, sat) * a;
+            gl_FragColor = vec4(mix(c, inked, uTint.w), a);
         }
     `;
 
@@ -2725,6 +2750,12 @@ SOFTWARE.
         if (config.SHADING)
             gl.uniform2f(displayMaterial.uniforms.texelSize, 1.0 / width, 1.0 / height);
         gl.uniform1i(displayMaterial.uniforms.uTexture, dye.read.attach(0));
+        if (isLightTheme()) {
+            const t = textColor();
+            const e = errorColor();
+            gl.uniform4f(displayMaterial.uniforms.uTint, t.r, t.g, t.b, 1);
+            gl.uniform3f(displayMaterial.uniforms.uErrTint, e.r, e.g, e.b);
+        } else gl.uniform4f(displayMaterial.uniforms.uTint, 0, 0, 0, 0);
         if (config.BLOOM) {
             gl.uniform1i(displayMaterial.uniforms.uBloom, bloom.attach(1));
             gl.uniform1i(displayMaterial.uniforms.uDithering, ditheringTexture.attach(2));
@@ -2918,15 +2949,24 @@ SOFTWARE.
     /** Hidden element styled with the accent colour, read back by accentColor. */
     const accentProbe = document.createElement(&apos;span&apos;);
     accentProbe.style.cssText = &apos;display:none;color:var(--color-primary)&apos;;
-    document.body.append(accentProbe);
+    /** Hidden element styled with the muted text colour: the light theme&apos;s puffs (textColor). */
+    const textProbe = document.createElement(&apos;span&apos;);
+    textProbe.style.cssText = &apos;display:none;color:var(--color-gray)&apos;;
+    /** Hidden element styled with the game&apos;s error text colour (--qt-error, set on #qt in
+        typing-game.html): the light theme&apos;s error puffs (errorColor). Moved into #qt on use. */
+    const errorProbe = document.createElement(&apos;span&apos;);
+    errorProbe.style.cssText = &apos;display:none;color:var(--qt-error, #9b1c1c)&apos;;
+    document.body.append(accentProbe, textProbe, errorProbe);
 
     /**
      * The site&apos;s accent colour (--color-primary) as a dye colour: 0..1 channels scaled
      * to a mouse splat&apos;s strength (0.15, as generateColor). Read on each puff, so it
-     * follows the site&apos;s theme and hue settings.
+     * follows the site&apos;s theme and hue settings. In the light theme a neutral grey of the
+     * same strength instead: the display shader paints it in the muted text colour (uTint).
      * @returns {{r: number, g: number, b: number}}
      */
     function accentColor () {
+        if (isLightTheme()) return { r: 0.15, g: 0.15, b: 0.15 };
         // cached briefly: reading the computed colour forces a style recalc, and the end
         // of the wave asks for it dozens of times a frame
         const now = performance.now();
@@ -2941,6 +2981,51 @@ SOFTWARE.
         accentCache = { at: now, color };
         return color;
     }
+
+    /** @returns {boolean} whether the site is in its light theme (the toggle sets data-dark-mode on &lt;body&gt;) */
+    function isLightTheme () {
+        return document.body.dataset.darkMode === &apos;off&apos;;
+    }
+
+    /**
+     * A probe&apos;s computed colour as 0..1 sRGB (via the 1×1 canvas, as accentColor).
+     * @param {HTMLElement} probe a hidden element styled with the colour
+     * @returns {{r: number, g: number, b: number}}
+     */
+    function probeColor (probe) {
+        accentCtx.clearRect(0, 0, 1, 1);
+        accentCtx.fillStyle = getComputedStyle(probe).color;
+        accentCtx.fillRect(0, 0, 1, 1);
+        const [r, g, b] = accentCtx.getImageData(0, 0, 1, 1).data;
+        return { r: r / 255, g: g / 255, b: b / 255 };
+    }
+
+    /**
+     * The muted text colour (--color-gray), for the light theme&apos;s smoke (uTint). Cached
+     * like accentColor, as it&apos;s read every frame.
+     * @returns {{r: number, g: number, b: number}}
+     */
+    function textColor () {
+        const now = performance.now();
+        if (textCache &amp;&amp; now - textCache.at &lt; ACCENT_CACHE_MS) return textCache.color;
+        textCache = { at: now, color: probeColor(textProbe) };
+        return textCache.color;
+    }
+
+    /**
+     * The game&apos;s error text colour (--qt-error), for the light theme&apos;s error puffs
+     * (uErrTint), so the two always match. Cached like textColor.
+     * @returns {{r: number, g: number, b: number}}
+     */
+    function errorColor () {
+        const now = performance.now();
+        if (errorCache &amp;&amp; now - errorCache.at &lt; ACCENT_CACHE_MS) return errorCache.color;
+        // --qt-error is set on #qt, so the probe has to sit inside it to inherit it
+        const qt = document.getElementById(&apos;qt&apos;);
+        if (qt &amp;&amp; errorProbe.parentNode !== qt) qt.append(errorProbe);
+        errorCache = { at: now, color: probeColor(errorProbe) };
+        return errorCache.color;
+    }
     /** The canvas&apos;s CSS size in px, kept current by a ResizeObserver (for puffAt). */
     const canvasSize = { width: canvas.clientWidth || 1, height: canvas.clientHeight || 1 };
     new ResizeObserver(([entry]) =&gt; {
@@ -2952,6 +3037,10 @@ SOFTWARE.
     const ACCENT_CACHE_MS = 500;
     /** accentColor&apos;s last answer: { at, color }, or null. */
     let accentCache = null;
+    /** textColor&apos;s last answer: { at, color }, or null. */
+    let textCache = null;
+    /** errorColor&apos;s last answer: { at, color }, or null. */
+    let errorCache = null;
     /** 1×1 scratch canvas for accentColor&apos;s colour conversion. */
     const accentCtx = Object.assign(document.createElement(&apos;canvas&apos;), { width: 1, height: 1 })
         .getContext(&apos;2d&apos;, { willReadFrequently: true });

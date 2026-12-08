@@ -240,36 +240,36 @@
       setTimeout(() => resolve(), alive() ? ms : 0);
     });
   }
+  var CHAR_FADE_MS = 240;
   function typeIn(el, html, msPerChar, alive) {
     return new Promise((resolve) => {
       el.innerHTML = html;
-      const nodes = collectTextNodes(el);
-      nodes.forEach(([node]) => node.textContent = "");
+      let n = 0;
+      for (const [node, text] of collectTextNodes(el)) {
+        if (!text)
+          continue;
+        const frag = document.createDocumentFragment();
+        for (const ch of text) {
+          const span = document.createElement("span");
+          span.className = "qotd-char";
+          span.style.transitionDelay = `${n++ * msPerChar}ms`;
+          span.textContent = ch;
+          frag.appendChild(span);
+        }
+        node.replaceWith(frag);
+      }
       el.style.transition = "none";
       el.style.opacity = "1";
-      const total = nodes.reduce((n, [, t]) => n + t.length, 0);
-      if (total === 0) {
+      el.classList.remove("qotd-reveal");
+      el.offsetHeight;
+      el.classList.add("qotd-reveal");
+      setTimeout(() => {
+        if (alive()) {
+          el.innerHTML = html;
+          el.classList.remove("qotd-reveal");
+        }
         resolve();
-        return;
-      }
-      let ni = 0, ci = 0;
-      function tick() {
-        if (!alive()) {
-          resolve();
-          return;
-        }
-        nodes[ni][0].textContent = nodes[ni][1].slice(0, ++ci);
-        if (ci >= nodes[ni][1].length) {
-          ni++;
-          if (ni >= nodes.length) {
-            resolve();
-            return;
-          }
-          ci = 0;
-        }
-        setTimeout(tick, msPerChar);
-      }
-      tick();
+      }, alive() ? n * msPerChar + CHAR_FADE_MS : 0);
     });
   }
   function typeReveal(el, msPerChar, delayMs = 0, onStart) {
@@ -382,7 +382,9 @@
       const elQuoteRandoms = document.querySelectorAll("a.quote-random");
       if (!(elQotd || elQuoteSchedules.length > 0 || elQuoteRandoms.length > 0 || elQuoteSorts.length > 0))
         return;
-      fetch("/quotes/pages.json").then((res) => res.json()).then((data) => data.pages).then((quotes) => quotes.map(parseQuote)).then((quotes) => {
+      const elData = document.getElementById("qotd-data");
+      const source = elData ? Promise.resolve().then(() => JSON.parse(elData.textContent ?? "")) : fetch("/quotes/pages.json").then((res) => res.json());
+      source.then((data) => data.pages).then((quotes) => quotes.map(parseQuote)).then((quotes) => {
         const indices = getShuffledIndices(quotes.length);
         indices.forEach((v, i) => console.log(`shuffle[${i}] = ${v}`));
         function getSequenceQuote(offset) {
@@ -391,7 +393,7 @@
           return quotes[indices[cycleIndex]];
         }
         if (elQotd) {
-          let updateQuote = function(quote, isNewToday2, animate = false) {
+          let updateQuote = function(quote, isNewToday2, animate = false, intro = false) {
             if (elPlay)
               elPlay.href = `/quotes/play/?quote=${quote.id}`;
             if (elLabelText) {
@@ -404,7 +406,10 @@
                 elLabelText.innerHTML = getDateString(scheduleDate);
               }
             }
-            if (animate) {
+            if (intro) {
+              const gen = ++animGen;
+              typeIn(elContent, getQuoteTextAsHtml(quote), TYPE_MS_PER_CHAR, () => gen === animGen);
+            } else if (animate) {
               const gen = ++animGen;
               const alive = () => gen === animGen;
               const html = getQuoteTextAsHtml(quote);
@@ -442,7 +447,8 @@
               break;
             }
           }
-          updateQuote(getSequenceQuote(todayQuoteIdx), isNewToday, true);
+          updateQuote(getSequenceQuote(todayQuoteIdx), isNewToday, true, true);
+          document.documentElement.classList.remove("qotd-wait");
           todayQuoteIdx = 0;
           elQotd.addEventListener("click", (e) => {
             if (window.getSelection()?.toString())
@@ -512,7 +518,7 @@
             el.href = pick.path;
           });
         }
-      });
+      }).finally(() => document.documentElement.classList.remove("qotd-wait"));
     });
   }
 
@@ -717,7 +723,8 @@
       let pageDarkMode = localStorage.getItem("theme-dark-mode");
       pageDarkMode = pageDarkMode == "off" ? "off" : "on";
       localStorage.setItem("theme-dark-mode", pageDarkMode);
-      document.body.setAttribute("data-dark-mode", pageDarkMode);
+      const darkLocked = document.body.hasAttribute("data-dark-mode-lock");
+      document.body.setAttribute("data-dark-mode", darkLocked ? "on" : pageDarkMode);
       let pageHueIndex2 = getStoredHueValue();
       console.log(`initial page hue: ${pageHueIndex2}`);
       const themeItemsColor = document.querySelectorAll(".btn-hue");
@@ -731,6 +738,8 @@
       function updatePageDarkMode(mode) {
         pageDarkMode = mode ? "on" : "off";
         localStorage.setItem("theme-dark-mode", pageDarkMode);
+        if (darkLocked)
+          return;
         document.body.classList.add("animate-everything");
         document.body.setAttribute("data-dark-mode", pageDarkMode);
         setTimeout(() => {

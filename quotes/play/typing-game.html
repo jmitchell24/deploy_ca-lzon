@@ -135,6 +135,9 @@
         25%  { color: var(--color-primary); opacity: 1; }
         100% { color: var(--color-lighter); opacity: 1; }
     }
+    /* light theme: a darker red, which the error puffs take too (fluid.html errorColor) */
+    body[data-dark-mode="off"] #qt { --qt-error: #9b1c1c; }
+
     #qt .qt-bad { color: var(--qt-error); opacity: 1; }
     /* a wrong space has nothing to colour, so it gets an underline */
     #qt .qt-bad.qt-space { text-decoration: underline; }
