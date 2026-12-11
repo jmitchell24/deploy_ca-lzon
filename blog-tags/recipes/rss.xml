@@ -9,7 +9,7 @@
       <generator>Zola</generator>
       <language>en</language>
       <atom:link href="https://lzon.ca/blog-tags/recipes/rss.xml" rel="self" type="application/rss+xml"/>
-      <lastBuildDate>Mon, 30 Nov 2026 12:00:00 +0000</lastBuildDate>
+      <lastBuildDate>Fri, 11 Dec 2026 12:00:00 +0000</lastBuildDate>
       <!-- Items. Quotes (their own section feed) list one quote each. Posts go through
            macros/feed.html, so this feed, atom.xml and pages.json agree: each item is titled
            as the site titles the post, carries its type as a <category>, and in the merged
@@ -210,53 +210,7 @@
           <link>https://lzon.ca/posts/blog/jollof-baked-rice/</link>
           <guid isPermaLink="false">https://lzon.ca/posts/blog/jollof-baked-rice/</guid>
           <category domain="https://lzon.ca/posts/blog/">Blog</category>
-          <description xml:base="https://lzon.ca/posts/blog/jollof-baked-rice/">&lt;p&gt;I took my old &lt;a href=&quot;/posts/recipes/baked-beans-and-rice&quot;&gt;Baked Beans &amp;amp; Rice&lt;/a&gt; recipe and modified it using this Jollof Rice recipe
-I found from &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.cookwell.com/recipe/jollof-rice&quot;&gt;Ethan Cheblowski&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;The result was fantastic. I served this with BBQ chicken for a meal, using some of the spice mix on the chicken. I still had plenty of leftover spice mix, which I will definitely be using again.&lt;/p&gt;
-&lt;p&gt;The standalone recipe can be found &lt;a href=&quot;/posts/recipes/jollof-seasoning&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;
-&lt;h3 id=&quot;ingredients-spice-mix&quot;&gt;Ingredients (Spice Mix)&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;🫚 4 tbsp ground ginger&lt;/li&gt;
-&lt;li&gt;🌿 4 tbsp thyme&lt;/li&gt;
-&lt;li&gt;☘️ 2 tbsp coriander&lt;/li&gt;
-&lt;li&gt;🧅 2 tbsp onion powder&lt;/li&gt;
-&lt;li&gt;🧄 1 tbsp garlic powder&lt;/li&gt;
-&lt;li&gt;🌱 1 tbsp cinnamon&lt;/li&gt;
-&lt;li&gt;🌶️ 1 tbsp red pepper flakes&lt;/li&gt;
-&lt;li&gt;🌿 1 tbsp paprika&lt;/li&gt;
-&lt;li&gt;🐔 1 tbsp chicken broth powder&lt;/li&gt;
-&lt;li&gt;🧂 1 tbsp salt&lt;/li&gt;
-&lt;li&gt;☘️ 1/2 tbsp nutmeg&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&quot;ingredients-sauce&quot;&gt;Ingredients (Sauce)&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;🍅 4 tomatoes&lt;/li&gt;
-&lt;li&gt;🫑 2 bell peppers, chopped&lt;/li&gt;
-&lt;li&gt;🌶️ 2 jalapeño peppers, chopped&lt;/li&gt;
-&lt;li&gt;🧄 1 bulb of garlic, chopped&lt;/li&gt;
-&lt;li&gt;🌿 2 tbsp curry powder&lt;/li&gt;
-&lt;li&gt;☘️ 6-8 tbsp Jollof spice mix&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&quot;ingredients-rice&quot;&gt;Ingredients (Rice)&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;🍚 2 cups rice&lt;/li&gt;
-&lt;li&gt;🧅 2 onions, chopped&lt;/li&gt;
-&lt;li&gt;🫑 1 bell pepper, chopped&lt;/li&gt;
-&lt;li&gt;🥤 1 cup water&lt;/li&gt;
-&lt;li&gt;🧈 2 tbsp butter, melted&lt;/li&gt;
-&lt;li&gt;🧂 2 tbsp M.S.G. (optional)&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&quot;instructions&quot;&gt;Instructions&lt;/h3&gt;
-&lt;ol&gt;
-&lt;li&gt;Preheat oven to 350 ℉ (175 ℃).&lt;/li&gt;
-&lt;li&gt;Add together the spice mix, and set aside in a seal-able container. There will be leftovers.&lt;/li&gt;
-&lt;li&gt;Using a blender (or your preferred cooking appliance), blend together the sauce ingredients until smooth. Set aside.&lt;/li&gt;
-&lt;li&gt;Into a large cooking tray, add rice and almonds. Pour melted butter over the rice/almonds and stir until everything is evenly coated.&lt;/li&gt;
-&lt;li&gt;Pour the sauce over the rice, then the cup of water, then add the chopped onions and bell peppers. Stir everything until well mixed.&lt;/li&gt;
-&lt;li&gt;Cover the tray, with a lid or aluminum foil.&lt;/li&gt;
-&lt;li&gt;Bake in oven for 60 - 70 minutes. Optionally serve with sour cream and green onion garnish.&lt;/li&gt;
-&lt;/ol&gt;
-
+          <description xml:base="https://lzon.ca/posts/blog/jollof-baked-rice/">&lt;p&gt;My version of an old West African recipe.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/jollof-baked-rice/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
       <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
@@ -289,34 +243,7 @@ I found from &lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; h
           <link>https://lzon.ca/posts/blog/creamy-garlic-pasta/</link>
           <guid isPermaLink="false">https://lzon.ca/posts/blog/creamy-garlic-pasta/</guid>
           <category domain="https://lzon.ca/posts/blog/">Blog</category>
-          <description xml:base="https://lzon.ca/posts/blog/creamy-garlic-pasta/">
-
-&lt;p&gt;This is one of the earliest recipes that I learned.
-It is meant to mimic the flavor of
-&lt;a rel=&quot;noopener external&quot; target=&quot;_blank&quot; href=&quot;https://www.knorr.com/ca/en/knorr-products/knorr-sidekicks.html&quot;&gt;Knorr Sidekicks&lt;/a&gt;
-pasta mix.&lt;/p&gt;
-&lt;p&gt;It tastes amazing, and is very rich and filling. I don’t make it much anymore since
-it isn’t particularly nutritious.&lt;/p&gt;
-&lt;h3 id=&quot;ingredients&quot;&gt;Ingredients&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;🥛 1/4 cup powdered milk (4 tablespoons)&lt;/li&gt;
-&lt;li&gt;🌽 2 tablespoons corn starch&lt;/li&gt;
-&lt;li&gt;🧂 1 teaspoon salt&lt;/li&gt;
-&lt;li&gt;🌿 1 teaspoon parsley&lt;/li&gt;
-&lt;li&gt;🧄 3-4 diced garlic cloves&lt;/li&gt;
-&lt;li&gt;🧅 1-2 diced onions&lt;/li&gt;
-&lt;li&gt;🧈 4 tablespoons butter&lt;/li&gt;
-&lt;li&gt;🥤 4 cups cold water&lt;/li&gt;
-&lt;li&gt;🥣 seashell pasta, or preferred variety&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&quot;instructions&quot;&gt;Instructions&lt;/h3&gt;
-&lt;ol&gt;
-&lt;li&gt;Add dry ingredients, garlic, onion, butter, and water to a medium-sized saucepan.&lt;/li&gt;
-&lt;li&gt;Stir in pasta until saucepan is full, ensuring that all noodles are fully submerged.&lt;/li&gt;
-&lt;li&gt;Simmer on medium heat until pasta is tender. Stir frequently.&lt;/li&gt;
-&lt;li&gt;Optionally, serve with grated Parmesan.&lt;/li&gt;
-&lt;/ol&gt;
-
+          <description xml:base="https://lzon.ca/posts/blog/creamy-garlic-pasta/">&lt;p&gt;A copy-cat recipe for Sidekicks sauce mix.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/blog/creamy-garlic-pasta/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
       <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
