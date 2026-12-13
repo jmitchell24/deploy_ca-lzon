@@ -56,7 +56,7 @@
     <published>2026-12-07T12:00:00Z</published>
     <updated>2026-12-07T12:00:00Z</updated>
     <author><name>Lzon</name></author>
-    <content type="html" xml:base="https://lzon.ca/posts/drafts/000022-ps3-super-computer/">&lt;p&gt;The American military built a super computer using over 1700 PlayStation 3 consoles&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/drafts/000022-ps3-super-computer/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
+    <content type="html" xml:base="https://lzon.ca/posts/drafts/000022-ps3-super-computer/">&lt;p&gt;The American military built a super computer using over 1700 PlayStation 3 consoles.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/drafts/000022-ps3-super-computer/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
   <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->

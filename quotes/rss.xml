@@ -9,7 +9,7 @@
       <generator>Zola</generator>
       <language>en</language>
       <atom:link href="https://lzon.ca/quotes/rss.xml" rel="self" type="application/rss+xml"/>
-      <lastBuildDate>Sat, 12 Dec 2026 12:00:00 +0000</lastBuildDate>
+      <lastBuildDate>Sun, 13 Dec 2026 12:00:00 +0000</lastBuildDate>
       <!-- Items. Quotes (their own section feed) list one quote each. Posts go through
            macros/feed.html, so this feed, atom.xml and pages.json agree: each item is titled
            as the site titles the post, carries its type as a <category>, and in the merged
@@ -24,6 +24,16 @@
       
         
       
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
+      <item>
+          <title>255. lzon.ca&#x2F;quotes</title>
+          <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
+          <author>Lzon</author>
+          <link>https://lzon.ca/quotes/000255/</link>
+          <guid isPermaLink="false">https://lzon.ca/quotes/#255</guid>
+          <category>quote</category>
+          <description>He trudg’d along unknowing what he sought. And whistled as he went, for want of thought.&lt;br/&gt;- Dryden (Cymon and Iphigenia)</description>
+      </item>
       <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>254. lzon.ca&#x2F;quotes</title>
