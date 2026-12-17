@@ -58,6 +58,31 @@
         -webkit-mask: url(xmb-wave.png) 0 0 / 100% 100% no-repeat;
         mask: url(xmb-wave.png) 0 0 / 100% 100% no-repeat;
     }
+
+    /* Tables in this post: the showcase font (M PLUS Rounded, inherited from the post
+       text) instead of mono, with solid thin borders instead of dashed. */
+    .post-showcase .table-container {
+        border: 1px solid var(--color-dark);
+    }
+
+    .post-showcase .table-container table {
+        font-family: inherit !important;
+        font-weight: inherit;
+    }
+
+    .post-showcase .table-container th,
+    .post-showcase .table-container td {
+        border-bottom: 1px solid var(--color-dark);
+    }
+
+    .post-showcase .table-container th {
+        font-weight: 500;
+    }
+
+    /* Section breaks to match: a thin solid rule instead of dashed. */
+    body:has(#xmb-stage) .post-showcase hr {
+        border-top: 1px solid;
+    }
 </style>
 
 <div id="xmb-stage" aria-hidden="true"><canvas></canvas><div class="xmb-still" hidden></div></div>

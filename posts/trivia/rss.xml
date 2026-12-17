@@ -9,7 +9,7 @@
       <generator>Zola</generator>
       <language>en</language>
       <atom:link href="https://lzon.ca/posts/trivia/rss.xml" rel="self" type="application/rss+xml"/>
-      <lastBuildDate>Sat, 05 Dec 2026 12:00:00 +0000</lastBuildDate>
+      <lastBuildDate>Thu, 17 Dec 2026 12:00:00 +0000</lastBuildDate>
       <!-- Items. Quotes (their own section feed) list one quote each. Posts go through
            macros/feed.html, so this feed, atom.xml and pages.json agree: each item is titled
            as the site titles the post, carries its type as a <category>, and in the merged
@@ -24,6 +24,542 @@
       
         
       
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
+      <item>
+          <title>At release the PlayStation 3 was the cheapest Blu-ray player available on the market.</title>
+          <pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate>
+          <author>Lzon</author>
+          <link>https://lzon.ca/posts/trivia/000015/</link>
+          <guid isPermaLink="false">https://lzon.ca/posts/trivia/15</guid>
+          <category domain="https://lzon.ca/posts/trivia/">Trivia</category>
+          <description xml:base="https://lzon.ca/posts/trivia/000015/">
+&lt;hr /&gt;
+
+  
+
+&lt;!--
+    Page background: the PlayStation 3 XMB&apos;s glowing wave ribbons and drifting sparkles
+    over a slate gradient. From the ps3-fake-pad project&apos;s web/xmb (xmb-wave.js / .css),
+    adapted to the site: follows the theme toggle (data-dark-mode on &lt;body&gt;), sized to the
+    large viewport (lvh), fades in after its first frame, and holds still with reduced
+    motion on. Without a hardware GPU it shows xmb-wave.png, a still capture used as a
+    mask and tinted like the strands. Every setting is in the TUNE object below.
+--&gt;
+&lt;style&gt;
+    #xmb-stage {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        /* The large viewport, not inset: 0, so the mobile toolbar sliding away mid-scroll
+           doesn&apos;t resize (and visibly snap) the background; see fog.html in trivia 14. */
+        height: 100vh;
+        height: 100lvh;
+        z-index: -1;
+        pointer-events: none;
+        /* Starts hidden; the script fades it in after the first frame. */
+        opacity: 0;
+        /* Slate gradient (dark theme); light theme below. */
+        background: linear-gradient(160deg, rgb(15 23 42), rgb(51 65 85));
+        --xmb-ink: #fff;
+    }
+
+    body[data-dark-mode=&quot;off&quot;] #xmb-stage {
+        background: linear-gradient(160deg, rgb(203 213 225), rgb(241 245 249));
+        --xmb-ink: rgb(51 65 85);
+    }
+
+    /* TUNE.colors.background = &quot;accent&quot;: the accent hue, deep on dark, pale on light */
+    #xmb-stage.xmb-bg-accent {
+        background: linear-gradient(160deg,
+            color-mix(in oklch, var(--color-primary) 12%, black),
+            color-mix(in oklch, var(--color-primary) 35%, black));
+    }
+
+    body[data-dark-mode=&quot;off&quot;] #xmb-stage.xmb-bg-accent {
+        background: linear-gradient(160deg,
+            color-mix(in oklch, var(--color-primary) 40%, white),
+            color-mix(in oklch, var(--color-primary) 12%, white));
+    }
+
+    #xmb-stage canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Still frame when there&apos;s no GPU to animate with: a white capture of the waves as a
+       mask, so the colour comes from --xmb-ink and follows the theme. */
+    #xmb-stage .xmb-still {
+        position: absolute;
+        inset: 0;
+        background: var(--xmb-ink);
+        -webkit-mask: url(xmb-wave.png) 0 0 / 100% 100% no-repeat;
+        mask: url(xmb-wave.png) 0 0 / 100% 100% no-repeat;
+    }
+
+    /* Tables in this post: the showcase font (M PLUS Rounded, inherited from the post
+       text) instead of mono, with solid thin borders instead of dashed. */
+    .post-showcase .table-container {
+        border: 1px solid var(--color-dark);
+    }
+
+    .post-showcase .table-container table {
+        font-family: inherit !important;
+        font-weight: inherit;
+    }
+
+    .post-showcase .table-container th,
+    .post-showcase .table-container td {
+        border-bottom: 1px solid var(--color-dark);
+    }
+
+    .post-showcase .table-container th {
+        font-weight: 500;
+    }
+
+    /* Section breaks to match: a thin solid rule instead of dashed. */
+    body:has(#xmb-stage) .post-showcase hr {
+        border-top: 1px solid;
+    }
+&lt;/style&gt;
+
+&lt;div id=&quot;xmb-stage&quot; aria-hidden=&quot;true&quot;&gt;&lt;canvas&gt;&lt;/canvas&gt;&lt;div class=&quot;xmb-still&quot; hidden&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;script&gt;
+(() =&gt; {
+    &quot;use strict&quot;;
+
+    /* ================================================================== */
+    /*  TUNABLES                                                           */
+    /* ================================================================== */
+
+    const TUNE = {
+        /** Wave speed; lower = slower. */
+        speed: 0.00025,
+        /** Frame cap: the waves move slowly, so more costs power for no visible gain. */
+        fps: 30,
+        /** Number of drifting sparkles. */
+        sparkles: 80,
+        /** Each ribbon is a bundle of thin strands following the same wave.
+            y: vertical centre (share of height)  amp: wave height (share of height)
+            spread: how far strands fan apart     lines: strand count
+            freq: wave frequency  phase: wave offset  alpha: strand opacity */
+        ribbons: [
+            { y: 0.55, amp: 0.10, spread: 0.06, lines: 24, freq: 1.4, phase: 0.0, alpha: 0.05 },
+            { y: 0.60, amp: 0.07, spread: 0.04, lines: 18, freq: 2.1, phase: 2.0, alpha: 0.06 },
+        ],
+        /** Colours, each &quot;default&quot; (the XMB look) or &quot;accent&quot; (the site&apos;s accent,
+            --color-primary, following the palette button&apos;s hue and the light / dark toggle).
+              wave        strands and sparkles: default white on dark, slate on light
+              background  the gradient: default slate; accent a deep (dark) or pale
+                          (light) gradient of the accent hue */
+        colors: { wave: &quot;default&quot;, background: &quot;accent&quot; },
+        /** Strand brightness: multiplies every strand&apos;s opacity (1 = as the original XMB port). */
+        brightness: 1.4,
+        /** Horizontal scale of the waves, CSS px: the span a ribbon&apos;s freq is counted
+            over (freq 1.4 = 0.7 of a full wave per waveLength). Fixed, so the wave
+            frequency doesn&apos;t follow the viewport width. */
+        waveLength: 1600,
+        /** Strand width, CSS px. */
+        strandWidth: 1.2,
+        /** Straight pieces per strand. */
+        segments: 400,
+        /** Strands start/end this far off-screen (CSS px) so their ends never show. */
+        overscan: 20,
+        /** Fade-in after the first frame, seconds (0 with reduced motion). */
+        introSeconds: 1.5,
+        /** Wave time (ms) of the single frame shown with reduced motion on. */
+        stillTime: 4000,
+    };
+
+    const SEGMENTS = TUNE.segments, OVERSCAN = TUNE.overscan, STRAND_WIDTH = TUNE.strandWidth;
+
+    /* ================================================================== */
+    /*  SHADERS (WebGL2): every strand is one instance of a static strip,  */
+    /*  bent into the wave in the vertex shader                            */
+    /* ================================================================== */
+
+    const STRAND_VS = `#version 300 es
+    uniform vec2 u_size;   // viewport, CSS px
+    uniform float u_dpr;
+    uniform vec3 u_t;      // (t, 0.7t, 1.3t) mod 2π
+    uniform float u_boost;
+    in vec2 a_pos;         // (0..1 along the strand, -1/+1 side of the line)
+    in vec4 a_wave;        // ribbon: y, amp, freq, phase
+    in vec3 a_strand;      // spread * k/lines, k * 0.15, alpha
+    out float v_d;         // distance from the line&apos;s centre, device px
+    out float v_alpha;
+
+    const float PI = 3.14159265;
+    const float HALF = ${(STRAND_WIDTH / 2).toFixed(2)};
+
+    float waveY(float x) {
+      // per TUNE.waveLength CSS px, not per viewport width: the waves keep their
+      // spacing on any screen (a wider one shows more of them)
+      float nx = x / ${TUNE.waveLength.toFixed(1)};
+      return u_size.y * (
+        a_wave.x +
+        sin(nx * PI * a_wave.z + u_t.x + a_wave.w) * a_wave.y +
+        sin(nx * PI * a_wave.z * 0.5 - u_t.y + a_wave.w) * a_wave.y * 0.6 +
+        sin(nx * PI * 3.0 + u_t.z + a_strand.y) * a_strand.x
+      );
+    }
+
+    void main() {
+      float x = -${OVERSCAN}.0 + a_pos.x * (u_size.x + ${2 * OVERSCAN}.0);
+      float y = waveY(x);
+      // Push the vertex out along the normal; one extra device px of width
+      // leaves room for the antialiased edge
+      vec2 n = normalize(vec2(y - waveY(x + 1.0), 1.0));
+      float r = HALF * u_dpr + 1.0;
+      vec2 p = vec2(x, y) + n * a_pos.y * r / u_dpr;
+      gl_Position = vec4(p / u_size * vec2(2.0, -2.0) + vec2(-1.0, 1.0), 0.0, 1.0);
+      v_d = a_pos.y * r;
+      v_alpha = a_strand.z * u_boost;
+    }`;
+
+    const STRAND_FS = `#version 300 es
+    precision highp float;
+    uniform vec3 u_ink;
+    uniform float u_dpr;
+    in float v_d;
+    in float v_alpha;
+    out vec4 color;
+    void main() {
+      float cover = clamp(${(STRAND_WIDTH / 2).toFixed(2)} * u_dpr + 0.5 - abs(v_d), 0.0, 1.0);
+      float a = v_alpha * cover;
+      color = vec4(u_ink * a, a); // premultiplied
+    }`;
+
+    const SPARKLE_VS = `#version 300 es
+    uniform vec2 u_size;
+    uniform float u_dpr;
+    in vec4 a_sparkle; // x, y (fractions of viewport), radius (CSS px), alpha
+    out float v_r;     // radius, device px
+    out float v_alpha;
+    void main() {
+      gl_Position = vec4(a_sparkle.xy * vec2(2.0, -2.0) + vec2(-1.0, 1.0), 0.0, 1.0);
+      v_r = a_sparkle.z * u_dpr;
+      v_alpha = a_sparkle.w;
+      gl_PointSize = 2.0 * v_r + 2.0;
+    }`;
+
+    const SPARKLE_FS = `#version 300 es
+    precision highp float;
+    uniform vec3 u_ink;
+    in float v_r;
+    in float v_alpha;
+    out vec4 color;
+    void main() {
+      float d = length(gl_PointCoord - 0.5) * (2.0 * v_r + 2.0);
+      float a = v_alpha * clamp(v_r + 0.5 - d, 0.0, 1.0);
+      color = vec4(u_ink * a, a);
+    }`;
+
+    /* ================================================================== */
+    /*  ANIMATION                                                          */
+    /* ================================================================== */
+
+    const stage = document.getElementById(&quot;xmb-stage&quot;);
+    const canvas = stage.querySelector(&quot;canvas&quot;);
+    const still = stage.querySelector(&quot;.xmb-still&quot;);
+    const reduceMotion = window.matchMedia(&quot;(prefers-reduced-motion: reduce)&quot;);
+
+    // out of the post&apos;s content (.post-showcase isolates it, which would paint the
+    // stage in front of the page) to the end of &lt;body&gt;, behind everything
+    document.body.appendChild(stage);
+
+    let w = 0, h = 0, dpr = 1;   // canvas size, CSS px
+    let dark = true;
+    let ink = [1, 1, 1];          // strand and sparkle colour, 0..1
+    let last = 0;                 // time of the last drawn frame
+    let gl = null;                // null without a usable GPU, or while the context is lost
+
+    /** Sparkles: positions and velocities are shares of the viewport, so they survive resizes. */
+    const sparkles = Array.from({ length: TUNE.sparkles }, () =&gt; ({
+        x: Math.random(),
+        y: Math.random(),
+        r: Math.random() * 1.5 + 0.5,
+        vx: (Math.random() - 0.5) * 0.00004,  // per ms
+        vy: -Math.random() * 0.00003 - 0.00001, // per ms, always drifting up
+        tw: Math.random() * Math.PI * 2,       // twinkle phase
+    }));
+    const sparkleData = new Float32Array(TUNE.sparkles * 4);
+
+    /** Per-strand instance data: ribbon wave (4 floats) + strand (3 floats). */
+    const strandData = [];
+    for (const r of TUNE.ribbons) {
+        for (let k = 0; k &lt; r.lines; k++) {
+            // strands at the ribbon&apos;s edges are brighter, like the XMB
+            const edge = Math.abs(k / (r.lines - 1) - 0.5) * 2;
+            strandData.push(r.y, r.amp, r.freq, r.phase, r.spread * (k / r.lines), k * 0.15, r.alpha * (0.5 + edge * 1.5));
+        }
+    }
+    const STRANDS = strandData.length / 7;
+
+    /** Static strip: SEGMENTS + 1 pairs of (along, side). */
+    const stripData = new Float32Array((SEGMENTS + 1) * 4);
+    for (let i = 0; i &lt;= SEGMENTS; i++) stripData.set([i / SEGMENTS, -1, i / SEGMENTS, 1], i * 4);
+
+    let strand, sparkle, sparkleBuf;
+
+    /**
+     * Compiles and links a shader program.
+     * @param {string} vs vertex shader source
+     * @param {string} fs fragment shader source
+     * @returns {{prog: WebGLProgram, loc: Object&lt;string, WebGLUniformLocation&gt;}} the program and its uniforms
+     */
+    function program(vs, fs) {
+        const p = gl.createProgram();
+        for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+            const s = gl.createShader(type);
+            gl.shaderSource(s, src);
+            gl.compileShader(s);
+            if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+            gl.attachShader(p, s);
+        }
+        gl.linkProgram(p);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+        const loc = {};
+        for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--; ) {
+            const name = gl.getActiveUniform(p, i).name;
+            loc[name] = gl.getUniformLocation(p, name);
+        }
+        return { prog: p, loc };
+    }
+
+    /**
+     * Uploads a buffer and points attributes at it.
+     * @param {WebGLProgram} prog the program the attributes belong to
+     * @param {Float32Array} data the buffer&apos;s contents
+     * @param {number} usage gl.STATIC_DRAW or gl.DYNAMIC_DRAW
+     * @param {number} stride floats per vertex / instance
+     * @param {Array&lt;[string, number, number, number]&gt;} attrs [name, size, offset (floats), divisor]
+     * @returns {WebGLBuffer} the buffer
+     */
+    function attribs(prog, data, usage, stride, attrs) {
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, data, usage);
+        for (const [name, size, offset, divisor] of attrs) {
+            const l = gl.getAttribLocation(prog, name);
+            gl.enableVertexAttribArray(l);
+            gl.vertexAttribPointer(l, size, gl.FLOAT, false, stride * 4, offset * 4);
+            gl.vertexAttribDivisor(l, divisor);
+        }
+        return buf;
+    }
+
+    /** Builds everything on the GPU (again after a lost context returns); shows the still frame without one. */
+    function initGL() {
+        try {
+            setupGL();
+        } catch (e) {
+            console.error(&quot;xmb:&quot;, e);
+            gl = null;
+        }
+        still.hidden = !!gl;
+    }
+
+    /** Gets a hardware WebGL2 context (software renderers would burn CPU) and uploads the geometry. */
+    function setupGL() {
+        gl = canvas.getContext(&quot;webgl2&quot;, {
+            antialias: false, depth: false, stencil: false, failIfMajorPerformanceCaveat: true,
+        });
+        if (!gl) return;
+        // Chromium hands out SwiftShader anyway when the GPU is unusable
+        const info = gl.getExtension(&quot;WEBGL_debug_renderer_info&quot;);
+        const renderer = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : &quot;&quot;;
+        if (/swiftshader|llvmpipe|softpipe|software/i.test(renderer)) { gl = null; return; }
+
+        strand = program(STRAND_VS, STRAND_FS);
+        strand.vao = gl.createVertexArray();
+        gl.bindVertexArray(strand.vao);
+        attribs(strand.prog, stripData, gl.STATIC_DRAW, 2, [[&quot;a_pos&quot;, 2, 0, 0]]);
+        attribs(strand.prog, new Float32Array(strandData), gl.STATIC_DRAW, 7, [
+            [&quot;a_wave&quot;, 4, 0, 1],
+            [&quot;a_strand&quot;, 3, 4, 1],
+        ]);
+
+        sparkle = program(SPARKLE_VS, SPARKLE_FS);
+        sparkle.vao = gl.createVertexArray();
+        gl.bindVertexArray(sparkle.vao);
+        sparkleBuf = attribs(sparkle.prog, sparkleData, gl.DYNAMIC_DRAW, 4, [[&quot;a_sparkle&quot;, 4, 0, 0]]);
+
+        gl.bindVertexArray(null);
+        gl.enable(gl.BLEND);
+        resize();
+    }
+
+    /**
+     * Resolves a CSS colour (any syntax, oklch and var() included) to RGB.
+     * @param {string} css the colour, e.g. &quot;var(--color-primary)&quot;
+     * @returns {number[]} [r, g, b], 0..1
+     */
+    function cssColor(css) {
+        const probe = document.createElement(&quot;span&quot;);
+        probe.style.color = css;
+        document.body.appendChild(probe);
+        const resolved = getComputedStyle(probe).color;
+        probe.remove();
+        // the computed value can still be oklch(); a 1px canvas turns anything into RGB
+        const ctx = cssColor.ctx ??= Object.assign(document.createElement(&quot;canvas&quot;), { width: 1, height: 1 })
+            .getContext(&quot;2d&quot;, { willReadFrequently: true });
+        ctx.clearRect(0, 0, 1, 1);
+        ctx.fillStyle = resolved;
+        ctx.fillRect(0, 0, 1, 1);
+        const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+        return [r / 255, g / 255, b / 255];
+    }
+
+    /** Reads the site&apos;s theme: the colours (TUNE.colors) and light or dark blending. */
+    function applyTheme() {
+        dark = document.body.dataset.darkMode !== &quot;off&quot;;
+        stage.classList.toggle(&quot;xmb-bg-accent&quot;, TUNE.colors.background === &quot;accent&quot;);
+        ink = TUNE.colors.wave === &quot;accent&quot;
+            ? cssColor(&quot;var(--color-primary)&quot;)
+            : dark ? [1, 1, 1] : [51 / 255, 65 / 255, 85 / 255];
+        // the still frame (no GPU) is tinted by --xmb-ink
+        stage.style.setProperty(&quot;--xmb-ink&quot;, TUNE.colors.wave === &quot;accent&quot; ? &quot;var(--color-primary)&quot; : &quot;&quot;);
+        last = 0;
+        if (reduceMotion.matches) drawStill();
+    }
+
+    /** Matches the canvas to the stage (the large viewport, so it doesn&apos;t change as the mobile toolbar slides). */
+    function resize() {
+        dpr = window.devicePixelRatio || 1;
+        w = stage.clientWidth;
+        h = stage.clientHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
+        last = 0;
+        if (reduceMotion.matches) drawStill();
+    }
+
+    /**
+     * Draws the ribbons at wave time t.
+     * @param {number} t wave time (ms × speed)
+     */
+    function drawRibbons(t) {
+        const TAU = Math.PI * 2;
+        gl.useProgram(strand.prog);
+        gl.bindVertexArray(strand.vao);
+        gl.uniform2f(strand.loc.u_size, w, h);
+        gl.uniform1f(strand.loc.u_dpr, dpr);
+        gl.uniform3f(strand.loc.u_t, t % TAU, (t * 0.7) % TAU, (t * 1.3) % TAU);
+        // strands drawn normally on light backgrounds look fainter, so boost them
+        gl.uniform1f(strand.loc.u_boost, (dark ? 1 : 1.6) * TUNE.brightness);
+        gl.uniform3fv(strand.loc.u_ink, ink);
+        // dark: overlapping strands add up into the XMB glow; light: normal blending
+        gl.blendFunc(gl.ONE, dark ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (SEGMENTS + 1) * 2, STRANDS);
+    }
+
+    /**
+     * Moves (by dt) and draws the sparkles.
+     * @param {number} dt ms since the last frame, so speed doesn&apos;t depend on frame rate (0 holds them still)
+     */
+    function drawSparkles(dt) {
+        sparkles.forEach((s, i) =&gt; {
+            s.x += s.vx * dt;
+            s.y += s.vy * dt;
+            s.tw += dt * 0.002;
+            // wrap around: re-enter at the bottom, or at the opposite side
+            if (s.y &lt; -0.02) { s.y = 1.02; s.x = Math.random(); }
+            if (s.x &lt; -0.02) s.x = 1.02;
+            else if (s.x &gt; 1.02) s.x = -0.02;
+            sparkleData.set([s.x, s.y, s.r, 0.25 + Math.sin(s.tw) * 0.2], i * 4);
+        });
+        gl.useProgram(sparkle.prog);
+        gl.bindVertexArray(sparkle.vao);
+        gl.bindBuffer(gl.ARRAY_BUFFER, sparkleBuf);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, sparkleData);
+        gl.uniform2f(sparkle.loc.u_size, w, h);
+        gl.uniform1f(sparkle.loc.u_dpr, dpr);
+        gl.uniform3fv(sparkle.loc.u_ink, ink);
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        gl.drawArrays(gl.POINTS, 0, TUNE.sparkles);
+    }
+
+    /**
+     * Clears and draws one frame.
+     * @param {number} t wave time
+     * @param {number} dt sparkle step, ms
+     */
+    function draw(t, dt) {
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        drawRibbons(t);
+        drawSparkles(dt);
+    }
+
+    /** The single frame shown with reduced motion on. */
+    function drawStill() {
+        if (gl) draw(TUNE.stillTime * TUNE.speed, 0);
+    }
+
+    /**
+     * Animation loop, capped at TUNE.fps; idles with reduced motion on.
+     * @param {number} now rAF timestamp
+     */
+    function frame(now) {
+        requestAnimationFrame(frame);
+        if (!gl || reduceMotion.matches) return;
+        // 2ms slack: refresh intervals jitter, and without it a 30fps cap on a 60Hz
+        // screen often waits an extra frame and runs at ~22fps
+        if (now - last &lt; 1000 / TUNE.fps - 2) return;
+        const dt = Math.min(now - last, 100); // cap so a backgrounded tab doesn&apos;t jump
+        last = now;
+        draw(now * TUNE.speed, dt);
+    }
+
+    /** Fades the stage in once the first frame is up; with reduced motion it just appears. */
+    function reveal() {
+        const secs = reduceMotion.matches ? 0 : TUNE.introSeconds;
+        stage.style.transition = secs &gt; 0 ? `opacity ${secs}s ease-in-out` : &quot;none&quot;;
+        requestAnimationFrame(() =&gt; requestAnimationFrame(() =&gt; { stage.style.opacity = &quot;1&quot;; }));
+    }
+
+    // only resize on a real size change (the stage is lvh, so the toolbar doesn&apos;t count)
+    new ResizeObserver(resize).observe(stage);
+    // the site&apos;s theme toggle flips data-dark-mode on &lt;body&gt;
+    new MutationObserver(applyTheme)
+        .observe(document.body, { attributes: true, attributeFilter: [&quot;data-dark-mode&quot;] });
+    // the palette button sets --color-primary-hue inline on &lt;html&gt;
+    new MutationObserver(applyTheme)
+        .observe(document.documentElement, { attributes: true, attributeFilter: [&quot;style&quot;] });
+    reduceMotion.addEventListener(&quot;change&quot;, () =&gt; { last = 0; drawStill(); });
+    // the GPU can drop the context (driver reset, sleep); show the still and rebuild when it returns
+    canvas.addEventListener(&quot;webglcontextlost&quot;, (e) =&gt; { e.preventDefault(); gl = null; still.hidden = false; });
+    canvas.addEventListener(&quot;webglcontextrestored&quot;, () =&gt; { initGL(); applyTheme(); });
+
+    initGL();
+    applyTheme();
+    if (reduceMotion.matches) drawStill();
+    requestAnimationFrame(frame);
+    reveal();
+})();
+&lt;/script&gt;
+&lt;p&gt;The PlayStation 3 was launched on November 17th, 2006 in North America. At that time it was considered the most technologically advanced home game console ever made. It had a powerful multicore central processing unit, an internal hard disk drive for storage, and a Blu-ray optical disk drive.&lt;/p&gt;
+&lt;p&gt;The Blu-ray drive was necessary to play the console’s games, since they were distributed on Blu-ray optical disks. By 2006 video games were becoming large enough that they often required more storage capacity than the roughly 8.5GB of dual-layer DVD. A single-layer Blu-ray disk could hold up to 25GB, enabling developers to be much more ambitious in size and scope of the games they made.&lt;/p&gt;
+&lt;p&gt;The drive also enabled the console to play Blu-ray format home video, and during the console’s launch at the end of 2006 it was cheaper than any other dedicated Blu-ray player. For example, the base model PlayStation 3 had an MSRP of $500, and the &lt;em&gt;Samsung BD-P1000&lt;/em&gt; which launched that previous summer cost $1000.&lt;/p&gt;
+&lt;p&gt;Here’s a comparison between the PlayStation 3 and the two available dedicated players from that time.&lt;/p&gt;
+&lt;div class=&quot;table-container&quot;&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Device&lt;/th&gt;&lt;th&gt;Released&lt;/th&gt;&lt;th&gt;Launch price (US)&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Samsung BD-P1000&lt;/td&gt;&lt;td&gt;June 2006&lt;/td&gt;&lt;td&gt;$999.99&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Sony BDP-S1&lt;/td&gt;&lt;td&gt;December 2006&lt;/td&gt;&lt;td&gt;$999.99&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;PlayStation 3 (20GB)&lt;/td&gt;&lt;td&gt;17 November 2006&lt;/td&gt;&lt;td&gt;$499&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;PlayStation 3 (60GB)&lt;/td&gt;&lt;td&gt;17 November 2006&lt;/td&gt;&lt;td&gt;$599&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+
+&lt;/div&gt;
+&lt;p&gt;There was a competing format to Blu-ray called HD-DVD which was being promoted by Microsoft. The then-new Xbox 360 supported an optional accessory, an external HD-DVD drive which enabled it to play HD-DVD video. No games were ever distributed using these disks.&lt;/p&gt;
+&lt;p&gt;Blu-ray decisively won the ‘format war’ against HD-DVD, which never achieved mass adoption and ultimately ceased development in early 2008. This was in no small part due to the good timing and aggressive pricing of the PlayStation 3 launch.&lt;/p&gt;
+&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/HD_DVD&quot;&gt;https://en.wikipedia.org/wiki/HD_DVD&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Blu-ray&quot;&gt;https://en.wikipedia.org/wiki/Blu-ray&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://www.soundandvision.com/content/samsung-bd-p1000-blu-ray-player&quot;&gt;https://www.soundandvision.com/content/samsung-bd-p1000-blu-ray-player&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/Sony_BDP-S1&quot;&gt;https://en.wikipedia.org/wiki/Sony_BDP-S1&lt;/a&gt;&lt;/p&gt;
+</description>
+      </item>
       <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>The PlayStation 2 startup animation changed based on the games you had played.</title>

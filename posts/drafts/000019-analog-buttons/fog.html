@@ -1,0 +1,891 @@
+<!--
+    Page background: looking straight down into a glowing blue fog, with sparse
+    solid pillars rising out of it toward the viewer, the whole view turning
+    slowly. After the PlayStation 2 start-up
+    screen. Every setting is in the TUNE object at the top of the script.
+-->
+<style>
+    #fog-stage {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        /* The large viewport (as if the mobile browser's toolbar were hidden), not
+           inset: 0. With inset the stage follows the visible area, which grows when
+           the toolbar slides away mid-scroll: the canvas resized and re-rendered with
+           a visible snap (Firefox Android). At lvh it never changes size; while the
+           toolbar shows, its bottom just sits under it. */
+        height: 100vh;
+        height: 100lvh;
+        z-index: -1;
+        pointer-events: none;
+        /* Starts hidden; the script fades it in after the first frame. */
+        opacity: 0;
+    }
+
+    #fog-stage canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+</style>
+
+<div id="fog-stage" aria-hidden="true"><canvas></canvas></div>
+
+<script>
+(() => {
+    "use strict";
+
+    /* ================================================================== */
+    /*  TUNABLES                                                           */
+    /* ================================================================== */
+
+    const TUNE = {
+        /** Overall animation speed: 2 = twice as fast, 0.5 = half. */
+        speed: 1,
+
+        camera: {
+            /** Height above the floor, in grid cells. Pillars must stay below it. */
+            height: 22,
+            /** Vertical field of view, degrees. Lower = flatter, less stretched pillars. */
+            fov: 46,
+            /** Seconds per full turn about the vertical axis. Negative turns the other way. */
+            turnSeconds: 240,
+            /** Forward drift across the field, cells per second. */
+            drift: 0.12,
+            /** Side-to-side sway: how far (cells) and how fast (radians per second). */
+            swayAmount: 5,
+            swaySpeed: 0.03,
+        },
+
+        pillars: {
+            /** Share of grid cells holding a pillar, 0..1. */
+            density: 0.08,
+            /** Tallest pillar, in grid cells (keep well under camera.height). */
+            maxHeight: 11,
+            /** Pillar width as a share of its cell, 0..1. */
+            width: 0.9,
+            /** Height of pillars right under the camera, as a share of maxHeight.
+                Low leaves an open well to look down into the cloud. */
+            centerHeight: 0.25,
+            /** Distance (cells) from the camera over which pillars grow from
+                centerHeight to full height. */
+            wellInner: 2,
+            wellOuter: 9,
+            /** Each pillar rises and sinks at its own rate, picked between these
+                (radians per second). */
+            riseSpeedMin: 0.08,
+            riseSpeedMax: 0.22,
+            /** Cells per side of the grid is grid * 2 + 1. Raise if edges look empty. */
+            grid: 22,
+        },
+
+        lighting: {
+            /** Direction the light comes from (x, y, z; z points at the viewer). */
+            direction: [-0.45, 0.35, 0.82],
+            /** Brightness of faces turned away from the light, 0..1. */
+            ambient: 0.38,
+            /** How dark the sides get at their feet, 0..1 (1 = no darkening). */
+            footShade: 0.75,
+            /** Brightening along each pillar top's edge, 0..1. */
+            edgeGlow: 0.12,
+        },
+
+        fog: {
+            /** Height of the fog layer as a share of maxHeight. Below it, pillars are buried. */
+            level: 0.3,
+            /** How tightly the cloud is squeezed into the centre. Higher = smaller cloud. */
+            tightness: 11,
+            /** How lumpy the cloud's edge is, 0..2. */
+            edgeNoise: 0.9,
+            /** Cloud brightness, 0..1. */
+            glow: 0.85,
+            /** How much the violet mist streaks in the cloud show, 0..1. */
+            mist: 0.45,
+            /** Pulls everything toward the base colour, 0..1, so text stays readable. */
+            dim: 0.2,
+            /** How fast the cloud churns, relative to speed. */
+            churn: 1,
+        },
+
+        /** Gaussian blur on the pillar layer: the standard deviation, in
+            pixels. 0 = off. */
+        pillarBlur: 1.7,
+
+        /** Coloured wisps: glowing points trailing a fading tail, each flying a
+            random curve that stays inside the view, then fading out and
+            starting a new one. */
+        wisps: {
+            /** One wisp per colour. Any CSS colour works. */
+            colors: ["#ff2f45", "#35ff6a", "#6f6bff", "#ff3df2"],
+            /** Seconds one flight takes, picked between these. Longer = slower. */
+            /** Speed multiplier: 2 = twice as fast, 0.5 = half. Scales the
+                flight times and rests below. */
+            speed: 0.2,
+            lifeMin: 7,
+            lifeMax: 14,
+            /** Pause before a wisp starts its next flight, up to this many seconds. */
+            restMax: 3,
+            /** Share of the screen (from the centre) the curves stay inside, 0..1. */
+            extent: 0.85,
+            /** Tail length, as a share of the whole flight path. */
+            tail: 0.3,
+            /** Tail thickness at the head, and the head's glow size (CSS pixels). */
+            width: 11.6,
+            headSize: 30,
+            /** Overall brightness, 0..1+. */
+            brightness: 0.3,
+        },
+
+        /** Colours for each site theme. Any CSS colour works. */
+        colors: {
+            dark: {
+                base: "oklch(6% 0.02 268)",    // the black surround
+                glow: "oklch(38% 0.17 266)",   // the heart of the cloud
+                wisp: "oklch(36% 0.15 292)",   // drifting violet wisps
+                pillar: "oklch(80% 0.04 262)", // lit pillar faces
+            },
+            light: {
+                base: "oklch(93% 0.02 268)",
+                glow: "oklch(82% 0.07 266)",
+                wisp: "oklch(85% 0.06 292)",
+                pillar: "oklch(64% 0.05 264)",
+            },
+        },
+
+        /** Largest device pixel ratio drawn at; the fog is soft, so more is wasted work. */
+        maxDpr: 1.25,
+        /** Frame rate cap. The motion is slow, so 30 looks the same as 60 for
+            half the work. */
+        maxFps: 30,
+        /** Scene time (seconds) of the single frame shown with reduced motion on. */
+        stillTime: 40,
+        /** Seconds the effect takes to fade in over the site background when
+            the page opens. 0 = appear at once. */
+        introSeconds: 1,
+    };
+
+    /* ================================================================== */
+
+    const stage = document.getElementById("fog-stage");
+    // Lift the stage out of the post body to <body>, so no stacking context in
+    // the content (like page-posts-showcase.html's backdrop) can trap it in
+    // front of the page.
+    document.body.appendChild(stage);
+    const canvas = stage.querySelector("canvas");
+    const gl = canvas.getContext("webgl2", { antialias: false, alpha: false });
+    if (!gl) { stage.remove(); return; }
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    /**
+     * Formats a number as a GLSL float literal (always with a decimal point).
+     * @param {number} x
+     * @returns {string}
+     */
+    const f = (x) => (Number.isInteger(x) ? x.toFixed(1) : String(x));
+
+    const P = TUNE.pillars, L = TUNE.lighting, F = TUNE.fog;
+
+    /** Noise helpers shared by every shader. */
+    const NOISE = `
+    float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+    }
+    float noise(vec2 p) {
+        vec2 i = floor(p), f = fract(p);
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x),
+                   mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
+    }
+    float fbm(vec2 p) {
+        float v = 0.0, a = 0.5;
+        for (int i = 0; i < 5; i++) { v += a * noise(p); p = p * 2.03 + 17.0; a *= 0.5; }
+        return v;
+    }`;
+
+    /**
+     * The fog's own light at a screen position: a glowing cloud squeezed into
+     * the middle of the view (straight down), with an uneven edge falling off
+     * to black and slow wisps that turn with the camera. Pillars sink into
+     * this same colour.
+     */
+    const FOG = `
+    uniform vec2 uRes;
+    uniform float uTime;
+    uniform float uAngle;
+    uniform vec3 uFogBase;
+    uniform vec3 uFogGlow;
+    uniform vec3 uFogWisp;
+    vec3 fogAt(vec2 frag) {
+        vec2 p = (frag - 0.5 * uRes) / uRes.y;
+        float c = cos(uAngle), s = sin(uAngle);
+        vec2 q = mat2(c, -s, s, c) * p;          // wisps turn with the view
+        float t = uTime * ${f(F.churn)};
+        float r = length(p);
+        float w = fbm(q * 2.4 + vec2(t * 0.02, -t * 0.015));
+        float cloud = fbm(q * 3.2 + w * 1.6 + vec2(0.0, t * 0.01));
+        float rr = r * (1.0 + (0.5 - w) * ${f(F.edgeNoise)});
+        float heart = exp(-rr * rr * ${f(F.tightness)});
+        float g = heart * (0.5 + 0.8 * cloud);
+        float wisp = smoothstep(0.5, 0.85, cloud) * exp(-rr * rr * ${f(F.tightness * 0.55)});
+        vec3 col = mix(uFogBase, uFogGlow, clamp(g * ${f(F.glow)}, 0.0, 1.0));
+        return mix(col, uFogWisp, wisp * ${f(F.mist * F.glow)});
+    }
+    vec3 dim(vec3 c) {
+        return mix(c, uFogBase, ${f(F.dim)});
+    }`;
+
+    const FULLSCREEN_VERT = `#version 300 es
+    void main() {
+        vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+        gl_Position = vec4(p * 2.0 - 1.0, 1.0, 1.0);
+    }`;
+
+    const PILLAR_VERT = `#version 300 es
+    precision highp float;
+    layout(location = 0) in vec3 aPos;     // unit box: x,y in [-0.5,0.5], z in [0,1]
+    layout(location = 1) in vec3 aNormal;
+    uniform mat4 uViewProj;
+    uniform vec2 uCenter;                  // grid cell under the camera
+    uniform vec3 uCam;
+    uniform float uTime;
+    out vec3 vWorld;
+    out vec3 vNormal;
+    out vec3 vLocal;
+    ${NOISE}
+
+    /**
+     * A pillar's height at time t. Each rises and sinks on its own slow clock;
+     * near the camera they stay low, leaving a well to look down into the
+     * cloud, and farther out they reach up toward the camera.
+     */
+    float heightAt(vec2 cell, float t, vec2 cam) {
+        float r = length(cell - cam);
+        float rate = mix(${f(P.riseSpeedMin)}, ${f(P.riseSpeedMax)}, hash(cell + 7.0));
+        float own = 0.5 + 0.5 * sin(t * rate + hash(cell) * 6.2832);
+        float swell = noise(cell * 0.15 + t * 0.02);
+        float reach = mix(${f(P.centerHeight)}, 1.0, smoothstep(${f(P.wellInner)}, ${f(P.wellOuter)}, r));
+        return ${f(P.maxHeight)} * reach * clamp(own * 0.7 + swell * 0.45, 0.05, 1.0);
+    }
+
+    void main() {
+        const int side = ${P.grid * 2 + 1};
+        vec2 cell = vec2(gl_InstanceID % side, gl_InstanceID / side) - ${f(P.grid)} + uCenter;
+
+        // Most cells are empty: collapse them off screen so nothing is drawn.
+        if (hash(cell + 3.17) > ${f(P.density)}) {
+            gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+            return;
+        }
+
+        vec3 world = vec3(cell + aPos.xy * ${f(P.width)}, aPos.z * heightAt(cell, uTime, uCam.xy));
+        vWorld = world;
+        vNormal = aNormal;
+        vLocal = aPos;
+        gl_Position = uViewProj * vec4(world, 1.0);
+    }`;
+
+    const PILLAR_FRAG = `#version 300 es
+    precision highp float;
+    in vec3 vWorld;
+    in vec3 vNormal;
+    in vec3 vLocal;
+    uniform vec3 uPillar;
+    ${NOISE}
+    ${FOG}
+    out vec4 outColor;
+    void main() {
+        vec3 fog = fogAt(gl_FragCoord.xy);
+
+        // Flat, solid shading: tops face the viewer and are brightest, each
+        // side a fixed shade by how it faces the light, so the faces turn
+        // lighter and darker as the view rotates.
+        vec3 L = normalize(vec3(${L.direction.map(f).join(", ")}));
+        float lit = ${f(L.ambient)} + ${f(1 - L.ambient)} * max(dot(vNormal, L), 0.0);
+        lit *= vNormal.z > 0.5 ? 1.0 : mix(${f(L.footShade)}, 1.0, vLocal.z);
+        vec3 col = uPillar * lit;
+        float edge = vNormal.z > 0.5 ? smoothstep(0.46, 0.5, max(abs(vLocal.x), abs(vLocal.y))) : 0.0;
+        col = mix(col, vec3(1.0), edge * ${f(L.edgeGlow)});
+
+        // Fog layer: everything below its ragged top is buried, so pillars
+        // read as peeking up out of it.
+        float level = ${f(P.maxHeight * F.level)};
+        float stir = fbm(vWorld.xy * 0.25 + vec2(uTime * 0.03, -uTime * 0.02)) - 0.5;
+        float clear = smoothstep(level * 0.4, level * 1.6, vWorld.z + stir * level);
+        outColor = vec4(dim(mix(fog, col, clear)), 1.0);
+    }`;
+
+    /**
+     * Composite pass: the fog, drawn at full resolution, with the pillar layer
+     * laid over it. The layer is transparent where there's no pillar, and its
+     * colours are premultiplied, so the blurred edges blend cleanly into the
+     * fog.
+     */
+    /** Taps each side of centre in the blur: three standard deviations covers it. */
+    const BLUR_RADIUS = Math.ceil(TUNE.pillarBlur * 3);
+
+    /**
+     * One direction of a separable Gaussian blur, run horizontally then
+     * vertically over the pillar layer. The layer is premultiplied, so
+     * blurring all four channels together keeps the edges clean.
+     */
+    const BLUR_FRAG = `#version 300 es
+    precision highp float;
+    uniform sampler2D uSrc;
+    uniform vec2 uDir;                     // (1, 0) or (0, 1)
+    out vec4 outColor;
+    void main() {
+        vec2 texel = 1.0 / vec2(textureSize(uSrc, 0));
+        vec2 uv = gl_FragCoord.xy * texel;
+        vec2 step = uDir * texel;
+        vec4 sum = texture(uSrc, uv);
+        float total = 1.0;
+        for (int i = 1; i <= ${Math.max(1, BLUR_RADIUS)}; i++) {
+            float w = exp(-float(i * i) / ${f(2 * Math.max(TUNE.pillarBlur, 0.01) ** 2)});
+            sum += w * (texture(uSrc, uv + step * float(i)) + texture(uSrc, uv - step * float(i)));
+            total += 2.0 * w;
+        }
+        outColor = sum / total;
+    }`;
+
+    const COMPOSITE_FRAG = `#version 300 es
+    precision highp float;
+    uniform sampler2D uPillars;
+    ${NOISE}
+    ${FOG}
+    out vec4 outColor;
+    void main() {
+        vec4 pillar = texture(uPillars, gl_FragCoord.xy / uRes);
+        vec3 fog = dim(fogAt(gl_FragCoord.xy));
+        outColor = vec4(fog * (1.0 - pillar.a) + pillar.rgb, 1.0);
+    }`;
+
+    /**
+     * Compiles and links a shader program, throwing with the driver's log on failure.
+     * @param {string} vs vertex shader source
+     * @param {string} fs fragment shader source
+     * @returns {WebGLProgram}
+     */
+    function program(vs, fs) {
+        const p = gl.createProgram();
+        for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+            const s = gl.createShader(type);
+            gl.shaderSource(s, src);
+            gl.compileShader(s);
+            if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+            gl.attachShader(p, s);
+        }
+        gl.linkProgram(p);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+        return p;
+    }
+
+    /**
+     * Looks up every active uniform of a program by name.
+     * @param {WebGLProgram} p
+     * @returns {Record<string, WebGLUniformLocation>}
+     */
+    function uniforms(p) {
+        const out = {};
+        const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+        for (let i = 0; i < n; i++) {
+            const name = gl.getActiveUniform(p, i).name;
+            out[name] = gl.getUniformLocation(p, name);
+        }
+        return out;
+    }
+
+    /**
+     * Builds the five visible faces of a unit pillar (no floor), interleaved
+     * as position xyz + normal xyz per vertex.
+     * @returns {Float32Array}
+     */
+    function pillarMesh() {
+        const faces = [
+            // normal, then the four corners counter-clockwise from outside
+            [[0, 0, 1], [[-.5, -.5, 1], [.5, -.5, 1], [.5, .5, 1], [-.5, .5, 1]]],
+            [[1, 0, 0], [[.5, -.5, 0], [.5, .5, 0], [.5, .5, 1], [.5, -.5, 1]]],
+            [[-1, 0, 0], [[-.5, .5, 0], [-.5, -.5, 0], [-.5, -.5, 1], [-.5, .5, 1]]],
+            [[0, 1, 0], [[.5, .5, 0], [-.5, .5, 0], [-.5, .5, 1], [.5, .5, 1]]],
+            [[0, -1, 0], [[-.5, -.5, 0], [.5, -.5, 0], [.5, -.5, 1], [-.5, -.5, 1]]],
+        ];
+        const out = [];
+        for (const [n, q] of faces) {
+            for (const i of [0, 1, 2, 0, 2, 3]) out.push(...q[i], ...n);
+        }
+        return new Float32Array(out);
+    }
+
+    const composite = program(FULLSCREEN_VERT, COMPOSITE_FRAG);
+    const blurProg = program(FULLSCREEN_VERT, BLUR_FRAG);
+    const blurU = uniforms(blurProg);
+
+    /**
+     * Wisp sprites, drawn last, straight onto the canvas. Vertices come in
+     * pixels with a kind flag: 0 for the tail ribbon (u runs -1..1 across it,
+     * for a soft edge) and 1 for the head (uv runs -1..1 over a square, for a
+     * round glow). Colours are premultiplied.
+     */
+    const WISP_VERT = `#version 300 es
+    layout(location = 0) in vec2 aPos;
+    layout(location = 1) in vec2 aUv;
+    layout(location = 2) in float aKind;
+    layout(location = 3) in vec4 aColor;
+    uniform vec2 uRes;
+    out vec2 vUv;
+    out float vKind;
+    out vec4 vColor;
+    void main() {
+        vUv = aUv;
+        vKind = aKind;
+        vColor = aColor;
+        gl_Position = vec4(aPos / uRes * 2.0 - 1.0, 0.0, 1.0);
+    }`;
+
+    const WISP_FRAG = `#version 300 es
+    precision highp float;
+    in vec2 vUv;
+    in float vKind;
+    in vec4 vColor;
+    out vec4 outColor;
+    void main() {
+        if (vKind < 0.5) {
+            // Tail: brightest along its centre line, soft at the edges.
+            float a = 1.0 - abs(vUv.x);
+            outColor = vColor * a * a;
+        } else {
+            // Head: a white-hot core inside a coloured halo.
+            float r2 = dot(vUv, vUv);
+            float core = exp(-r2 * 60.0);
+            float halo = exp(-r2 * 7.0) * 0.55;
+            vec3 rgb = mix(vColor.rgb, vec3(vColor.a), core * 0.7);
+            outColor = vec4(rgb, vColor.a) * (core + halo);
+        }
+    }`;
+
+    const wispProg = program(WISP_VERT, WISP_FRAG);
+    const wispU = uniforms(wispProg);
+    /** Floats per wisp vertex: x, y, u, v, kind, r, g, b, a. */
+    const WISP_STRIDE = 9;
+    /** Points along each tail. */
+    const TAIL_POINTS = 48;
+    const wispVao = gl.createVertexArray();
+    const wispBuf = gl.createBuffer();
+    gl.bindVertexArray(wispVao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, wispBuf);
+    for (const [loc, size, off] of [[0, 2, 0], [1, 2, 2], [2, 1, 4], [3, 4, 5]]) {
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, size, gl.FLOAT, false, WISP_STRIDE * 4, off * 4);
+    }
+    gl.bindVertexArray(null);
+    const wispData = new Float32Array(
+        TUNE.wisps.colors.length * (TAIL_POINTS * 6 + 6) * WISP_STRIDE);
+
+    /**
+     * A wisp's current flight: a cubic Bezier in view units (y from -1 to 1
+     * spans the screen height, x is scaled by the aspect ratio), plus when it
+     * started, how long it lasts, and how long it rests before the next.
+     * @typedef {{pts: number[][], born: number, life: number, rest: number, color: number}} Wisp
+     */
+
+    /** @type {Wisp[]} */
+    const wisps = [];
+
+    /**
+     * Starts a wisp on a new random flight. All four control points lie inside
+     * the view, and a Bezier curve never leaves the hull of its control
+     * points, so the whole flight stays on screen.
+     * @param {Wisp} w
+     * @param {number} born scene time the flight starts
+     */
+    function launch(w, born) {
+        const W = TUNE.wisps;
+        const pt = () => [(Math.random() * 2 - 1) * W.extent, (Math.random() * 2 - 1) * W.extent];
+        w.pts = [pt(), pt(), pt(), pt()];
+        w.life = W.lifeMin + Math.random() * (W.lifeMax - W.lifeMin);
+        w.rest = Math.random() * W.restMax;
+        w.born = born;
+    }
+
+    TUNE.wisps.colors.forEach((_, i) => {
+        const w = { pts: [], born: 0, life: 1, rest: 0, color: i };
+        // Start each one part way through a flight, so they don't all appear at once.
+        launch(w, TUNE.stillTime * TUNE.wisps.speed - Math.random() * TUNE.wisps.lifeMax);
+        wisps.push(w);
+    });
+
+    /**
+     * Point on a wisp's curve at parameter s (0..1), in view units.
+     * @param {number[][]} p the four control points
+     * @param {number} s
+     * @returns {number[]} [x, y]
+     */
+    function bezier(p, s) {
+        const m = 1 - s;
+        const a = m * m * m, b = 3 * m * m * s, c = 3 * m * s * s, d = s * s * s;
+        return [a * p[0][0] + b * p[1][0] + c * p[2][0] + d * p[3][0],
+            a * p[0][1] + b * p[1][1] + c * p[2][1] + d * p[3][1]];
+    }
+
+    /**
+     * Builds every wisp's tail ribbon and head sprite for time t and draws
+     * them onto the canvas: added as light over the dark theme, laid over the
+     * light one.
+     * @param {number} t scene time in seconds
+     */
+    function drawWisps(t) {
+        // Wisps run on their own clock, scaled by their speed setting.
+        const tw = t * TUNE.wisps.speed;
+        const W = TUNE.wisps;
+        const dpr = Math.min(window.devicePixelRatio || 1, TUNE.maxDpr);
+        const cw = canvas.width, ch = canvas.height;
+        const half = ch / 2, aspect = cw / ch;
+        const toPx = (v) => [cw / 2 + v[0] * half * aspect, ch / 2 + v[1] * half];
+        let n = 0;
+        const put = (x, y, u, v, kind, c, a) => {
+            wispData.set([x, y, u, v, kind, c[0] * a, c[1] * a, c[2] * a, a], n);
+            n += WISP_STRIDE;
+        };
+
+        for (const w of wisps) {
+            // Past the end of this flight (and its rest): start the next one.
+            if (tw > w.born + w.life + w.rest) launch(w, tw);
+            const s = (tw - w.born) / w.life;
+            if (s <= 0 || s >= 1) continue;
+            // Fade in over the first 10% of the flight, out over the last 20%.
+            const env = Math.min(1, s / 0.1, (1 - s) / 0.2) * W.brightness;
+            const c = colors.wisps[w.color];
+
+            // Tail: points back along the curve from the head, thinning and
+            // fading toward the end. It never reaches back past the start.
+            const pts = [];
+            for (let i = 0; i < TAIL_POINTS; i++) {
+                const si = s - W.tail * (i / (TAIL_POINTS - 1));
+                if (si < 0) break;
+                pts.push(toPx(bezier(w.pts, si)));
+            }
+            for (let i = 0; i + 1 < pts.length; i++) {
+                const seg = [];
+                for (const j of [i, i + 1]) {
+                    const a = pts[Math.max(0, j - 1)], b = pts[Math.min(pts.length - 1, j + 1)];
+                    let nx = -(b[1] - a[1]), ny = b[0] - a[0];
+                    const len = Math.hypot(nx, ny) || 1;
+                    nx /= len; ny /= len;
+                    const k = j / (TAIL_POINTS - 1);
+                    // +1px so the soft edge has room to fade.
+                    const hw = (W.width * Math.pow(1 - k, 0.7) + 1) * dpr;
+                    const alpha = env * Math.pow(1 - k, 1.6);
+                    seg.push([pts[j][0] + nx * hw, pts[j][1] + ny * hw, pts[j][0] - nx * hw, pts[j][1] - ny * hw, alpha]);
+                }
+                const [p, q] = seg;
+                put(p[0], p[1], -1, 0, 0, c, p[4]); put(p[2], p[3], 1, 0, 0, c, p[4]); put(q[0], q[1], -1, 0, 0, c, q[4]);
+                put(p[2], p[3], 1, 0, 0, c, p[4]); put(q[2], q[3], 1, 0, 0, c, q[4]); put(q[0], q[1], -1, 0, 0, c, q[4]);
+            }
+
+            // Head: a glowing square sprite centred on the leading point.
+            const [hx, hy] = pts[0];
+            const r = W.headSize * dpr;
+            put(hx - r, hy - r, -1, -1, 1, c, env); put(hx + r, hy - r, 1, -1, 1, c, env); put(hx + r, hy + r, 1, 1, 1, c, env);
+            put(hx - r, hy - r, -1, -1, 1, c, env); put(hx + r, hy + r, 1, 1, 1, c, env); put(hx - r, hy + r, -1, 1, 1, c, env);
+        }
+        if (!n) return;
+
+        gl.useProgram(wispProg);
+        gl.uniform2f(wispU.uRes, cw, ch);
+        gl.bindVertexArray(wispVao);
+        gl.bindBuffer(gl.ARRAY_BUFFER, wispBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, wispData.subarray(0, n), gl.DYNAMIC_DRAW);
+        gl.enable(gl.BLEND);
+        const dark = document.body.dataset.darkMode !== "off";
+        gl.blendFunc(gl.ONE, dark ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
+        gl.drawArrays(gl.TRIANGLES, 0, n / WISP_STRIDE);
+        gl.disable(gl.BLEND);
+    }
+    const compositeU = uniforms(composite);
+    const pillars = program(PILLAR_VERT, PILLAR_FRAG);
+    const pillarU = uniforms(pillars);
+
+    const emptyVao = gl.createVertexArray();
+    const mesh = pillarMesh();
+    const pillarVao = gl.createVertexArray();
+    gl.bindVertexArray(pillarVao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, mesh, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+    gl.enableVertexAttribArray(1);
+    gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+    gl.bindVertexArray(null);
+    const vertCount = mesh.length / 6;
+    const instances = (P.grid * 2 + 1) ** 2;
+
+    gl.enable(gl.CULL_FACE);
+
+    /**
+     * The pillar layer: a full-resolution colour texture (cleared to
+     * transparent each frame) with its own depth buffer.
+     */
+    const layer = {
+        fb: gl.createFramebuffer(),
+        tex: gl.createTexture(),
+        depth: gl.createRenderbuffer(),
+        // Holds the horizontal blur pass before the vertical pass writes back.
+        tmpFb: gl.createFramebuffer(),
+        tmpTex: gl.createTexture(),
+        w: 0, h: 0,
+    };
+
+    /**
+     * (Re)allocates the pillar layer at w x h.
+     * @param {number} w
+     * @param {number} h
+     */
+    function sizeLayer(w, h) {
+        layer.w = w; layer.h = h;
+        for (const [tex, fb] of [[layer.tex, layer.fb], [layer.tmpTex, layer.tmpFb]]) {
+            gl.bindTexture(gl.TEXTURE_2D, tex);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+            gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+            gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+        }
+        gl.bindRenderbuffer(gl.RENDERBUFFER, layer.depth);
+        gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, layer.fb);
+        gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, layer.depth);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    }
+
+    /** Scratch 2D context used to turn any CSS colour (oklch included) into sRGB. */
+    const probe = Object.assign(document.createElement("canvas"), { width: 1, height: 1 })
+        .getContext("2d", { willReadFrequently: true });
+
+    /**
+     * Resolves a CSS colour string to 0..1 sRGB via the 2D canvas.
+     * @param {string} css any colour the browser understands
+     * @returns {number[]} [r, g, b]
+     */
+    function rgb(css) {
+        probe.clearRect(0, 0, 1, 1);
+        probe.fillStyle = "#000";
+        probe.fillStyle = css;
+        probe.fillRect(0, 0, 1, 1);
+        const d = probe.getImageData(0, 0, 1, 1).data;
+        return [d[0] / 255, d[1] / 255, d[2] / 255];
+    }
+
+    /** The current theme's colours, as 0..1 RGB. */
+    let colors;
+
+    /** Picks the colour set for the site's current theme. */
+    function readColors() {
+        const set = document.body.dataset.darkMode === "off" ? TUNE.colors.light : TUNE.colors.dark;
+        colors = Object.fromEntries(Object.entries(set).map(([k, v]) => [k, rgb(v)]));
+        colors.wisps = TUNE.wisps.colors.map(rgb);
+    }
+
+    /**
+     * Column-major perspective projection.
+     * @param {number} fovy vertical field of view, radians
+     * @param {number} aspect width / height
+     * @param {number} near
+     * @param {number} far
+     * @returns {Float32Array}
+     */
+    function perspective(fovy, aspect, near, far) {
+        const f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
+        return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1,
+            0, 0, 2 * far * near * nf, 0]);
+    }
+
+    /**
+     * Column-major look-at view matrix.
+     * @param {number[]} eye
+     * @param {number[]} target
+     * @param {number[]} up
+     * @returns {Float32Array}
+     */
+    function lookAt(eye, target, up) {
+        const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+        const norm = (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); };
+        const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+        const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+        const z = norm(sub(eye, target)), x = norm(cross(up, z)), y = cross(z, x);
+        return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0,
+            -dot(x, eye), -dot(y, eye), -dot(z, eye), 1]);
+    }
+
+    /**
+     * Multiplies two column-major 4x4 matrices (a * b).
+     * @param {Float32Array} a
+     * @param {Float32Array} b
+     * @returns {Float32Array}
+     */
+    function mul(a, b) {
+        const o = new Float32Array(16);
+        for (let c = 0; c < 4; c++) {
+            for (let r = 0; r < 4; r++) {
+                let s = 0;
+                for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k];
+                o[c * 4 + r] = s;
+            }
+        }
+        return o;
+    }
+
+    /** Matches the canvas's backing store to its displayed size. */
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, TUNE.maxDpr);
+        const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+        if (canvas.width !== w || canvas.height !== h) {
+            canvas.width = w;
+            canvas.height = h;
+        }
+    }
+
+    /**
+     * Sets the fog uniforms both programs share.
+     * @param {Record<string, WebGLUniformLocation>} uu the bound program's uniforms
+     * @param {number} w width of the target being drawn, pixels
+     * @param {number} h height of the target being drawn, pixels
+     * @param {number} t scene time in seconds
+     * @param {number} angle current view rotation, radians
+     */
+    function setFog(uu, w, h, t, angle) {
+        gl.uniform2f(uu.uRes, w, h);
+        gl.uniform1f(uu.uTime, t);
+        gl.uniform1f(uu.uAngle, angle);
+        gl.uniform3fv(uu.uFogBase, colors.base);
+        gl.uniform3fv(uu.uFogGlow, colors.glow);
+        gl.uniform3fv(uu.uFogWisp, colors.wisp);
+    }
+
+    /**
+     * The camera at time t: straight down from above, turning about the
+     * pillars' axis while drifting slowly across the field.
+     * @param {number} t scene time in seconds
+     * @returns {{eye: number[], angle: number, vp: Float32Array}}
+     */
+    function cameraAt(t) {
+        const C = TUNE.camera;
+        const angle = (t / C.turnSeconds) * Math.PI * 2;
+        const cx = Math.sin(t * C.swaySpeed) * C.swayAmount, cy = t * C.drift;
+        const eye = [cx, cy, C.height];
+        const vp = mul(perspective(C.fov * Math.PI / 180, canvas.width / canvas.height, 0.3, C.height * 3),
+            lookAt(eye, [cx, cy, 0], [Math.sin(angle), Math.cos(angle), 0]));
+        return { eye, angle, vp };
+    }
+
+    /**
+     * Draws one frame: the pillars onto their own layer, a Gaussian blur over
+     * that layer, then the fog with the layer laid over it.
+     * @param {number} t seconds of scene time
+     */
+    function draw(t) {
+        resize();
+        const lw = canvas.width, lh = canvas.height;
+        if (layer.w !== lw || layer.h !== lh) sizeLayer(lw, lh);
+        const cam = cameraAt(t);
+
+        gl.bindFramebuffer(gl.FRAMEBUFFER, layer.fb);
+        gl.viewport(0, 0, lw, lh);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.enable(gl.DEPTH_TEST);
+        gl.useProgram(pillars);
+        setFog(pillarU, lw, lh, t, cam.angle);
+        gl.uniformMatrix4fv(pillarU.uViewProj, false, cam.vp);
+        gl.uniform2f(pillarU.uCenter, Math.round(cam.eye[0]), Math.round(cam.eye[1]));
+        gl.uniform3fv(pillarU.uCam, cam.eye);
+        gl.uniform3fv(pillarU.uPillar, colors.pillar);
+        gl.bindVertexArray(pillarVao);
+        gl.drawArraysInstanced(gl.TRIANGLES, 0, vertCount, instances);
+
+        // Gaussian blur on the layer: horizontal into tmp, vertical back.
+        gl.disable(gl.DEPTH_TEST);
+        if (TUNE.pillarBlur > 0) {
+            gl.useProgram(blurProg);
+            gl.uniform1i(blurU.uSrc, 0);
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindVertexArray(emptyVao);
+            for (const [src, dst, dir] of [[layer.tex, layer.tmpFb, [1, 0]], [layer.tmpTex, layer.fb, [0, 1]]]) {
+                gl.bindFramebuffer(gl.FRAMEBUFFER, dst);
+                gl.bindTexture(gl.TEXTURE_2D, src);
+                gl.uniform2fv(blurU.uDir, dir);
+                gl.drawArrays(gl.TRIANGLES, 0, 3);
+            }
+        }
+
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.disable(gl.DEPTH_TEST);
+        gl.useProgram(composite);
+        setFog(compositeU, canvas.width, canvas.height, t, cam.angle);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, layer.tex);
+        gl.uniform1i(compositeU.uPillars, 0);
+        gl.bindVertexArray(emptyVao);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+        drawWisps(t);
+    }
+
+    const start = performance.now();
+    /** Shortest gap between drawn frames, ms. */
+    const frameGap = 1000 / TUNE.maxFps;
+    let frame = 0;
+    let lastDrawn = -Infinity;
+
+    /**
+     * Animation loop, capped at TUNE.maxFps: display refreshes that come too
+     * soon after the last drawn frame are skipped. Draws a single still frame
+     * when reduced motion is on.
+     * @param {number} now rAF timestamp, ms
+     */
+    function tick(now) {
+        frame = 0;
+        if (reduceMotion.matches) { draw(TUNE.stillTime); reveal(); return; }
+        // A couple of ms of slack, so a 60 Hz display reliably draws every
+        // second refresh instead of drifting onto every third.
+        if (now - lastDrawn >= frameGap - 2) {
+            lastDrawn = now;
+            draw(TUNE.stillTime + ((now - start) / 1000) * TUNE.speed);
+            reveal();
+        }
+        frame = requestAnimationFrame(tick);
+    }
+
+    let revealed = false;
+
+    /**
+     * Intro: once the first frame is on the canvas, fades the whole effect in
+     * over the site background (the stage starts fully transparent). With
+     * reduced motion on it just appears.
+     */
+    function reveal() {
+        if (revealed) return;
+        revealed = true;
+        const secs = reduceMotion.matches ? 0 : TUNE.introSeconds;
+        stage.style.transition = secs > 0 ? `opacity ${secs}s ease-in-out` : "none";
+        // Next frame, so the transition starts from the transparent state.
+        requestAnimationFrame(() => { stage.style.opacity = "1"; });
+    }
+
+    /** Schedules a frame, restarting the loop if it isn't running. */
+    function kick() {
+        if (!frame) frame = requestAnimationFrame(tick);
+    }
+
+    readColors();
+    kick();
+    window.addEventListener("resize", kick);
+    reduceMotion.addEventListener("change", kick);
+    // The site's theme toggle flips data-dark-mode on <body>.
+    new MutationObserver(() => { readColors(); kick(); })
+        .observe(document.body, { attributes: true, attributeFilter: ["data-dark-mode"] });
+})();
+</script>
