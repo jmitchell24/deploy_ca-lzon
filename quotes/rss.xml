@@ -9,7 +9,7 @@
       <generator>Zola</generator>
       <language>en</language>
       <atom:link href="https://lzon.ca/quotes/rss.xml" rel="self" type="application/rss+xml"/>
-      <lastBuildDate>Thu, 17 Dec 2026 12:00:00 +0000</lastBuildDate>
+      <lastBuildDate>Sat, 19 Dec 2026 12:00:00 +0000</lastBuildDate>
       <!-- Items. Quotes (their own section feed) list one quote each. Posts go through
            macros/feed.html, so this feed, atom.xml and pages.json agree: each item is titled
            as the site titles the post, carries its type as a <category>, and in the merged
@@ -24,6 +24,26 @@
       
         
       
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
+      <item>
+          <title>261. lzon.ca&#x2F;quotes</title>
+          <pubDate>Sat, 19 Dec 2026 12:00:00 +0000</pubDate>
+          <author>Lzon</author>
+          <link>https://lzon.ca/quotes/000261/</link>
+          <guid isPermaLink="false">https://lzon.ca/quotes/#261</guid>
+          <category>quote</category>
+          <description>Anyone can become angry, that is easy. But to be angry with the right person, to the right degree, at the right time, for the right purpose, and in the right way… This is not easy.&lt;br/&gt;- Aristotle (Nicomachean Ethics II)</description>
+      </item>
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
+      <item>
+          <title>260. lzon.ca&#x2F;quotes</title>
+          <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
+          <author>Lzon</author>
+          <link>https://lzon.ca/quotes/000260/</link>
+          <guid isPermaLink="false">https://lzon.ca/quotes/#260</guid>
+          <category>quote</category>
+          <description>To be nameless in worthy deeds exceeds an infamous history.&lt;br/&gt;- Thomas Browne (Urn-Burial V)</description>
+      </item>
       <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>259. lzon.ca&#x2F;quotes</title>

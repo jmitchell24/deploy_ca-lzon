@@ -9,7 +9,7 @@
       <generator>Zola</generator>
       <language>en</language>
       <atom:link href="https://lzon.ca/posts/drafts/rss.xml" rel="self" type="application/rss+xml"/>
-      <lastBuildDate>Mon, 07 Dec 2026 12:00:00 +0000</lastBuildDate>
+      <lastBuildDate>Fri, 18 Dec 2026 12:00:00 +0000</lastBuildDate>
       <!-- Items. Quotes (their own section feed) list one quote each. Posts go through
            macros/feed.html, so this feed, atom.xml and pages.json agree: each item is titled
            as the site titles the post, carries its type as a <category>, and in the merged
@@ -26,13 +26,24 @@
       
       <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
+          <title>My latest project is called DongleDS3</title>
+          <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
+          <author>Lzon</author>
+          <link>https://lzon.ca/posts/drafts/000024-ps3-dongle/</link>
+          <guid isPermaLink="false">https://lzon.ca/posts/drafts/000024-ps3-dongle/</guid>
+          <category domain="https://lzon.ca/posts/drafts/">Drafts</category>
+          <description xml:base="https://lzon.ca/posts/drafts/000024-ps3-dongle/">&lt;p&gt;Here’s the side-quest I went on to celebrate the anniversary of the PlayStation 3.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/drafts/000024-ps3-dongle/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
+</description>
+      </item>
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
+      <item>
           <title>ps3 psx</title>
           <pubDate>Mon, 07 Dec 2026 12:00:00 +0000</pubDate>
           <author>Lzon</author>
           <link>https://lzon.ca/posts/drafts/000021-ps3-psx/</link>
           <guid isPermaLink="false">https://lzon.ca/posts/drafts/000021-ps3-psx/</guid>
           <category domain="https://lzon.ca/posts/drafts/">Drafts</category>
-          <description xml:base="https://lzon.ca/posts/drafts/000021-ps3-psx/">&lt;p&gt;The PlayStation 3 user interface was first used on a obscure Sony console called PSX&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/drafts/000021-ps3-psx/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
+          <description xml:base="https://lzon.ca/posts/drafts/000021-ps3-psx/">&lt;p&gt;The PlayStation 3 user interface was first used on a variant of the PlayStation 2&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/drafts/000021-ps3-psx/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/PSX_(digital_video_recorder)&quot;&gt;https://en.wikipedia.org/wiki/PSX_(digital_video_recorder)&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Source: &lt;a href=&quot;https://en.wikipedia.org/wiki/XrossMediaBar&quot;&gt;https://en.wikipedia.org/wiki/XrossMediaBar&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
       <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
