@@ -26,13 +26,13 @@
       
       <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
-          <title>My latest project is called DongleDS3</title>
+          <title>DongleDS3 1.0 released</title>
           <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
           <author>Lzon</author>
           <link>https://lzon.ca/posts/drafts/000024-ps3-dongle/</link>
           <guid isPermaLink="false">https://lzon.ca/posts/drafts/000024-ps3-dongle/</guid>
           <category domain="https://lzon.ca/posts/drafts/">Drafts</category>
-          <description xml:base="https://lzon.ca/posts/drafts/000024-ps3-dongle/">&lt;p&gt;Here’s the side-quest I went on to celebrate the anniversary of the PlayStation 3.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/drafts/000024-ps3-dongle/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
+          <description xml:base="https://lzon.ca/posts/drafts/000024-ps3-dongle/">&lt;p&gt;DongleDS3 is my project to create a controller adapter for the PlayStation 3 game console.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/drafts/000024-ps3-dongle/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </description>
       </item>
       <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->

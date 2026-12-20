@@ -37,14 +37,14 @@
   
   <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
-    <title>My latest project is called DongleDS3</title>
+    <title>DongleDS3 1.0 released</title>
     <id>https://lzon.ca/posts/drafts/000024-ps3-dongle/</id>
     <link rel="alternate" href="https://lzon.ca/posts/drafts/000024-ps3-dongle/"/>
     <category term="drafts" label="Drafts" scheme="https://lzon.ca/posts/drafts/"/>
     <published>2026-12-18T12:00:00Z</published>
     <updated>2026-12-18T12:00:00Z</updated>
     <author><name>Lzon</name></author>
-    <content type="html" xml:base="https://lzon.ca/posts/drafts/000024-ps3-dongle/">&lt;p&gt;Here’s the side-quest I went on to celebrate the anniversary of the PlayStation 3.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/drafts/000024-ps3-dongle/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
+    <content type="html" xml:base="https://lzon.ca/posts/drafts/000024-ps3-dongle/">&lt;p&gt;DongleDS3 is my project to create a controller adapter for the PlayStation 3 game console.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/drafts/000024-ps3-dongle/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
   <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
