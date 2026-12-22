@@ -52,12 +52,6 @@
       
       
     
-      
-      
-      
-      
-      
-    
     
     <!-- the entries loop walks the keys and looks each page up as it goes: collecting the
          pages into a list first (concat in a loop) copied the whole list each time,
@@ -98,18 +92,6 @@
 &lt;hr /&gt;
 &lt;p&gt;the point about armor is more salient. i do notice on the rare occasion that i’m seen, and the feeling it triggers feels like offence. i know they dont know, so the offence is never targeted, but its real. it feels like giving a piece of candy to a starving person. they now have more calories then they did before and are therefore better off, but to suggest that they have been helped is not right.&lt;/p&gt;
 
-</content>
-  </entry>
-  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
-  <entry>
-    <title>DongleDS3 1.0 released</title>
-    <id>https://lzon.ca/posts/drafts/000024-ps3-dongle/</id>
-    <link rel="alternate" href="https://lzon.ca/posts/drafts/000024-ps3-dongle/"/>
-    <category term="drafts" label="Drafts" scheme="https://lzon.ca/posts/drafts/"/>
-    <published>2026-12-18T12:00:00Z</published>
-    <updated>2026-12-18T12:00:00Z</updated>
-    <author><name>Lzon</name></author>
-    <content type="html" xml:base="https://lzon.ca/posts/drafts/000024-ps3-dongle/">&lt;p&gt;DongleDS3 is my project to create a controller adapter for the PlayStation 3 game console.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/drafts/000024-ps3-dongle/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
 </content>
   </entry>
   <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->

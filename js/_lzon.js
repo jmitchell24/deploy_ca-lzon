@@ -57,6 +57,8 @@
 
   // ts/matomo.ts
   function initMatomo() {
+    if (document.documentElement.hasAttribute("data-no-tracking"))
+      return;
     const _paq = window._paq = window._paq || [];
     _paq.push(["trackPageView"]);
     _paq.push(["enableLinkTracking"]);
