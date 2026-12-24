@@ -24,7 +24,7 @@
   
 
   <!-- the feed's own updated time: its newest change (updates.xml), else its newest post -->
-  <updated>2026-12-21T12:00:00Z</updated>
+  <updated>2026-12-24T12:00:00Z</updated>
 
   <!-- Entries. Quotes (their own section feed) list one quote each. Posts go through
        macros/feed.html, so this feed, rss.xml and pages.json agree: each entry is titled as
@@ -37,23 +37,24 @@
   
   <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
-    <title>My Title</title>
-    <id>https://lzon.ca/posts/drafts/000027-spite/</id>
-    <link rel="alternate" href="https://lzon.ca/posts/drafts/000027-spite/"/>
+    <title>On being a ghost</title>
+    <id>https://lzon.ca/posts/drafts/000027-half-baked-analogies/</id>
+    <link rel="alternate" href="https://lzon.ca/posts/drafts/000027-half-baked-analogies/"/>
     <category term="drafts" label="Drafts" scheme="https://lzon.ca/posts/drafts/"/>
-    <published>2026-12-21T12:00:00Z</published>
-    <updated>2026-12-21T12:00:00Z</updated>
+    <published>2026-12-24T12:00:00Z</published>
+    <updated>2026-12-24T12:00:00Z</updated>
     <author><name>Lzon</name></author>
-    <content type="html" xml:base="https://lzon.ca/posts/drafts/000027-spite/">&lt;p&gt;ive identified a pattern in my life that I am powerfully motivated by spite.&lt;/p&gt;
-&lt;p&gt;My passion is programming. But I know precisely the thing that led me down that path. I took comp sci in high school. I took it because I was first a gamer, second a computer nerd. It was germane.&lt;/p&gt;
-&lt;p&gt;I was a very average student overall. Both in effort and aptitude.&lt;/p&gt;
-&lt;p&gt;One day I was caught using Firefox on a library computer (no outside exe’s allowed) and I was dragged by the IT admin to the principle’s office where I was told I would be suspended from all school computers for a month.&lt;/p&gt;
-&lt;p&gt;I explained that I needed access to do my course work, and was ignored. I was enraged. I had never felt such unfairness. I saw near term that my grades would collapse through no fault of my own.&lt;/p&gt;
-&lt;p&gt;Even then I didn’t blame individuals too much. I knew he was following the rules, doing his job. My rage targeted the system but only loosely.&lt;/p&gt;
-&lt;p&gt;But out of a raw and pure sense of spite I refused to lose grades in that class. I told the instructor what happened. I spent hours of time at home and at public libraries working. Hours away from school were precious to me just like any normal kid, so sacrificing them for this goal was meaningful.&lt;/p&gt;
-&lt;p&gt;This is how I learned to love programming. I still regard myself as having average intelligence, but I became best in class that year, and subsequent years because of how much more time I sank into my work then the other students. The motivation changed in time but it was pure, raw spite that drove me initially.&lt;/p&gt;
+    <content type="html" xml:base="https://lzon.ca/posts/drafts/000027-half-baked-analogies/">&lt;span id=&quot;continue-reading&quot;&gt;&lt;/span&gt;
 &lt;hr /&gt;
-&lt;p&gt;the point about armor is more salient. i do notice on the rare occasion that i’m seen, and the feeling it triggers feels like offence. i know they dont know, so the offence is never targeted, but its real. it feels like giving a piece of candy to a starving person. they now have more calories then they did before and are therefore better off, but to suggest that they have been helped is not right.&lt;/p&gt;
+&lt;p&gt;A Beggar laid huddled on the ground of a busy street. He was cold, tired, and had not eaten a meal in many days.&lt;/p&gt;
+&lt;p&gt;A Man walked up to the Beggar, a man that the beggar knew.&lt;/p&gt;
+&lt;p&gt;This Man would come to visit the Beggar every Friday, offering him a chocolate bar, or a similar small treat.&lt;/p&gt;
+&lt;p&gt;Like always, the Beggar graciously and earnestly accepted. The chocolate bar had several hundred calories and it would sate his hunger for a few short hours.&lt;/p&gt;
+&lt;p&gt;The Man walked away contented for having helped someone.
+The Beggar remained where he lay. If next Friday came and the Man had another offering for him, he would remind himself to be grateful.&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;The phantom&lt;/p&gt;
+&lt;hr /&gt;
 
 </content>
   </entry>
