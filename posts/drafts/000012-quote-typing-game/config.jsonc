@@ -1,0 +1,121 @@
+// Quote typer config (JSON with comments). Read by typing-game.html ("game") and
+// fluid.html ("fluid"); any key left out keeps its built-in default. Reload the page
+// to see changes. Comments are stripped before parsing; trailing commas aren't allowed.
+{
+ "game": {
+  // the quote's entrance: after DELAY_MS it rises in while its characters appear, one
+  // every MS_PER_CHAR, each fading in over CHAR_FADE_MS
+  "intro": {
+   "DELAY_MS": 150,
+   "MS_PER_CHAR": 12,
+   "CHAR_FADE_MS": 300
+  },
+  // each typed character: colour fade (muted → accent → body) over FADE_MS, and a pop:
+  // scales to HOP_SCALE and lifts HOP_LIFT_EM, then lands with two smaller bounces, over HOP_MS
+  "typing": {
+   "FADE_MS": 600,
+   "HOP_MS": 440,
+   "HOP_SCALE": 1.125,
+   "HOP_LIFT_EM": 0.07
+  },
+  // the next-character highlight: slides between characters over SLIDE_MS; a line's last
+  // space gets a box LINE_END_SPACE_EM wide; moving down a line, the old and new highlights
+  // slide HANDOFF_SLIDE_EM and fade out / in over HANDOFF_MS
+  "highlight": {
+   "SLIDE_MS": 120,
+   "LINE_END_SPACE_EM": 0.6,
+   "HANDOFF_SLIDE_EM": 0.8,
+   "HANDOFF_MS": 250
+  },
+  // the clean-finish wave, last character to first: starts spread over TOTAL_MS (speeding
+  // up), each fading to the accent over FADE_MS; then all fade back to body colour over FADE_MS
+  "wave": {
+   "TOTAL_MS": 600,
+   "FADE_MS": 600
+  },
+  // after the game: the attribution, then the scorecard, each rising in over MS; a finish
+  // with errors waits ERROR_DELAY_MS first
+  "reveal": {
+   "MS": 1200,
+   "ERROR_DELAY_MS": 1000
+  },
+  // reset / next quote: scorecard, attribution and quote drop away STEP_MS apart, each over MS
+  "leave": {
+   "STEP_MS": 150,
+   "MS": 300
+  },
+  // the intro card's keyboard warning (text: KEYBOARD_WARNING): shown on a device that
+  // probably has no physical keyboard (touch, no mouse or trackpad) until a key is pressed;
+  // WARN_ALWAYS shows it on every device, whatever is pressed
+  "keyboard": {
+   "WARN_ALWAYS": true
+  },
+  // all fixed text in the game, as HTML (markup like <mark> or <b> works; escape a literal < as &lt;)
+  "text": {
+   "INSTRUCTIONS": "<strong>Instructions</strong>: type this quote as fast as you can, without mistakes.",  // the intro card
+   "RESET": "Reset",                // link
+   "RESET_KEYS": "(tab + space)",   // its key hint
+   "NEXT": "Another Quote",            // link
+   "NEXT_KEYS": " (tab + q)",        // its key hint
+   "SEPARATOR": "·",                // between the scorecard's two links
+   "WPM": "words / min",            // scorecard labels
+   "ACCURACY": "accuracy",
+   "ERRORS": "errors",
+   "SECONDS": "seconds",
+   "AUTHOR_PREFIX": "— ",           // before the author's name
+   "ANONYMOUS": "Anonymous",        // for a quote with no author
+   "QUOTE_LABEL": "Type this quote", // the quote's label for screen readers
+   "KEYBOARD_WARNING": "This game is best played with a physical keyboard." // intro card, on a device that probably has no keyboard
+  },
+  // the quote to start on (its id, as in /quotes/000001/) when the URL has no ?quote=<id>
+  "START_QUOTE_ID": 30
+ },
+
+ // The smoke (Pavel Dobryakov's WebGL fluid). The page's "fluid tuner" panel edits these
+ // live; its "copy json" gives this section as plain JSON (pasting it drops these comments).
+ "fluid": {
+  // the puffs from typed characters
+  "puff": {
+   "RADIUS": 0.02,               // size (the original mouse splat was 0.25)
+   "BRIGHTNESS": 2.7,            // dye strength
+   "DRIFT": 40,                  // push right to left (the end wave's puffs go left to right)
+   "SPREAD": 80,                 // most random push up or down
+   "REVERSE_BRIGHTNESS": 0.5     // the end wave's puffs, as a fraction of BRIGHTNESS
+  },
+  // the simulation
+  "sim": {
+   "DENSITY_DISSIPATION": 1,     // how fast the smoke fades
+   "VELOCITY_DISSIPATION": 0.2,  // how fast motion dies down
+   "PRESSURE": 0.75,             // pressure carried between frames
+   "CURL": 10,                   // swirl (vorticity)
+   "COLOR_UPDATE_SPEED": 10,     // colour cycling speed, when COLORFUL
+   "SIM_RESOLUTION": 128,        // physics grid, short side, at the baseline window (cost: squared)
+   "DYE_RESOLUTION": 1024,       // smoke detail, short side, at the baseline window (cost: squared)
+   // The baseline window (CSS px) these sizes and puff.RADIUS are tuned for. The grids and the
+   // puffs scale from it to the actual window, keeping the smoke's texture, motion and puff size
+   // the same in screen pixels on a phone, a laptop or an ultrawide (grids clamped to sim 16–512,
+   // dye 128–2048). 0 for either = Pavel's original window-relative sizes.
+   "RES_BASELINE_W": 1570,
+   "RES_BASELINE_H": 1057
+  },
+  // how it's drawn
+  "look": {
+   "SHADING": true,              // lighting from the smoke's edges
+   "COLORFUL": false,            // cycling colours instead of the site's accent
+   "BLOOM": true,                // glow
+   "BLOOM_INTENSITY": 0.8,
+   "BLOOM_THRESHOLD": 0.6,
+   "SUNRAYS": true,              // light shafts
+   "SUNRAYS_WEIGHT": 1,
+   "MAX_PIXEL_RATIO": 1,         // cap on the canvas's pixel density (2 or 3 on hi-dpi screens): the
+                                 // final draw costs per pixel, and soft smoke barely shows the difference
+   "PAUSED": false               // freeze the simulation
+  },
+  // when nobody's typing: IDLE_S after the last puff the smoke fades out over IDLE_FADE_S, then
+  // the simulation stops (no GPU work) until the next puff; IDLE_S 0 = never stop
+  "idle": {
+   "IDLE_S": 3,
+   "IDLE_FADE_S": 1.5
+  }
+ }
+}
