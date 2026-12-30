@@ -9,7 +9,7 @@
       <generator>Zola</generator>
       <language>en</language>
       <atom:link href="https://lzon.ca/quotes/rss.xml" rel="self" type="application/rss+xml"/>
-      <lastBuildDate>Mon, 28 Dec 2026 12:00:00 +0000</lastBuildDate>
+      <lastBuildDate>Wed, 30 Dec 2026 12:00:00 +0000</lastBuildDate>
       <!-- Items. Quotes (their own section feed) list one quote each. Posts go through
            macros/feed.html, so this feed, atom.xml and pages.json agree: each item is titled
            as the site titles the post, carries its type as a <category>, and in the merged
@@ -26,8 +26,43 @@
       
       <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
-          <title>269. lzon.ca&#x2F;quotes</title>
+          <title>272. lzon.ca&#x2F;quotes</title>
+          <pubDate>Wed, 30 Dec 2026 12:00:00 +0000</pubDate>
+          <author>Lzon</author>
+          <link>https://lzon.ca/quotes/000272/</link>
+          <guid isPermaLink="false">https://lzon.ca/quotes/#272</guid>
+          <category>quote</category>
+          <description>If more of us valued food and cheer and song above hoarded gold, it would be a merrier world.&lt;br/&gt;- J.R.R. Tolkien (The Hobbit)</description>
+      </item>
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
+      <item>
+          <title>271. lzon.ca&#x2F;quotes</title>
+          <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
+          <author>Lzon</author>
+          <link>https://lzon.ca/quotes/000271/</link>
+          <guid isPermaLink="false">https://lzon.ca/quotes/#271</guid>
+          <category>quote</category>
+          <description>Still round the corner there may wait,
+A new road or secret gate.
+And though I oft have passed them by.
+A day will come at last when I,
+Shall take the hidden paths that run,
+West of the Moon, East of the Sun.&lt;br/&gt;- J.R.R. Tolkien</description>
+      </item>
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
+      <item>
+          <title>270. lzon.ca&#x2F;quotes</title>
           <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
+          <author>Lzon</author>
+          <link>https://lzon.ca/quotes/000270/</link>
+          <guid isPermaLink="false">https://lzon.ca/quotes/#270</guid>
+          <category>quote</category>
+          <description>Yet the deeds will not be less valiant because they are unpraised.&lt;br/&gt;- J.R.R. Tolkien (The Return of the King)</description>
+      </item>
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
+      <item>
+          <title>269. lzon.ca&#x2F;quotes</title>
+          <pubDate>Sun, 27 Dec 2026 12:00:00 +0000</pubDate>
           <author>Lzon</author>
           <link>https://lzon.ca/quotes/000269/</link>
           <guid isPermaLink="false">https://lzon.ca/quotes/#269</guid>
@@ -37,7 +72,7 @@
       <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>268. lzon.ca&#x2F;quotes</title>
-          <pubDate>Sun, 27 Dec 2026 12:00:00 +0000</pubDate>
+          <pubDate>Sat, 26 Dec 2026 12:00:00 +0000</pubDate>
           <author>Lzon</author>
           <link>https://lzon.ca/quotes/000268/</link>
           <guid isPermaLink="false">https://lzon.ca/quotes/#268</guid>

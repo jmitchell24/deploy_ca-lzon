@@ -26,7 +26,7 @@
   
 
   <!-- the feed's own updated time: its newest change (updates.xml), else its newest post -->
-  <updated>2026-12-28T12:00:00Z</updated>
+  <updated>2026-12-30T12:00:00Z</updated>
 
   <!-- Entries. Quotes (their own section feed) list one quote each. Posts go through
        macros/feed.html, so this feed, rss.xml and pages.json agree: each entry is titled as
@@ -39,11 +39,49 @@
   
   <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
   <entry>
+    <title>272. lzon.ca&#x2F;quotes</title>
+    <id>https://lzon.ca/quotes/#272</id>
+    <link rel="alternate" href="https://lzon.ca/quotes/000272/"/>
+    <published>2026-12-30T12:00:00Z</published>
+    <updated>2026-12-30T12:00:00Z</updated>
+    <author><name>Lzon</name></author>
+    <category term="quote"/>
+    <summary type="html">If more of us valued food and cheer and song above hoarded gold, it would be a merrier world.&lt;br/&gt;- J.R.R. Tolkien (The Hobbit)</summary>
+  </entry>
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
+  <entry>
+    <title>271. lzon.ca&#x2F;quotes</title>
+    <id>https://lzon.ca/quotes/#271</id>
+    <link rel="alternate" href="https://lzon.ca/quotes/000271/"/>
+    <published>2026-12-29T12:00:00Z</published>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <author><name>Lzon</name></author>
+    <category term="quote"/>
+    <summary type="html">Still round the corner there may wait,
+A new road or secret gate.
+And though I oft have passed them by.
+A day will come at last when I,
+Shall take the hidden paths that run,
+West of the Moon, East of the Sun.&lt;br/&gt;- J.R.R. Tolkien</summary>
+  </entry>
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
+  <entry>
+    <title>270. lzon.ca&#x2F;quotes</title>
+    <id>https://lzon.ca/quotes/#270</id>
+    <link rel="alternate" href="https://lzon.ca/quotes/000270/"/>
+    <published>2026-12-28T12:00:00Z</published>
+    <updated>2026-12-28T12:00:00Z</updated>
+    <author><name>Lzon</name></author>
+    <category term="quote"/>
+    <summary type="html">Yet the deeds will not be less valiant because they are unpraised.&lt;br/&gt;- J.R.R. Tolkien (The Return of the King)</summary>
+  </entry>
+  <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
+  <entry>
     <title>269. lzon.ca&#x2F;quotes</title>
     <id>https://lzon.ca/quotes/#269</id>
     <link rel="alternate" href="https://lzon.ca/quotes/000269/"/>
-    <published>2026-12-28T12:00:00Z</published>
-    <updated>2026-12-28T12:00:00Z</updated>
+    <published>2026-12-27T12:00:00Z</published>
+    <updated>2026-12-27T12:00:00Z</updated>
     <author><name>Lzon</name></author>
     <category term="quote"/>
     <summary type="html">Yet such is oft the course of deeds that move the wheels of the world: small hands do them because they must, while the eyes of the great are elsewhere.&lt;br/&gt;- J.R.R. Tolkien (The Fellowship of the Ring)</summary>
@@ -53,8 +91,8 @@
     <title>268. lzon.ca&#x2F;quotes</title>
     <id>https://lzon.ca/quotes/#268</id>
     <link rel="alternate" href="https://lzon.ca/quotes/000268/"/>
-    <published>2026-12-27T12:00:00Z</published>
-    <updated>2026-12-27T12:00:00Z</updated>
+    <published>2026-12-26T12:00:00Z</published>
+    <updated>2026-12-26T12:00:00Z</updated>
     <author><name>Lzon</name></author>
     <category term="quote"/>
     <summary type="html">It’s the job that’s never started as takes longest to finish.&lt;br/&gt;- J.R.R. Tolkien (The Fellowship of the Ring)</summary>
