@@ -9,7 +9,7 @@
       <generator>Zola</generator>
       <language>en</language>
       <atom:link href="https://lzon.ca/posts/drafts/rss.xml" rel="self" type="application/rss+xml"/>
-      <lastBuildDate>Thu, 24 Dec 2026 12:00:00 +0000</lastBuildDate>
+      <lastBuildDate>Thu, 31 Dec 2026 12:00:00 +0000</lastBuildDate>
       <!-- Items. Quotes (their own section feed) list one quote each. Posts go through
            macros/feed.html, so this feed, atom.xml and pages.json agree: each item is titled
            as the site titles the post, carries its type as a <category>, and in the merged
@@ -24,6 +24,28 @@
       
         
       
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
+      <item>
+          <title>My Title</title>
+          <pubDate>Thu, 31 Dec 2026 12:00:00 +0000</pubDate>
+          <author>Lzon</author>
+          <link>https://lzon.ca/posts/drafts/000028-predictions-next-year/</link>
+          <guid isPermaLink="false">https://lzon.ca/posts/drafts/000028-predictions-next-year/</guid>
+          <category domain="https://lzon.ca/posts/drafts/">Drafts</category>
+          <description xml:base="https://lzon.ca/posts/drafts/000028-predictions-next-year/">
+</description>
+      </item>
+      <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
+      <item>
+          <title>Prediction Verdicts for 2026</title>
+          <pubDate>Thu, 31 Dec 2026 12:00:00 +0000</pubDate>
+          <author>Lzon</author>
+          <link>https://lzon.ca/posts/drafts/000029-predictions-prev-year/</link>
+          <guid isPermaLink="false">https://lzon.ca/posts/drafts/000029-predictions-prev-year/</guid>
+          <category domain="https://lzon.ca/posts/drafts/">Drafts</category>
+          <description xml:base="https://lzon.ca/posts/drafts/000029-predictions-prev-year/">&lt;p&gt;The verdict on my predictions for 2026.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://lzon.ca/posts/drafts/000029-predictions-prev-year/#continue-reading&quot;&gt;Continue reading&lt;/a&gt;&lt;/p&gt;
+</description>
+      </item>
       <!-- unlisted posts (tags in config.toml [extra.unlisted_tags]) stay out of every feed -->
       <item>
           <title>On being a ghost</title>
